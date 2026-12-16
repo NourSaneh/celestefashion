@@ -121,8 +121,8 @@ app/                         Routes only: each file picks data and hands it to c
 components/
   layout/                    Header, Nav (menu + phone drawer), Footer, AnnouncementBar
   home/                      Hero, ShopSections (+ SectionPanels), CollectionsBoard, NewThisWeek, Story, OrderBand
-  pages/                     SectionPage (/women …), CollectionPage (/carretto …), Breadcrumbs
-  catalog/                   ProductCard, ProductGrid (filters), ProductView, Price, Swatch
+  pages/                     SectionPage + SectionBrowser (/women …: photo, tabs and filters together), CollectionPage (/carretto …), Breadcrumbs
+  catalog/                   ProductCard, ProductList, FilterRows + useFacets (filter logic), ProductGrid (filters + list), ProductView, Price, Swatch
   intro/                     Intro (wrapper) → IntroScene (timing) + sound.ts + air.ts (dust & petals) + storage.ts
   ui/                        Pic (responsive photos), Reveal (scroll-in animation)
 
