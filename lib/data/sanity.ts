@@ -1,7 +1,7 @@
 import {client} from '@/sanity/lib/client'
-import {focus, imageBase} from '@/sanity/lib/image'
 import {ACCESSORY_TYPES, SECTIONS, sectionLabel, type Section} from '../catalog'
-import type {Collection, Img, Product, Settings} from '../types'
+import type {Settings} from '../types'
+import {toCollection, toCollections, toFaq, toImg, toProduct, toProducts} from './map'
 import * as q from './queries'
 import {ACCESSORIES_FALLBACK_TEXT, DEFAULT_FAQ, DEFAULT_SETTINGS, type ContentSource} from './source'
 
@@ -29,46 +29,6 @@ const fetchQuery = <T = any>(query: string, params: Params = {}): Promise<T> =>
 
 const acc = [...ACCESSORY_TYPES]
 
-// ---------- mapping raw results into the site's types ----------
-
-/** Drop empty fields: every byte here is sent to the browser once per product. */
-const compact = <T extends object>(o: T): T => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null && v !== '')) as T
-
-const toImg = (img: any, fallbackPos?: string): Img =>
-  compact({
-    base: imageBase(img),
-    pos: focus(img, fallbackPos),
-    lqip: img?.asset?.metadata?.lqip,
-    bg: img?.asset?.metadata?.palette?.dominant?.background,
-  })
-
-const toProduct = (p: any): Product =>
-  compact({
-    ...p,
-    audience: p.audience ?? [],
-    kidsFor: p.kidsFor?.length ? p.kidsFor : undefined,
-    sizes: p.sizes ?? [],
-    colours: (p.colours ?? [])
-      .filter((c: any) => c?.images?.length)
-      .map((c: any) => ({name: c.name, hex: c.hex, images: c.images.map((i: any) => toImg(i))})),
-    related: p.related ? withPhotos(p.related.map(toProduct)) : undefined,
-  })
-
-/** A product without any photo isn't shown. */
-function withPhotos(ps: Product[]) {
-  return ps.filter((p) => p.colours.length)
-}
-
-const toCollection = (c: any): Collection => ({
-  slug: c.slug,
-  title: c.title,
-  subtitle: c.subtitle,
-  description: c.description,
-  swatch: toImg(c.swatch, '50% 50%'),
-  count: c.count,
-  products: c.products ? withPhotos(c.products.map(toProduct)) : undefined,
-})
-
 // ---------- the source ----------
 
 export const sanitySource: ContentSource = {
@@ -84,40 +44,42 @@ export const sanitySource: ContentSource = {
     return {
       ...DEFAULT_SETTINGS,
       ...(s ?? {}),
-      announcements: s?.announcements ?? [],
-      faq: s?.faq?.length ? s.faq : DEFAULT_FAQ,
+      announcements: (s?.announcements ?? []).filter((a: unknown) => typeof a === 'string' && a.trim()),
+      faq: toFaq(s?.faq).length ? toFaq(s?.faq) : DEFAULT_FAQ,
       windows: Object.fromEntries(SECTIONS.map(({slug}) => [slug, photo(slug)])) as Settings['windows'],
     }
   },
 
   async getCollections() {
-    return (await fetchQuery(q.collectionsQuery)).map(toCollection)
+    return toCollections(await fetchQuery(q.collectionsQuery))
   },
 
   async getCollection(slug) {
     const c = await fetchQuery(q.collectionQuery, {slug})
-    return c ? toCollection(c) : null
+    return toCollection(c)
   },
 
   async getSectionProducts(section) {
     const rows = await fetchQuery(q.sectionProductsQuery(section), {label: sectionLabel(section), acc})
-    return withPhotos(rows.map(toProduct))
+    return toProducts(rows)
   },
 
-  getSectionCounts() {
-    return fetchQuery(q.sectionCountsQuery, {acc})
+  async getSectionCounts() {
+    const c = (await fetchQuery(q.sectionCountsQuery, {acc})) ?? {}
+    return Object.fromEntries(SECTIONS.map(({slug}) => [slug, Number(c[slug]) || 0])) as Record<Section, number>
   },
 
   async getFeatured(limit) {
-    return withPhotos((await fetchQuery(q.featuredQuery, {limit})).map(toProduct))
+    return toProducts(await fetchQuery(q.featuredQuery, {limit}))
   },
 
   async getProduct(slug) {
     const p = await fetchQuery(q.productQuery, {slug})
-    return p ? toProduct(p) : null
+    return toProduct(p)
   },
 
-  getProductSlugs() {
-    return fetchQuery(q.productSlugsQuery)
+  async getProductSlugs() {
+    const slugs = await fetchQuery(q.productSlugsQuery)
+    return Array.isArray(slugs) ? slugs.filter((s): s is string => typeof s === 'string') : []
   },
 }

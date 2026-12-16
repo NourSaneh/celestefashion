@@ -46,8 +46,8 @@ export default function ProductCard({p, currency, i, priority = false}: {p: Prod
           {p.featured && !p.soldOut && <span className="rounded-full bg-rose-ink px-3 py-1 text-xs tracking-wider text-white">NEW</span>}
         </span>
       </Link>
-      <h3 className="mt-3 text-[15px] leading-[1.25] sm:mt-3.5 sm:text-[17px]">
-        <Link href={href} prefetch={false} className="hover:underline hover:decoration-rose hover:underline-offset-4">
+      <h3 title={p.name} className="mt-3 line-clamp-2 min-h-[2.5em] text-[15px] leading-[1.25] sm:mt-3.5 sm:text-[17px]">
+        <Link href={href} prefetch={false} className="transition-colors hover:text-rose-ink">
           {p.name}
         </Link>
       </h3>

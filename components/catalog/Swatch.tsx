@@ -20,7 +20,7 @@ export default function Swatch({c, size = 'md'}: {c: Collection; size?: 'md' | '
       </div>
       {size === 'md' && (
         <p className="mt-4">
-          <span className="block font-serif text-[18px] font-medium leading-tight text-blue decoration-rose decoration-2 underline-offset-4 group-hover:underline">
+          <span className="block font-serif text-[18px] font-medium leading-tight text-blue transition-colors group-hover:text-rose-ink">
             {c.title}
           </span>
           {c.count != null && <span className="mt-1 block text-xs tracking-[.1em] text-muted">{c.count} PIECES</span>}

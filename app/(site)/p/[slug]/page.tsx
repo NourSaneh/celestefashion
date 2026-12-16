@@ -56,7 +56,7 @@ export default async function ProductPage({params}: {params: Promise<{slug: stri
               href={`/${p.collection.slug}`}
               className="group inline-flex min-h-11 items-center gap-2 text-[15px] font-medium text-blue"
             >
-              <span className="underline decoration-rose/40 decoration-2 underline-offset-[6px] group-hover:decoration-rose">
+              <span className="transition-colors group-hover:text-rose-ink">
                 View all {p.collection.title}
               </span>
               <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">

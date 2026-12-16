@@ -8,16 +8,16 @@ export default function Footer({settings}: {settings: Settings}) {
         <Logo light />
         {settings.footerNote && <span>{settings.footerNote}</span>}
         <span className="flex gap-4">
-          <a href="/#faq" className="underline-offset-4 hover:underline">
+          <a href="/#faq" className="transition-opacity hover:opacity-70">
             FAQ
           </a>
           {settings.instagram && (
-            <a href={settings.instagram} className="underline-offset-4 hover:underline">
+            <a href={settings.instagram} className="transition-opacity hover:opacity-70">
               Instagram
             </a>
           )}
           {settings.tiktok && (
-            <a href={settings.tiktok} className="underline-offset-4 hover:underline">
+            <a href={settings.tiktok} className="transition-opacity hover:opacity-70">
               TikTok
             </a>
           )}

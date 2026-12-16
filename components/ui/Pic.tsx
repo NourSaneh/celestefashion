@@ -23,12 +23,15 @@ export default function Pic({
   /** fallback address for browsers without srcSet: large instead of card size */
   large?: boolean
 }) {
+  const src = imgAt(img, large ? 1280 : 480)
+  // no photo uploaded yet: a plain tinted box instead of an <img src=""> (which makes browsers re-request the page)
+  if (!src) return <span role="img" aria-label={alt || undefined} className={`block bg-[#eef0f2] ${className}`} />
   const srcSet = imgSrcSet(img)
   const position = pos ?? img.pos
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={imgAt(img, large ? 1280 : 480)}
+      src={src}
       srcSet={srcSet}
       sizes={srcSet ? sizes : undefined}
       alt={alt}
