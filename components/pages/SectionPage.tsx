@@ -40,7 +40,6 @@ export default async function SectionPage({section}: {section: Section}) {
             img={photo.image}
             alt={`Celeste ${label.toLowerCase()}`}
             sizes="380px"
-            priority
             pos={section === 'accessories' ? '50% 30%' : '50% 10%'}
             className="absolute inset-0 h-full w-full object-cover"
           />

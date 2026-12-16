@@ -14,9 +14,13 @@ const source = isSanityConfigured ? sanitySource : seedSource
 
 export const getSettings = cache(() => source.getSettings())
 export const getCollections = cache(() => source.getCollections())
-export const getCollection = cache((slug: string) => source.getCollection(slug))
+// Unknown addresses (typos, bots probing random URLs) are answered from the cached lists of collections and products,
+// so they never cost a request to Sanity.
+export const getCollection = cache(async (slug: string) =>
+  (await getCollections()).some((c) => c.slug === slug) ? source.getCollection(slug) : null,
+)
 export const getSectionProducts = cache((section: Section) => source.getSectionProducts(section))
 export const getSectionCounts = cache(() => source.getSectionCounts())
 export const getFeatured = cache((limit: number = 10) => source.getFeatured(limit))
-export const getProduct = cache((slug: string) => source.getProduct(slug))
-export const getProductSlugs = () => source.getProductSlugs()
+export const getProductSlugs = cache(() => source.getProductSlugs())
+export const getProduct = cache(async (slug: string) => ((await getProductSlugs()).includes(slug) ? source.getProduct(slug) : null))
