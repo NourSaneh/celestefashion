@@ -13,14 +13,19 @@ export default function Hero({eyebrow, title, text, slides}: {eyebrow?: string; 
         <HeroCarousel slides={slides} />
       </div>
 
-      <div className="fx mx-auto max-w-[1240px] px-5 py-[clamp(36px,7vw,88px)] sm:px-8 lg:grid lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-16 lg:px-5 lg:py-14">
-        <div>
+      {/* with a description: headline left, description and buttons right. Without one: everything centred */}
+      <div
+        className={`fx mx-auto max-w-[1240px] px-5 py-[clamp(36px,7vw,88px)] sm:px-8 lg:px-5 lg:py-14 ${
+          text ? 'lg:grid lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-16' : 'flex flex-col items-center text-center'
+        }`}
+      >
+        <div className={text ? '' : 'flex flex-col items-center'}>
           {eyebrow && <p className="text-[13px] font-medium uppercase tracking-[.22em] text-rose-ink">{eyebrow}</p>}
           <h1 className="mt-4 max-w-[13em] text-[clamp(34px,4vw,54px)] leading-[1.08] text-blue">{title}</h1>
         </div>
         <div>
           {text && <p className="mt-5 max-w-[30em] text-[17px] leading-relaxed text-muted lg:mt-0">{text}</p>}
-          <div className="mt-8 flex flex-wrap gap-2.5 lg:mt-6">
+          <div className={`mt-8 flex flex-wrap gap-2.5 ${text ? 'lg:mt-6' : 'justify-center'}`}>
             <a href="#shop" className="pill bg-blue text-ivory hover:bg-rose-ink">
               Shop now
             </a>
