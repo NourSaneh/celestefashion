@@ -112,6 +112,20 @@ Now pages refresh the moment you hit Publish.
 - On Sanity's free plan your published content is publicly readable through the API. That's fine for a showcase, but don't store private notes (supplier costs, contacts) in the dashboard.
 - The intro plays once per browser session. Visitors can skip it with the button or Esc, and the footer has "Replay the window intro".
 
+## Moving to Hostinger (or any Node.js host)
+
+Nothing in the code is tied to Vercel. On Hostinger you need a plan with **Node.js web apps** (Business web hosting or a Cloud plan); the basic shared plans that only run PHP/WordPress can't run this site.
+
+1. In Hostinger: **Websites → Create site → Web App**, connect the GitHub repo `NourSaneh/celestefashion`, branch `main`. Build command `npm run build`, start command `npm start`, Node 20 or newer.
+2. Add the same environment variables you have in Vercel (`NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `SANITY_REVALIDATE_SECRET`), and set `NEXT_PUBLIC_SITE_URL` to the new address, e.g. `https://celeste.ae`.
+3. Point your domain at Hostinger and turn on its **CDN** (included on Cloud plans), so photos and pages are served close to visitors, as Vercel did.
+4. Update the addresses that mention `celestefashion.vercel.app`:
+   - in `package.json`, the `studio:register` and `studio:cors` scripts → your new domain, then run both once;
+   - in sanity.io/manage → **API → Webhooks**, the webhook URL → `https://YOUR-DOMAIN/api/revalidate?secret=…`.
+5. Check: the homepage loads, `/studio` opens the dashboard, and a change you publish shows up straight away.
+
+Caching works the same way there: pages are rebuilt at most once an hour or when you publish, and visitors never query Sanity directly.
+
 ---
 
 ## Project structure
