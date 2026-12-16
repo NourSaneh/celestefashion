@@ -1,11 +1,11 @@
-import {BRAND} from '@/lib/site'
 import type {Settings} from '@/lib/types'
+import Logo from './Logo'
 
 export default function Footer({settings}: {settings: Settings}) {
   return (
     <footer id="contact" className="bg-navy text-sm text-[#cfe0ea]">
       <div className="mx-auto flex max-w-[1240px] flex-col items-start gap-x-8 gap-y-3 px-5 py-9 sm:flex-row sm:flex-wrap sm:items-center sm:py-8">
-        <span className="font-serif text-2xl font-semibold tracking-[.14em] text-ivory">{BRAND}</span>
+        <Logo light />
         {settings.footerNote && <span>{settings.footerNote}</span>}
         <span className="flex gap-4">
           {settings.instagram && (

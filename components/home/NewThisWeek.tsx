@@ -8,11 +8,12 @@ export default function NewThisWeek({products, currency}: {products: Product[]; 
     <section className="py-[clamp(48px,7vw,90px)]">
       <div className="mx-auto flex max-w-[1240px] items-end justify-between gap-4 px-5">
         <h2 className="text-[clamp(30px,4vw,46px)]">New this week</h2>
-        <span className="text-sm text-muted">Swipe →</span>
+        <span className="text-sm text-muted md:hidden">Swipe →</span>
       </div>
-      <div className="strip mx-auto mt-6 flex max-w-[1240px] gap-3 overflow-x-auto px-4 pb-4 sm:mt-8 sm:gap-[22px] sm:px-5">
+      {/* a swipe row on phones, a tidy grid of 5 per row from tablet width */}
+      <div className="strip mx-auto mt-6 flex max-w-[1240px] gap-3 overflow-x-auto px-4 pb-4 sm:mt-8 md:grid md:grid-cols-4 md:gap-x-[22px] md:gap-y-10 md:overflow-visible md:px-5 lg:grid-cols-5">
         {products.map((p, i) => (
-          <div key={p.slug} className="w-[min(240px,46vw)] flex-none">
+          <div key={p.slug} className="w-[min(240px,46vw)] flex-none md:w-auto">
             <ProductCard p={p} currency={currency} i={i} />
           </div>
         ))}

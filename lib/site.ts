@@ -1,8 +1,6 @@
 import {SECTIONS} from './catalog'
 
 /** Site-wide constants that aren't edited in the dashboard. */
-export const BRAND = 'CELESTE'
-
 /** The site's public address (set NEXT_PUBLIC_SITE_URL when you move to your own domain). Used for the sitemap and share links. */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://celestefashion.vercel.app').replace(/\/$/, '')
 

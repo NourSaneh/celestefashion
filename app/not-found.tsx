@@ -3,10 +3,11 @@ import Link from 'next/link'
 export default function NotFound() {
   return (
     <main className="board flex min-h-[100svh] flex-col items-center justify-center px-6 text-center">
-      <Link href="/" className="font-serif text-[26px] font-semibold tracking-[.14em] text-blue">
-        CELESTE
+      <Link href="/" aria-label="Celeste home">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/logo.webp" alt="Celeste Fashion Italy" width={623} height={560} className="h-auto w-[min(300px,70vw)]" />
       </Link>
-      <h1 className="mt-10 text-[clamp(40px,8vw,72px)]">This window is shut</h1>
+      <h1 className="mt-8 text-[clamp(40px,8vw,72px)]">This window is shut</h1>
       <p className="mt-3 max-w-[26em] text-muted">The page you were looking for has moved or doesn’t exist. Try one of these instead:</p>
       <div className="mt-8 flex flex-wrap justify-center gap-2.5">
         {[
@@ -14,6 +15,7 @@ export default function NotFound() {
           ['/women', 'Women'],
           ['/men', 'Men'],
           ['/kids', 'Kids'],
+          ['/accessories', 'Accessories'],
         ].map(([href, label]) => (
           <Link
             key={href}

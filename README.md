@@ -101,7 +101,7 @@ Now pages refresh the moment you hit Publish.
 - **Pages are rebuilt at most once an hour**, or right after you publish (webhook). Each query result is shared by every page that needs it, and goes to Sanity's API CDN (1M requests/month free).
 - **Photos** come from Sanity's image CDN, which doesn't count as requests, only bandwidth (100 GB/month free). Each visitor downloads only the size their screen needs, as WebP/AVIF.
 - **Pages are light**: list pages carry only what a card shows; the full details load on the product page.
-- **Long lists draw 24 cards first** and add more as you scroll; cards below the screen aren't laid out until they come close.
+- **Long lists draw 24 cards first** and add more as you scroll.
 - **Search engines** get `/sitemap.xml` (every page), `/robots.txt` (keeps the dashboard out) and product details (price, photos, availability) on each product page. When you move to your own domain, set `NEXT_PUBLIC_SITE_URL` so these use it.
 - **Switching sections is instant**: the menu and section tabs fetch those pages in the background, and pages already seen are reused for 5 minutes. Product pages load when you hover or tap a card.
 

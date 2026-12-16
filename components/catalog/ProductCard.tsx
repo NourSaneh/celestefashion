@@ -9,6 +9,8 @@ import Price from './Price'
 // cards are ~260px wide on desktop, full width (minus gutters) on small phones
 const CARD_SIZES = '(max-width: 640px) 47vw, (max-width: 900px) 33vw, 280px'
 
+const MAX_DOTS = 4
+
 export default function ProductCard({p, currency, i, priority = false}: {p: Product; currency: string; i: number; priority?: boolean}) {
   const [c, setC] = useState(0)
   const colour = p.colours[c]
@@ -50,8 +52,9 @@ export default function ProductCard({p, currency, i, priority = false}: {p: Prod
         {p.code && <span className="text-xs tracking-[.14em] text-muted">{p.code}</span>}
         <Price price={p.price} sale={p.salePrice} currency={currency} className="text-sm sm:text-[15px]" />
       </div>
-      <div className="mt-2 flex flex-wrap items-center gap-1 sm:mt-2.5 sm:gap-1.5" role="group" aria-label="Colours">
-        {p.colours.map((col, j) => (
+      <div className="mt-2 flex items-center gap-1 sm:mt-2.5 sm:gap-1.5" role="group" aria-label="Colours">
+        {/* up to 4 colour dots on one line; the rest are counted (all of them are on the product page) */}
+        {p.colours.slice(0, MAX_DOTS).map((col, j) => (
           <button
             key={col.name + j}
             type="button"
@@ -62,7 +65,13 @@ export default function ProductCard({p, currency, i, priority = false}: {p: Prod
             style={{background: col.hex}}
           />
         ))}
-        <span className="ml-1 text-xs text-muted sm:text-[13px]">{p.colours.length > 1 ? `${p.colours.length} colours` : colour.name}</span>
+        <span className="ml-1 truncate text-xs text-muted sm:text-[13px]">
+          {p.colours.length > MAX_DOTS
+            ? `+${p.colours.length - MAX_DOTS}`
+            : p.colours.length > 1
+              ? `${p.colours.length} colours`
+              : colour.name}
+        </span>
       </div>
       {p.sizes.length > 0 && <p className="mt-1.5 text-xs tracking-wide text-muted sm:mt-2 sm:text-[13px]">{p.sizes.join(' · ')}</p>}
     </article>
