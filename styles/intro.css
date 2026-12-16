@@ -305,10 +305,10 @@
     width: 100%;
     bottom: 14px;
     height: calc(100% - 4px);
-    object-fit: cover;
-    object-position: 50% 70%;
-    -webkit-mask: radial-gradient(ellipse 70% 115% at 50% 100%, #000 70%, transparent 100%);
-    mask: radial-gradient(ellipse 70% 115% at 50% 100%, #000 70%, transparent 100%);
+    /* an illustrated flower box (flowers.svg): transparent, so it sits cleanly on the sill */
+    object-fit: contain;
+    object-position: 50% 100%;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
   }
   .planter::after {
     content: '';

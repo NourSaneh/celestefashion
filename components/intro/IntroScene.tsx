@@ -139,7 +139,7 @@ export default function IntroScene({tagline}: {tagline: string}) {
             <div className="sill" />
             <div className="planter" aria-hidden="true">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/intro/flowers.webp" alt="" />
+              <img src="/intro/flowers.svg" alt="" />
             </div>
           </div>
         </div>
