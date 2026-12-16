@@ -53,11 +53,31 @@
     background: var(--noise), linear-gradient(#efe6d4, #e8dcc6);
     background-blend-mode: soft-light, normal;
   }
+  /* swipe rows: cards snap into place but keep the page's side margin (16px) at both ends */
   .strip {
     scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
     scrollbar-width: thin;
   }
   .strip > * {
     scroll-snap-align: start;
+  }
+  .strip::after {
+    content: '';
+    flex: 0 0 1px; /* lets the right-hand padding show after the last card */
+    margin-left: -0.75rem; /* cancels the gap before it (gap-3) */
+  }
+  @media (min-width: 640px) {
+    .strip {
+      scroll-padding-inline: 1.25rem;
+    }
+    .strip::after {
+      margin-left: -22px; /* sm:gap-[22px] */
+    }
+  }
+  @media (min-width: 768px) {
+    .strip::after {
+      display: none;
+    }
   }
 }
