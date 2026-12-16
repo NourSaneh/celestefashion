@@ -56,7 +56,7 @@ Restart `npm run dev`, then open http://localhost:3000/studio and log in. Everyt
 |---|---|
 | Set the WhatsApp number, announcement bar, homepage text, social links | **Site settings** |
 | Add or edit a collection (name, Italian subtitle, fabric swatch, order) | **Collections** |
-| Change the Women / Men / Kids window photos | **Site settings → Homepage windows** |
+| Change the Women / Men / Kids photos | **Site settings → Women / Men / Kids photos** |
 | Add a product | **All products → +** |
 
 A product has three tabs:

@@ -22,8 +22,8 @@ export const settings = defineType({
     }),
     defineField({
       name: 'windows',
-      title: 'Homepage windows',
-      description: 'The three shutter windows on the homepage. Use the hotspot to keep the outfit in view.',
+      title: 'Women / Men / Kids photos',
+      description: 'The three tall photo panels on the homepage (also used at the top of /women, /men and /kids). Portrait photos on a plain background work best; use the hotspot to keep the face in view.',
       type: 'object',
       options: {collapsible: true},
       fields: [
@@ -33,7 +33,7 @@ export const settings = defineType({
           type: 'object',
           fields: [
             defineField({name: 'image', title: 'Photo', type: 'image', options: {hotspot: true}}),
-            defineField({name: 'text', title: 'Line under the window', type: 'string'}),
+            defineField({name: 'text', title: 'Line under the name', type: 'string'}),
           ],
         }),
         defineField({
@@ -42,7 +42,7 @@ export const settings = defineType({
           type: 'object',
           fields: [
             defineField({name: 'image', title: 'Photo', type: 'image', options: {hotspot: true}}),
-            defineField({name: 'text', title: 'Line under the window', type: 'string'}),
+            defineField({name: 'text', title: 'Line under the name', type: 'string'}),
           ],
         }),
         defineField({
@@ -51,7 +51,7 @@ export const settings = defineType({
           type: 'object',
           fields: [
             defineField({name: 'image', title: 'Photo', type: 'image', options: {hotspot: true}}),
-            defineField({name: 'text', title: 'Line under the window', type: 'string'}),
+            defineField({name: 'text', title: 'Line under the name', type: 'string'}),
           ],
         }),
       ],

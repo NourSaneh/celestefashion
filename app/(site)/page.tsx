@@ -1,16 +1,16 @@
 import Intro from '@/components/Intro'
 import ProductCard from '@/components/ProductCard'
 import Reveal from '@/components/Reveal'
-import ShutterWindow from '@/components/ShutterWindow'
+import AudiencePanels from '@/components/AudiencePanels'
 import Swatch from '@/components/Swatch'
 import {whatsappLink} from '@/lib/format'
-import {getCollections, getFeatured, getSettings} from '@/lib/data'
+import {getAudienceCounts, getCollections, getFeatured, getSettings} from '@/lib/data'
 import {AUDIENCES} from '@/lib/types'
 
 export const revalidate = 60
 
 export default async function Home() {
-  const [s, collections, featured] = await Promise.all([getSettings(), getCollections(), getFeatured()])
+  const [s, collections, featured, counts] = await Promise.all([getSettings(), getCollections(), getFeatured(), getAudienceCounts()])
   const wa = whatsappLink(s.whatsapp, "Hi Celeste! I'd like to know more about your collection.")
   return (
     <>
@@ -51,21 +51,13 @@ export default async function Home() {
         </span>
       </section>
 
-      {/* three windows: Women · Men · Kids */}
-      <section id="shop" className="mx-auto max-w-[1240px] px-5 py-[clamp(44px,7vw,88px)] text-center">
-        <Reveal>
-          <h2 className="text-[clamp(32px,4.4vw,50px)]">Open a window</h2>
-          <p className="mb-14 mt-2 text-muted">Women, men and little ones: pick a window and step into summer.</p>
+      {/* Women · Men · Kids */}
+      <section id="shop" className="py-[clamp(44px,7vw,88px)]">
+        <Reveal className="mx-auto mb-10 flex max-w-[1240px] flex-wrap items-end justify-between gap-x-10 gap-y-2 px-5">
+          <h2 className="text-[clamp(34px,4.8vw,58px)]">Dress for the summer</h2>
+          <p className="max-w-[26em] text-muted">Women, men and little ones, in the same Italian prints.</p>
         </Reveal>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-[clamp(36px,5vw,64px)] px-[clamp(0px,2vw,24px)]">
-          {AUDIENCES.map((a, i) => (
-            <ShutterWindow key={a.slug} href={`/${a.slug}`} img={s.windows[a.slug].image} label={a.label} delay={0.35 + i * 0.35} fade>
-              <h3 className="mt-5 text-[34px]">{a.label}</h3>
-              {s.windows[a.slug].text && <p className="mx-auto mt-1 max-w-[24em] text-[15px] text-muted">{s.windows[a.slug].text}</p>}
-              <span className="mt-2.5 inline-block border-b border-transparent font-medium text-terra transition group-hover:border-terra">Shop {a.label.toLowerCase()} →</span>
-            </ShutterWindow>
-          ))}
-        </div>
+        <AudiencePanels panels={AUDIENCES.map((a) => ({slug: a.slug, label: a.label, win: s.windows[a.slug], count: counts[a.slug]}))} />
       </section>
 
       {/* five collections as fabric swatches */}

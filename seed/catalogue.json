@@ -17,15 +17,15 @@
   "windows": {
    "women": {
     "text": "Kaftans, lace and printed dresses",
-    "image": "dc034.jpg"
+    "image": "panel-women.jpg"
    },
    "men": {
     "text": "Linen shirts and swim shorts",
-    "image": "ec558-turchese-1.jpg"
+    "image": "panel-men.jpg"
    },
    "kids": {
     "text": "Little sets, dresses and swim",
-    "image": "ec562-turchese-1.jpg"
+    "image": "panel-kids.jpg"
    }
   }
  },

@@ -2,7 +2,7 @@ import type {Metadata} from 'next'
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
 import ProductGrid from '@/components/ProductGrid'
-import ShutterWindow from '@/components/ShutterWindow'
+import Pic from '@/components/Pic'
 import Swatch from '@/components/Swatch'
 import {getAudienceProducts, getCollection, getCollections, getSettings} from '@/lib/data'
 import {AUDIENCES, type Audience} from '@/lib/types'
@@ -47,9 +47,9 @@ async function AudiencePage({a}: {a: Audience}) {
   const win = s.windows[a]
   return (
     <>
-      <section className="chead mx-auto grid max-w-[1240px] items-center gap-[clamp(28px,5vw,72px)] px-5 py-[clamp(30px,5vw,70px)] md:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
-        <div className="pointer-events-none">
-          <ShutterWindow href={`/${a}`} img={win.image} label={meta.label} delay={0.25} />
+      <section className="mx-auto grid max-w-[1240px] items-center gap-[clamp(28px,5vw,72px)] px-5 py-[clamp(30px,5vw,70px)] md:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
+        <div className="relative mx-auto aspect-[4/5] w-full max-w-[440px] overflow-hidden rounded-[999px_999px_6px_6px] bg-[#eef0f2] shadow-[0_30px_50px_-30px_rgba(7,85,138,.55)]">
+          <Pic img={win.image} alt={`Celeste ${meta.label.toLowerCase()}`} sizes="(max-width: 768px) 90vw, 440px" priority pos="50% 10%" className="absolute inset-0 h-full w-full object-cover" />
         </div>
         <div>
           {crumbs(meta.label)}

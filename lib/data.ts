@@ -144,6 +144,19 @@ export const getAudienceProducts = cache(async (a: Audience): Promise<Product[]>
   return valid(rows.map(sProduct))
 })
 
+/** Number of pieces for Women, Men and Kids. */
+export const getAudienceCounts = cache(async (): Promise<Record<Audience, number>> => {
+  if (!isSanityConfigured) {
+    const n = (a: Audience) => catalogue.products.filter((p) => p.audience.includes(label(a))).length
+    return {women: n('women'), men: n('men'), kids: n('kids')}
+  }
+  return client.fetch(
+    `{"women": count(*[_type == "product" && "Women" in audience]), "men": count(*[_type == "product" && "Men" in audience]), "kids": count(*[_type == "product" && "Kids" in audience])}`,
+    {},
+    opts,
+  )
+})
+
 /** Pieces ticked "New / featured" in the dashboard. */
 export const getFeatured = cache(async (limit = 10): Promise<Product[]> => {
   if (!isSanityConfigured) return catalogue.products.filter((p) => p.featured).slice(0, limit).map(seedProduct)
