@@ -19,7 +19,7 @@ export default async function CollectionPage({slug}: {slug: string}) {
     <>
       {/* a compact header: small fabric sample beside the title, so the pieces start near the top of the screen */}
       <section className="board">
-        <div className="mx-auto max-w-[1240px] px-5 py-[clamp(20px,3vw,40px)]">
+        <div className="mx-auto max-w-[1240px] px-5 py-[clamp(16px,3vw,40px)]">
           <Breadcrumbs title={c.title} />
           <div className="grid grid-cols-[clamp(72px,10vw,132px)_minmax(0,1fr)] items-center gap-[clamp(16px,3vw,36px)]">
             <Swatch c={c} size="lg" />
@@ -29,9 +29,8 @@ export default async function CollectionPage({slug}: {slug: string}) {
               <p className="mt-2 text-[13px] tracking-[.08em] text-muted">{products.length} PIECES</p>
             </div>
           </div>
-          {c.description && <p className="mt-3 text-[15px] text-muted sm:hidden">{c.description}</p>}
           {others.length > 0 && (
-            <div className="strip -mx-5 mt-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+            <div className="-mx-5 mt-4 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:mt-5 [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
               <span className="shrink-0 self-center whitespace-nowrap pr-1 text-[13px] tracking-[.08em] text-muted">ALSO SEE</span>
               {others.map((o) => (
                 <Link
@@ -49,7 +48,7 @@ export default async function CollectionPage({slug}: {slug: string}) {
         </div>
       </section>
 
-      <div className="pt-6">
+      <div className="pt-4 sm:pt-6">
         <ProductGrid products={products} currency={s.currency} facets={['for', 'type']} />
       </div>
 

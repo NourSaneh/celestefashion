@@ -14,7 +14,7 @@ export default function ProductGrid({products, currency, facets}: {products: Pro
       <div className="mx-auto max-w-[1240px] sm:px-5">
         <FilterRows options={options} selection={selection} onSelect={select} />
       </div>
-      <p className="mx-auto mt-5 max-w-[1240px] px-5 text-sm text-muted" aria-live="polite">
+      <p className="mx-auto mt-3 max-w-[1240px] px-5 text-sm text-muted sm:mt-5" aria-live="polite">
         {shown.length} pieces
       </p>
       <ProductList products={shown} currency={currency} />

@@ -24,15 +24,18 @@ export default function FilterRows({
   const facets = Object.keys(options) as Facet[]
   if (!facets.length) return null
   return (
-    <div className="flex flex-col gap-4 sm:gap-3">
+    <div className="flex flex-col gap-2.5 sm:gap-3">
       {facets.map((f) => (
         <div key={f} className={`sm:flex sm:items-center sm:gap-2 ${bleed} sm:mx-0`} role="group" aria-label={FACET_LABEL[f]}>
-          <span className={`mb-2 block text-xs tracking-[.14em] text-muted sm:mb-0 sm:mr-1 sm:w-[5.5rem] sm:flex-none sm:px-0 ${edge}`}>
+          <span className="hidden text-xs tracking-[.14em] text-muted sm:mr-1 sm:block sm:w-[5.5rem] sm:flex-none">
             {FACET_LABEL[f].toUpperCase()}
           </span>
           <div
-            className={`flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 ${edge}`}
+            className={`flex items-center gap-2 overflow-x-auto [scrollbar-width:none] sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden ${edge}`}
           >
+            <span aria-hidden="true" className="flex-none pr-1 text-xs tracking-[.14em] text-muted sm:hidden">
+              {FACET_LABEL[f].toUpperCase()}
+            </span>
             {['All', ...options[f]!].map((x) => {
               const on = (selection[f] ?? 'All') === x
               return (
@@ -41,7 +44,7 @@ export default function FilterRows({
                   type="button"
                   aria-pressed={on}
                   onClick={() => onSelect(f, x)}
-                  className={`min-h-11 flex-none whitespace-nowrap rounded-full border px-4 text-[15px] transition-colors sm:px-5 ${on ? 'border-blue bg-blue text-ivory' : 'border-line bg-card hover:border-blue'}`}
+                  className={`min-h-10 flex-none whitespace-nowrap rounded-full border px-3.5 text-[14px] sm:min-h-11 sm:text-[15px] transition-colors sm:px-5 ${on ? 'border-blue bg-blue text-ivory' : 'border-line bg-card hover:border-blue'}`}
                 >
                   {x}
                 </button>
