@@ -97,12 +97,18 @@ export const getSettings = cache(async (): Promise<Settings> => {
   )
   // No Accessories photo picked in the dashboard yet → borrow the first hat or accessory photo
   if (!s?.windows?.accessories?.image?.asset) {
-    const img = await client.fetch(
-      `*[_type == "product" && type in $acc && defined(colours[0].images[0].asset)] | order(type == "Hats" desc, _updatedAt desc)[0].colours[0].images[0]{${IMG}}`,
-      {acc: ACCESSORY_TYPES},
-      opts,
-    )
-    if (img) s.windows = {...(s.windows ?? {}), accessories: {text: s.windows?.accessories?.text ?? 'Jewellery, hats, bags and beach towels', image: img}}
+    const has = 'defined(colours[0].images[0].asset)'
+    const img = await client
+      .fetch(
+        `coalesce(
+          *[_type == "product" && type == "Hats" && ${has}] | order(_updatedAt desc)[0],
+          *[_type == "product" && type in $acc && ${has}] | order(_updatedAt desc)[0]
+        ).colours[0].images[0]{${IMG}}`,
+        {acc: ACCESSORY_TYPES},
+        opts,
+      )
+      .catch(() => null) // a missing panel photo should never break the site
+    if (img && s) s.windows = {...(s.windows ?? {}), accessories: {text: s.windows?.accessories?.text ?? 'Jewellery, hats, bags and beach towels', image: img}}
   }
   const w = (k: Audience) => ({text: s?.windows?.[k]?.text, image: sImg(s?.windows?.[k]?.image, '50% 20%')})
   return {...defaults, ...(s ?? {}), announcements: s?.announcements ?? [], windows: {women: w('women'), men: w('men'), kids: w('kids'), accessories: w('accessories')}}
