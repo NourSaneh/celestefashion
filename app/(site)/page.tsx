@@ -1,6 +1,7 @@
 import CollectionsBoard from '@/components/home/CollectionsBoard'
 import Faq from '@/components/home/Faq'
-import Hero, {HERO_LOOK} from '@/components/home/Hero'
+import Hero from '@/components/home/Hero'
+import {HERO_LOOKS} from '@/components/home/heroLooks'
 import NewThisWeek from '@/components/home/NewThisWeek'
 import OrderBand from '@/components/home/OrderBand'
 import ShopSections from '@/components/home/ShopSections'
@@ -24,7 +25,11 @@ export default async function Home() {
   return (
     <>
       <Intro tagline={s.tagline} />
-      <Hero title={s.heroTitle} text={s.heroText} lookHref={slugs.includes(HERO_LOOK.slug) ? `/p/${HERO_LOOK.slug}` : undefined} />
+      <Hero
+        title={s.heroTitle}
+        text={s.heroText}
+        slides={HERO_LOOKS.map((l) => ({...l, href: slugs.includes(l.slug) ? `/p/${l.slug}` : undefined}))}
+      />
       <ShopSections panels={SECTIONS.map(({slug, label}) => ({slug, label, photo: s.windows[slug], count: counts[slug]}))} />
       <CollectionsBoard collections={collections} />
       <NewThisWeek products={featured} currency={s.currency} />
