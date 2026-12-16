@@ -1,19 +1,17 @@
-/** src: small (cards) · srcSet: all sizes for the browser to pick from · large: product page · lqip: tiny blurred preview */
+import type {Section} from './catalog'
+
+export type {Section}
+
+/** A photo, ready for <Pic>. src: card size · srcSet: every size for the browser to choose from · large: product page · lqip: tiny blurred preview */
 export type Img = {src: string; large: string; pos: string; srcSet?: string; lqip?: string}
+
 export type Colour = {name: string; hex: string; images: Img[]}
-export type Audience = 'women' | 'men' | 'kids' | 'accessories'
-export const AUDIENCES: {slug: Audience; label: 'Women' | 'Men' | 'Kids' | 'Accessories'}[] = [
-  {slug: 'women', label: 'Women'},
-  {slug: 'men', label: 'Men'},
-  {slug: 'kids', label: 'Kids'},
-  {slug: 'accessories', label: 'Accessories'},
-]
-/** Product types shown under Accessories instead of on the Women / Men / Kids pages. */
-export const ACCESSORY_TYPES = ['Earrings', 'Necklaces', 'Hats', 'Caps', 'Bags', 'Scarves', 'Pareos', 'Beach towels']
+
 export type Product = {
   slug: string
   name: string
   code?: string
+  /** Women / Men / Kids */
   audience: string[]
   /** Girls and/or Boys, for kids pieces */
   kidsFor?: string[]
@@ -32,8 +30,20 @@ export type Product = {
   madeIn?: string
   collection: {slug: string; title: string}
 }
-export type Collection = {slug: string; title: string; subtitle?: string; description?: string; swatch: Img; count?: number; products?: Product[]}
-export type Window = {image: Img; text?: string}
+
+export type Collection = {
+  slug: string
+  title: string
+  subtitle?: string
+  description?: string
+  swatch: Img
+  count?: number
+  products?: Product[]
+}
+
+/** The photo and line shown for a section (homepage panel and the top of its page). */
+export type SectionPhoto = {image: Img; text?: string}
+
 export type Settings = {
   whatsapp?: string
   currency: string
@@ -46,5 +56,6 @@ export type Settings = {
   instagram?: string
   tiktok?: string
   footerNote?: string
-  windows: Record<Audience, Window>
+  /** Stored as "windows" in the dashboard, a name kept from the first design. */
+  windows: Record<Section, SectionPhoto>
 }

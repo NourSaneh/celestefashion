@@ -14,7 +14,12 @@ export const collection = defineType({
       options: {source: 'title', maxLength: 40},
       validation: (r) => r.required(),
     }),
-    defineField({name: 'subtitle', title: 'Italian subtitle', description: 'Short line under the name, e.g. "Sicilian cart prints".', type: 'string'}),
+    defineField({
+      name: 'subtitle',
+      title: 'Italian subtitle',
+      description: 'Short line under the name, e.g. "Sicilian cart prints".',
+      type: 'string',
+    }),
     defineField({name: 'description', title: 'Description', type: 'text', rows: 3}),
     defineField({
       name: 'swatch',

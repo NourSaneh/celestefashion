@@ -4,16 +4,7 @@ A showcase site for Celeste (Next.js 16, Tailwind CSS 4) with a Sanity dashboard
 
 Until you connect Sanity, the site runs on the sample catalogue in `seed/`, so you can preview it straight away.
 
-```
-app/(site)/            pages: home (intro + windows), /[collection], /p/[product]
-app/studio/            the dashboard (Sanity Studio)
-components/            Intro (shutters, sound, petals), ShutterWindow, ProductCard, ProductView …
-sanity/schemaTypes/    what the dashboard lets you edit (collection, product, site settings)
-lib/data.ts            fetches content from Sanity (or the sample catalogue)
-app/globals.css        Tailwind setup, brand colours, and the custom CSS for the 3D shutters
-seed/ + public/seed/   starter catalogue and photos, imported by `npm run seed`
-public/intro/          intro artwork (shutter textures, village, Positano view)
-```
+See **[Project structure](#project-structure)** at the end for where everything lives and how to make common changes.
 
 ---
 
@@ -31,7 +22,7 @@ Open http://localhost:3000. You'll see the site with the sample products.
 
 ## 2. Create the Sanity project (free)
 
-1. Sign up at [sanity.io](https://www.sanity.io) and go to [sanity.io/manage](https://www.sanity.io/manage) → **Create new project** (name it *Celeste*, dataset *production*).
+1. Sign up at [sanity.io](https://www.sanity.io) and go to [sanity.io/manage](https://www.sanity.io/manage) → **Create new project** (name it _Celeste_, dataset _production_).
 2. Copy the **Project ID** into `.env.local`:
    ```
    NEXT_PUBLIC_SANITY_PROJECT_ID=abc123xy
@@ -41,11 +32,13 @@ Open http://localhost:3000. You'll see the site with the sample products.
 
 ## 3. Import the starter catalogue
 
-1. In the project → **API → Tokens** → *Add API token*, permission **Editor**. Paste it into `.env.local` as `SANITY_API_WRITE_TOKEN`.
+1. In the project → **API → Tokens** → _Add API token_, permission **Editor**. Paste it into `.env.local` as `SANITY_API_WRITE_TOKEN`.
 2. Run:
+
    ```bash
    npm run seed
    ```
+
    This uploads the 6 collections, 166 products and their photos (it takes a few minutes). You can delete the token afterwards.
 
    Running it again later only **adds** what's new (for example after new products are added to `seed/`). Anything you already edited in the dashboard is left alone. To reset everything back to the starter catalogue: `npm run seed -- --overwrite`.
@@ -54,16 +47,16 @@ Restart `npm run dev`, then open http://localhost:3000/studio and log in. Everyt
 
 ## 4. Using the dashboard
 
-| To… | Go to |
-|---|---|
-| Set the WhatsApp number, announcement bar, homepage text, social links | **Site settings** |
-| Add or edit a collection (name, Italian subtitle, fabric swatch, order) | **Collections** |
-| Change the Women / Men / Kids / Accessories photos | **Site settings → Women / Men / Kids / Accessories photos** |
-| Add a product | **All products → +** |
+| To…                                                                     | Go to                                                       |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Set the WhatsApp number, announcement bar, homepage text, social links  | **Site settings**                                           |
+| Add or edit a collection (name, Italian subtitle, fabric swatch, order) | **Collections**                                             |
+| Change the Women / Men / Kids / Accessories photos                      | **Site settings → Women / Men / Kids / Accessories photos** |
+| Add a product                                                           | **All products → +**                                        |
 
 A product has three tabs:
 
-- **Basics**: name, *Generate* the web address, code, collection, **For** (Women / Men / Kids, tick several for unisex pieces) and **Type** (Dresses, Sets, Swim, Bags …), which drive the filters and the /women, /men, /kids pages. Pieces typed as Earrings, Necklaces, Hats, Caps, Bags, Scarves, Pareos or Beach towels appear on **/accessories** instead (still filterable by Women / Men); kids pieces also get a **Girls / Boys** tick; price, sale price, sizes (type a size and press Enter), sold out, "New" label (ticked pieces appear in *New this week* on the homepage), position.
+- **Basics**: name, _Generate_ the web address, code, collection, **For** (Women / Men / Kids, tick several for unisex pieces) and **Type** (Dresses, Sets, Swim, Bags …), which drive the filters and the /women, /men, /kids pages. Pieces typed as Earrings, Necklaces, Hats, Caps, Bags, Scarves, Pareos or Beach towels appear on **/accessories** instead (still filterable by Women / Men); kids pieces also get a **Girls / Boys** tick; price, sale price, sizes (type a size and press Enter), sold out, "New" label (ticked pieces appear in _New this week_ on the homepage), position.
 - **Colours & photos**: one entry per colour, with a name, a swatch hex code (e.g. `#1fa3c9`) and its photos. Drag to reorder; the first photo is the main one, and the second shows on hover.
 - **Details**: description, highlights, fabric, fit note, care, made in.
 
@@ -95,7 +88,8 @@ npm run studio:cors         # allows the live address to log in to the dashboard
 
 ## 6. Instant updates (optional)
 
-In sanity.io/manage → **API → Webhooks** → *Create*:
+In sanity.io/manage → **API → Webhooks** → _Create_:
+
 - URL: `https://YOUR-SITE/api/revalidate?secret=YOUR_SANITY_REVALIDATE_SECRET`
 - Dataset: production, trigger on create/update/delete, HTTP method **POST**.
 
@@ -109,3 +103,71 @@ Now pages refresh the moment you hit Publish.
 - Supplier photos carry watermarks; replace them with clean files when you have them, and make sure you're allowed to use them.
 - On Sanity's free plan your published content is publicly readable through the API. That's fine for a showcase, but don't store private notes (supplier costs, contacts) in the dashboard.
 - The intro plays once per browser session. Visitors can skip it with the button or Esc, and the footer has "Replay the window intro".
+
+---
+
+## Project structure
+
+```
+app/                         Routes only: each file picks data and hands it to components
+  (site)/layout.tsx          every shop page: announcement bar, header, page, footer
+  (site)/page.tsx            homepage: a list of sections, top to bottom
+  (site)/[collection]/       /women /men /kids /accessories AND /carretto /majolica …
+  (site)/p/[slug]/           product pages
+  studio/                    the dashboard (Sanity Studio)
+  api/revalidate/            webhook that refreshes pages when you publish
+  globals.css                index of the style files below
+
+components/
+  layout/                    Header, Nav (menu + phone drawer), Footer, AnnouncementBar
+  home/                      Hero, ShopSections (+ SectionPanels), CollectionsBoard, NewThisWeek, Story, OrderBand
+  pages/                     SectionPage (/women …), CollectionPage (/carretto …), Breadcrumbs
+  catalog/                   ProductCard, ProductGrid (filters), ProductView, Price, Swatch
+  intro/                     Intro (wrapper) → IntroScene (timing) + sound.ts + air.ts (dust & petals) + storage.ts
+  ui/                        Pic (responsive photos), Reveal (scroll-in animation)
+
+lib/
+  catalog.ts                 ★ the shop's vocabulary: sections, product types, accessory types, Girls/Boys, sizes
+  site.ts                    brand name, menu links, WhatsApp greeting
+  types.ts                   Product, Collection, Settings …
+  format.ts                  prices, WhatsApp links
+  data/                      where content comes from
+    index.ts                 the functions pages use (getSettings, getProduct …)
+    source.ts                what a content source must provide, and default settings
+    sanity.ts + queries.ts   the live dashboard (GROQ queries)
+    seed.ts                  the sample catalogue, used until Sanity is connected
+
+sanity/schemaTypes/          what the dashboard lets you edit (product, collection, site settings)
+styles/                      CSS too detailed for Tailwind classes: theme, motion, intro, collections, sections
+scripts/import-seed.mjs      `npm run seed`: imports seed/ into Sanity
+seed/ + public/seed/         starter catalogue and its photos
+public/intro/                intro artwork
+```
+
+**Rules of thumb**
+
+- Pages never talk to Sanity directly. They call `@/lib/data`, so the content source can change without touching them.
+- Lists that appear in several places (sections, product types, sizes) live only in `lib/catalog.ts`. The dashboard, filters, menu and homepage all read from it.
+- Styling uses Tailwind classes in the component. Only multi-step animations and effects go in `styles/`.
+
+### Common changes
+
+| I want to…                                | Change                                                                                                                                                                                                                                                               |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Add a product type (e.g. "Sunglasses")    | Add it to `CLOTHING_TYPES` or `ACCESSORY_TYPES` in `lib/catalog.ts`. It appears in the dashboard dropdown and the filters; accessory types go to /accessories automatically.                                                                                         |
+| Add a whole section (e.g. "Home")         | Add it to `SECTIONS` in `lib/catalog.ts`, then add its filter rows in `FACETS` (`components/pages/SectionPage.tsx`) and its rule in `inSection` (`lib/data/queries.ts` and `lib/data/seed.ts`). The page, menu link, homepage panel and dashboard photo slot follow. |
+| Add, remove or reorder a homepage section | `app/(site)/page.tsx`: it's a short list of components.                                                                                                                                                                                                              |
+| Change a menu link                        | `NAV_LINKS` in `lib/site.ts`.                                                                                                                                                                                                                                        |
+| Change colours or fonts                   | `@theme` in `styles/theme.css` (they become classes like `bg-blue`, `text-terra`).                                                                                                                                                                                   |
+| Add a field to products (e.g. "Material") | Add it in `sanity/schemaTypes/product.ts`, to `PRODUCT` in `lib/data/queries.ts`, to `Product` in `lib/types.ts`, then show it in `components/catalog/ProductView.tsx`.                                                                                              |
+| Change the intro                          | Look: `styles/intro.css` · timing: `components/intro/IntroScene.tsx` · sounds: `sound.ts` · petals: `air.ts`.                                                                                                                                                        |
+
+### Before you push
+
+```bash
+npm run check    # TypeScript + formatting
+npm run format   # fix formatting
+npm run build    # the same build Vercel runs
+```
+
+VS Code: install the recommended extensions when prompted (Prettier, Tailwind). Files are then formatted on save, and the project's own TypeScript version is used.

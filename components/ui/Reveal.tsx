@@ -8,17 +8,24 @@ export function useReveal<T extends HTMLElement>(threshold = 0.18) {
     const el = ref.current
     if (!el) return
     if (!('IntersectionObserver' in window)) return void el.classList.add('shown')
-    const io = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && (el.classList.add('shown'), io.disconnect())),
-      {threshold},
-    )
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (el.classList.add('shown'), io.disconnect())), {
+      threshold,
+    })
     io.observe(el)
     return () => io.disconnect()
   }, [threshold])
   return ref
 }
 
-export default function Reveal({className = '', children, as: Tag = 'div'}: {className?: string; children: React.ReactNode; as?: 'div' | 'figure' | 'section'}) {
+export default function Reveal({
+  className = '',
+  children,
+  as: Tag = 'div',
+}: {
+  className?: string
+  children: React.ReactNode
+  as?: 'div' | 'figure' | 'section'
+}) {
   const ref = useReveal<HTMLDivElement>()
   return (
     <Tag ref={ref as any} className={`rv ${className}`}>

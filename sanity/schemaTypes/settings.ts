@@ -1,4 +1,5 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
+import {SECTIONS} from '../../lib/catalog'
 
 export const settings = defineType({
   name: 'settings',
@@ -21,49 +22,23 @@ export const settings = defineType({
       of: [defineArrayMember({type: 'string'})],
     }),
     defineField({
-      name: 'windows',
-      title: 'Women / Men / Kids / Accessories photos',
-      description: 'The tall photo panels on the homepage (also used at the top of /women, /men, /kids and /accessories). Portrait photos on a plain background work best; use the hotspot to keep the face in view.',
+      name: 'windows', // name kept from the first design, where these were shutter windows
+      title: `${SECTIONS.map((x) => x.label).join(' / ')} photos`,
+      description:
+        'The tall photo panels on the homepage, also used at the top of each section page. Portrait photos on a plain background work best; use the hotspot to keep the face in view.',
       type: 'object',
       options: {collapsible: true},
-      fields: [
+      fields: SECTIONS.map(({slug, label}) =>
         defineField({
-          name: 'women',
-          title: 'Women',
+          name: slug,
+          title: label,
           type: 'object',
           fields: [
             defineField({name: 'image', title: 'Photo', type: 'image', options: {hotspot: true}}),
             defineField({name: 'text', title: 'Line under the name', type: 'string'}),
           ],
         }),
-        defineField({
-          name: 'men',
-          title: 'Men',
-          type: 'object',
-          fields: [
-            defineField({name: 'image', title: 'Photo', type: 'image', options: {hotspot: true}}),
-            defineField({name: 'text', title: 'Line under the name', type: 'string'}),
-          ],
-        }),
-        defineField({
-          name: 'kids',
-          title: 'Kids',
-          type: 'object',
-          fields: [
-            defineField({name: 'image', title: 'Photo', type: 'image', options: {hotspot: true}}),
-        defineField({
-          name: 'accessories',
-          title: 'Accessories',
-          type: 'object',
-          fields: [
-            defineField({name: 'image', title: 'Photo', type: 'image', options: {hotspot: true}}),
-            defineField({name: 'text', title: 'Line under the name', type: 'string'}),
-          ],
-        }),
-            defineField({name: 'text', title: 'Line under the name', type: 'string'}),
-          ],
-        }),
-      ],
+      ),
     }),
     defineField({name: 'tagline', title: 'Intro line', type: 'string', initialValue: 'A summer escape awaits.'}),
     defineField({name: 'heroTitle', title: 'Homepage headline', type: 'string', initialValue: 'The art of Italian summer'}),

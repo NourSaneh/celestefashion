@@ -1,9 +1,6 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
-
-export const AUDIENCES = ['Women', 'Men', 'Kids']
-export const TYPES = ['Dresses', 'Sets', 'Tops & shirts', 'Shorts & skirts', 'Swim', 'Pareos', 'Beach towels', 'Bags', 'Hats', 'Caps', 'Scarves', 'Earrings', 'Necklaces', 'Home']
-
-const SIZE_PRESETS = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'S/M', 'L/XL', 'One size', '2Y', '4Y', '6Y', '8Y', '10Y', '12Y', '14Y']
+// the lists of sections, types and sizes are shared with the website
+import {ACCESSORY_TYPES, AUDIENCE_LABELS, KIDS_GROUPS, PRODUCT_TYPES, SIZE_PRESETS} from '../../lib/catalog'
 
 export const product = defineType({
   name: 'product',
@@ -41,7 +38,7 @@ export const product = defineType({
       type: 'array',
       group: 'main',
       of: [defineArrayMember({type: 'string'})],
-      options: {list: AUDIENCES, layout: 'grid'},
+      options: {list: [...AUDIENCE_LABELS], layout: 'grid'},
       initialValue: ['Women'],
     }),
     defineField({
@@ -51,16 +48,16 @@ export const product = defineType({
       type: 'array',
       group: 'main',
       of: [defineArrayMember({type: 'string'})],
-      options: {list: ['Girls', 'Boys'], layout: 'grid'},
+      options: {list: [...KIDS_GROUPS], layout: 'grid'},
       hidden: ({document}) => !(document?.audience as string[] | undefined)?.includes('Kids'),
     }),
     defineField({
       name: 'type',
       title: 'Type',
-      description: 'Used for the filter buttons.',
+      description: `Used for the filter buttons. ${ACCESSORY_TYPES.join(', ')} appear on the Accessories page.`,
       type: 'string',
       group: 'main',
-      options: {list: TYPES, layout: 'dropdown'},
+      options: {list: [...PRODUCT_TYPES], layout: 'dropdown'},
       initialValue: 'Dresses',
       validation: (r) => r.required(),
     }),
@@ -94,8 +91,21 @@ export const product = defineType({
       options: {layout: 'tags'},
     }),
     defineField({name: 'soldOut', title: 'Sold out', type: 'boolean', group: 'main', initialValue: false}),
-    defineField({name: 'featured', title: 'New / featured', description: 'Shows a "New" label.', type: 'boolean', group: 'main', initialValue: false}),
-    defineField({name: 'sortOrder', title: 'Position in collection', description: 'Lower numbers show first.', type: 'number', group: 'main'}),
+    defineField({
+      name: 'featured',
+      title: 'New / featured',
+      description: 'Shows a "New" label.',
+      type: 'boolean',
+      group: 'main',
+      initialValue: false,
+    }),
+    defineField({
+      name: 'sortOrder',
+      title: 'Position in collection',
+      description: 'Lower numbers show first.',
+      type: 'number',
+      group: 'main',
+    }),
 
     defineField({
       name: 'colours',
@@ -142,7 +152,13 @@ export const product = defineType({
       of: [defineArrayMember({type: 'string'})],
     }),
     defineField({name: 'fabric', title: 'Fabric', description: 'e.g. 100% cotton', type: 'string', group: 'details'}),
-    defineField({name: 'fit', title: 'Fit & sizing note', description: 'e.g. "Model wears S. Relaxed fit."', type: 'string', group: 'details'}),
+    defineField({
+      name: 'fit',
+      title: 'Fit & sizing note',
+      description: 'e.g. "Model wears S. Relaxed fit."',
+      type: 'string',
+      group: 'details',
+    }),
     defineField({name: 'care', title: 'Care', type: 'text', rows: 2, group: 'details'}),
     defineField({name: 'madeIn', title: 'Made in', type: 'string', group: 'details', initialValue: 'Italy'}),
   ],

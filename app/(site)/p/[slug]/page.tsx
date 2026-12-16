@@ -1,8 +1,8 @@
 import type {Metadata} from 'next'
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
-import ProductCard from '@/components/ProductCard'
-import ProductView from '@/components/ProductView'
+import ProductCard from '@/components/catalog/ProductCard'
+import ProductView from '@/components/catalog/ProductView'
 import {getCollection, getProduct, getProductSlugs, getSettings} from '@/lib/data'
 
 export const revalidate = 60
@@ -15,7 +15,11 @@ export async function generateMetadata({params}: {params: Promise<{slug: string}
   const p = await getProduct((await params).slug)
   if (!p) return {}
   const img = p.colours[0]?.images[0]?.large
-  return {title: p.name, description: p.description ?? `${p.name} from the ${p.collection.title} collection.`, openGraph: {images: img ? [img] : []}}
+  return {
+    title: p.name,
+    description: p.description ?? `${p.name} from the ${p.collection.title} collection.`,
+    openGraph: {images: img ? [img] : []},
+  }
 }
 
 export default async function ProductPage({params}: {params: Promise<{slug: string}>}) {

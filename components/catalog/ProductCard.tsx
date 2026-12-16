@@ -1,8 +1,9 @@
 'use client'
 import Link from 'next/link'
 import {useState} from 'react'
+import {CENTRED_PHOTO_TYPES} from '@/lib/catalog'
 import type {Product} from '@/lib/types'
-import Pic from './Pic'
+import Pic from '@/components/ui/Pic'
 import Price from './Price'
 
 // cards are ~260px wide on desktop, full width (minus gutters) on small phones
@@ -23,11 +24,16 @@ export default function ProductCard({p, currency, i, priority = false}: {p: Prod
           sizes={CARD_SIZES}
           priority={priority}
           className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-105"
-          pos={['Caps', 'Hats', 'Bags', 'Home', 'Pareos', 'Beach towels', 'Scarves', 'Earrings', 'Necklaces'].includes(p.type ?? '') ? '50% 50%' : img.pos}
+          pos={CENTRED_PHOTO_TYPES.includes(p.type ?? '') ? '50% 50%' : img.pos}
         />
         {colour.images[1] && (
           // second photo fades in on hover
-          <Pic img={colour.images[1]} alt="" sizes={CARD_SIZES} className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+          <Pic
+            img={colour.images[1]}
+            alt=""
+            sizes={CARD_SIZES}
+            className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          />
         )}
         <span className="absolute left-2 top-2 flex gap-1.5 sm:left-3 sm:top-3">
           {p.soldOut && <span className="rounded-full bg-ink/85 px-3 py-1 text-xs tracking-wider text-white">SOLD OUT</span>}

@@ -13,7 +13,11 @@ import {createReadStream, readFileSync} from 'node:fs'
 import {basename, join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
-const {NEXT_PUBLIC_SANITY_PROJECT_ID: projectId, NEXT_PUBLIC_SANITY_DATASET: dataset = 'production', SANITY_API_WRITE_TOKEN: token} = process.env
+const {
+  NEXT_PUBLIC_SANITY_PROJECT_ID: projectId,
+  NEXT_PUBLIC_SANITY_DATASET: dataset = 'production',
+  SANITY_API_WRITE_TOKEN: token,
+} = process.env
 if (!projectId || !token) {
   console.error('Missing NEXT_PUBLIC_SANITY_PROJECT_ID or SANITY_API_WRITE_TOKEN in .env.local')
   process.exit(1)
@@ -58,7 +62,10 @@ const uploaded = new Map()
 async function image(file) {
   if (!uploaded.has(file)) {
     // a fresh stream per attempt; Sanity recognises identical photos, so a retry never makes duplicates
-    const asset = await retry(() => client.assets.upload('image', createReadStream(join(imgDir, file)), {filename: basename(file)}), `uploading ${file}`)
+    const asset = await retry(
+      () => client.assets.upload('image', createReadStream(join(imgDir, file)), {filename: basename(file)}),
+      `uploading ${file}`,
+    )
     uploaded.set(file, asset._id)
     process.stdout.write('.')
   }
@@ -69,7 +76,13 @@ const key = () => Math.random().toString(36).slice(2, 10)
 console.log('Uploading photos')
 const {windows, ...settings} = data.settings
 const win = async (k) => ({_type: 'object', text: windows[k].text, image: await image(windows[k].image)})
-if (!has('siteSettings')) await save({_id: 'siteSettings', _type: 'settings', ...settings, windows: {women: await win('women'), men: await win('men'), kids: await win('kids'), accessories: await win('accessories')}})
+if (!has('siteSettings'))
+  await save({
+    _id: 'siteSettings',
+    _type: 'settings',
+    ...settings,
+    windows: {women: await win('women'), men: await win('men'), kids: await win('kids'), accessories: await win('accessories')},
+  })
 
 for (const c of data.collections) {
   if (has(`collection-${c.slug}`)) continue
@@ -131,7 +144,9 @@ if (!overwrite) {
     const now = await client.fetch(`*[_id == "siteSettings"][0].windows.accessories.image.asset._ref`)
     if (!now) {
       const img = await image(acc.image)
-      tx.patch('siteSettings', (x) => x.setIfMissing({windows: {}}).set({'windows.accessories': {_type: 'object', text: acc.text, image: img}}))
+      tx.patch('siteSettings', (x) =>
+        x.setIfMissing({windows: {}}).set({'windows.accessories': {_type: 'object', text: acc.text, image: img}}),
+      )
       filled++
     }
   }
@@ -142,4 +157,6 @@ if (added === 0 && filled === 0 && uploaded.size === 0) {
   process.exit(0)
 }
 await flush()
-console.log(`\nDone: ${overwrite ? 'replaced' : 'added'} ${added} collections/products, updated ${filled}, uploaded ${uploaded.size} photos.`)
+console.log(
+  `\nDone: ${overwrite ? 'replaced' : 'added'} ${added} collections/products, updated ${filled}, uploaded ${uploaded.size} photos.`,
+)

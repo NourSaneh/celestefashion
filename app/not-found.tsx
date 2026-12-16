@@ -15,7 +15,11 @@ export default function NotFound() {
           ['/men', 'Men'],
           ['/kids', 'Kids'],
         ].map(([href, label]) => (
-          <Link key={href} href={href} className={`pill ${href === '/' ? 'bg-blue text-ivory hover:bg-terra' : 'border border-line bg-card hover:border-terra'}`}>
+          <Link
+            key={href}
+            href={href}
+            className={`pill ${href === '/' ? 'bg-blue text-ivory hover:bg-terra' : 'border border-line bg-card hover:border-terra'}`}
+          >
             {label}
           </Link>
         ))}
