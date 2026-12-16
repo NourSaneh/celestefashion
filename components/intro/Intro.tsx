@@ -1,3 +1,4 @@
+import {preload} from 'react-dom'
 import IntroScene from './IntroScene'
 import {INTRO_SEEN_KEY} from './storage'
 
@@ -7,6 +8,8 @@ import {INTRO_SEEN_KEY} from './storage'
  * this session never get a flash of it (CSS: .intro-seen #intro {display: none}).
  */
 export default function Intro({tagline}: {tagline: string}) {
+  // the intro's backdrop and shutter textures are CSS backgrounds, which browsers find late: ask for them up front
+  for (const f of ['town', 'leaf-l', 'leaf-r']) preload(`/intro/${f}.webp`, {as: 'image', fetchPriority: 'high'})
   return (
     <>
       <script

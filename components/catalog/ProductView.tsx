@@ -29,7 +29,7 @@ export default function ProductView({p, currency, whatsapp, url}: {p: Product; c
           <div className="flex gap-2 overflow-x-auto sm:flex-col" role="group" aria-label="Photos">
             {imgs.map((im, j) => (
               <button
-                key={im.src}
+                key={j}
                 type="button"
                 aria-label={`Photo ${j + 1}`}
                 aria-pressed={j === i}
@@ -43,7 +43,7 @@ export default function ProductView({p, currency, whatsapp, url}: {p: Product; c
         )}
         <div className="relative flex-1 overflow-hidden rounded bg-[#e9f2f7]">
           <Pic
-            key={img.large}
+            key={`${c}-${i}`}
             img={img}
             large
             priority

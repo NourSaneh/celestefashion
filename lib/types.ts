@@ -2,8 +2,13 @@ import type {Section} from './catalog'
 
 export type {Section}
 
-/** A photo, ready for <Pic>. src: card size · srcSet: every size for the browser to choose from · large: product page · lqip: tiny blurred preview */
-export type Img = {src: string; large: string; pos: string; srcSet?: string; lqip?: string}
+/**
+ * A photo, kept compact so pages stay light: sizes are worked out from it by lib/img.ts.
+ *  - Sanity photos: `base` is the CDN address without a width.
+ *  - Sample-catalogue photos: `small` (480px WebP) and `file` (1000px JPG).
+ * While it loads, <Pic> shows `lqip` (a tiny blurred copy, product pages) or `bg` (its main colour, lists).
+ */
+export type Img = {base?: string; small?: string; file?: string; pos: string; lqip?: string; bg?: string}
 
 export type Colour = {name: string; hex: string; images: Img[]}
 
@@ -29,6 +34,8 @@ export type Product = {
   care?: string
   madeIn?: string
   collection: {slug: string; title: string}
+  /** Product page only: a few more pieces from the same collection */
+  related?: Product[]
 }
 
 export type Collection = {

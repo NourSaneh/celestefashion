@@ -16,9 +16,10 @@ export default function ProductCard({p, currency, i, priority = false}: {p: Prod
   const href = `/p/${p.slug}`
   return (
     <article className="pc group" style={{animationDelay: `${i * 0.06}s`}}>
-      <Link href={href} className="relative block aspect-[3/4] overflow-hidden rounded bg-[#e9f2f7]">
+      {/* prefetch on hover/tap only: a grid of ~90 cards would otherwise download ~90 product pages while scrolling */}
+      <Link href={href} prefetch={false} className="relative block aspect-[3/4] overflow-hidden rounded bg-[#e9f2f7]">
         <Pic
-          key={img.src}
+          key={c}
           img={img}
           alt={`${p.name}, ${colour.name}`}
           sizes={CARD_SIZES}
@@ -41,7 +42,7 @@ export default function ProductCard({p, currency, i, priority = false}: {p: Prod
         </span>
       </Link>
       <h3 className="mt-3 text-[18px] leading-[1.1] sm:mt-3.5 sm:text-[23px]">
-        <Link href={href} className="hover:underline hover:decoration-terra hover:underline-offset-4">
+        <Link href={href} prefetch={false} className="hover:underline hover:decoration-terra hover:underline-offset-4">
           {p.name}
         </Link>
       </h3>

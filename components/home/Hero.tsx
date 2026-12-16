@@ -2,7 +2,19 @@
 export default function Hero({title, text}: {title: string; text?: string}) {
   return (
     <section className="relative flex min-h-[min(88vh,860px)] items-end overflow-hidden bg-[#0a2438] text-white">
-      <div className="hbg absolute inset-0 bg-[url(/intro/hero.webp)] bg-cover bg-[center_40%]" aria-hidden="true" />
+      <div className="hbg absolute inset-0" aria-hidden="true">
+        {/* the first big picture on the page: loaded early, smaller file on phones */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/intro/hero.webp"
+          srcSet="/intro/hero-800.webp 800w, /intro/hero.webp 1288w"
+          sizes="100vw"
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+          className="h-full w-full object-cover object-[center_40%]"
+        />
+      </div>
       <div className="absolute inset-0 z-[1] bg-gradient-to-b from-transparent from-40% to-[#031c2e]/75" />
       <div className="relative z-[2] mx-auto w-full max-w-[1240px] px-5 py-[clamp(28px,6vw,72px)]">
         <h1 className="max-w-[11em] text-[clamp(42px,7vw,84px)] text-white [text-shadow:0_2px_24px_rgba(0,0,0,.35)]">

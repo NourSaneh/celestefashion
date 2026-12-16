@@ -8,7 +8,8 @@ import Intro from '@/components/intro/Intro'
 import {SECTIONS} from '@/lib/catalog'
 import {getCollections, getFeatured, getSectionCounts, getSettings} from '@/lib/data'
 
-export const revalidate = 60
+// Rebuilt at most once an hour from Sanity, or right away when you publish (webhook → /api/revalidate)
+export const revalidate = 3600
 
 /** The homepage, top to bottom. To add, remove or reorder a section, edit the list below. */
 export default async function Home() {

@@ -3,9 +3,11 @@ import Link from 'next/link'
 import {notFound} from 'next/navigation'
 import ProductCard from '@/components/catalog/ProductCard'
 import ProductView from '@/components/catalog/ProductView'
-import {getCollection, getProduct, getProductSlugs, getSettings} from '@/lib/data'
+import {getProduct, getProductSlugs, getSettings} from '@/lib/data'
+import {imgLarge} from '@/lib/img'
 
-export const revalidate = 60
+// Rebuilt at most once an hour from Sanity, or right away when you publish (webhook → /api/revalidate)
+export const revalidate = 3600
 
 export async function generateStaticParams() {
   return (await getProductSlugs()).map((slug) => ({slug}))
@@ -14,7 +16,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({params}: {params: Promise<{slug: string}>}): Promise<Metadata> {
   const p = await getProduct((await params).slug)
   if (!p) return {}
-  const img = p.colours[0]?.images[0]?.large
+  const first = p.colours[0]?.images[0]
+  const img = first && imgLarge(first)
   return {
     title: p.name,
     description: p.description ?? `${p.name} from the ${p.collection.title} collection.`,
@@ -26,8 +29,7 @@ export default async function ProductPage({params}: {params: Promise<{slug: stri
   const {slug} = await params
   const [p, s] = await Promise.all([getProduct(slug), getSettings()])
   if (!p) notFound()
-  const col = await getCollection(p.collection.slug)
-  const more = (col?.products ?? []).filter((x) => x.slug !== p.slug).slice(0, 4)
+  const more = p.related ?? []
   const site = process.env.NEXT_PUBLIC_SITE_URL || ''
   const url = `${site}/p/${p.slug}`
 

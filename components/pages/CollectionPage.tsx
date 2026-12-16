@@ -3,6 +3,7 @@ import {notFound} from 'next/navigation'
 import ProductGrid from '@/components/catalog/ProductGrid'
 import Swatch from '@/components/catalog/Swatch'
 import {getCollection, getCollections, getSettings} from '@/lib/data'
+import {imgAt} from '@/lib/img'
 import Breadcrumbs from './Breadcrumbs'
 
 /** /carretto, /majolica …: the swatch, the collection's story, links to the others, the grid, then the next collection. */
@@ -35,7 +36,7 @@ export default async function CollectionPage({slug}: {slug: string}) {
                   className="flex items-center gap-2.5 rounded-full border border-line bg-card py-1.5 pl-1.5 pr-4 text-[15px] transition-colors hover:border-terra"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={o.swatch.src} alt="" className="size-8 rounded-full object-cover" />
+                  <img src={imgAt(o.swatch, 320)} alt="" loading="lazy" className="size-8 rounded-full object-cover" />
                   {o.title}
                 </Link>
               ))}

@@ -3,14 +3,14 @@ import {dataset, projectId} from '../env'
 
 const builder = createImageUrlBuilder({projectId, dataset})
 
-type SanityImage = {asset?: {_ref?: string; _id?: string; metadata?: {lqip?: string}}; hotspot?: {x: number; y: number}; crop?: object}
+type SanityImage = {asset?: {_ref?: string; _id?: string}; hotspot?: {x: number; y: number}; crop?: object}
 
-/** Sanity's image CDN resizes on the fly and serves WebP/AVIF to browsers that support them. */
-export const imageUrl = (img: SanityImage | undefined, width: number) =>
-  img?.asset ? builder.image(img).width(width).fit('max').auto('format').quality(75).url() : ''
-
-const WIDTHS = [320, 480, 640, 960, 1280, 1600]
-export const imageSrcSet = (img: SanityImage | undefined) => (img?.asset ? WIDTHS.map((w) => `${imageUrl(img, w)} ${w}w`).join(', ') : '')
+/**
+ * The CDN address of a photo without a width (lib/img.ts adds `&w=` for each size).
+ * Sanity's CDN applies the dashboard crop, resizes on the fly and serves WebP/AVIF where supported.
+ */
+export const imageBase = (img: SanityImage | undefined) =>
+  img?.asset ? builder.image(img).fit('max').auto('format').quality(75).url() : undefined
 
 /** CSS object-position from the hotspot editors set in the dashboard. */
 export const focus = (img: SanityImage | undefined, fallback = '50% 25%') =>

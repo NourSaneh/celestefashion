@@ -60,7 +60,7 @@ A product has three tabs:
 - **Colours & photos**: one entry per colour, with a name, a swatch hex code (e.g. `#1fa3c9`) and its photos. Drag to reorder; the first photo is the main one, and the second shows on hover.
 - **Details**: description, highlights, fabric, fit note, care, made in.
 
-Press **Publish**. The site picks up the change within a minute (instantly if you add the webhook in step 6). Leave the price empty to show "Price on request".
+Press **Publish**. With the webhook from step 6 the site updates straight away; without it, within an hour. Leave the price empty to show "Price on request".
 
 Tips: photos can be any size; Sanity resizes and compresses them for each screen. Use the **hotspot** (crop icon) on a photo to choose which part stays in view.
 
@@ -86,14 +86,22 @@ npm run studio:cors         # allows the live address to log in to the dashboard
 
 `studio:register` lists the Studio in sanity.io/manage and uploads the schema; `studio:cors` adds `https://celestefashion.vercel.app` to the allowed origins with credentials. If you later move to your own domain, change both addresses in `package.json` and run them again.
 
-## 6. Instant updates (optional)
+## 6. Instant updates (recommended)
 
-In sanity.io/manage → **API → Webhooks** → _Create_:
-
-- URL: `https://YOUR-SITE/api/revalidate?secret=YOUR_SANITY_REVALIDATE_SECRET`
-- Dataset: production, trigger on create/update/delete, HTTP method **POST**.
+1. Make up a long random password and add it in Vercel → Settings → **Environment Variables** as `SANITY_REVALIDATE_SECRET`, then redeploy.
+2. In sanity.io/manage → **API → Webhooks** → _Create_:
+   - URL: `https://celestefashion.vercel.app/api/revalidate?secret=THAT_PASSWORD`
+   - Dataset: production, trigger on create/update/delete, HTTP method **POST**.
 
 Now pages refresh the moment you hit Publish.
+
+### How the site stays fast and inside Sanity's free plan
+
+- **Visitors never touch Sanity's query API.** Pages are built once and served from Vercel's cache worldwide; Vercel also spreads the traffic (no load balancer to manage).
+- **Pages are rebuilt at most once an hour**, or right after you publish (webhook). Each query result is shared by every page that needs it, and goes to Sanity's API CDN (1M requests/month free).
+- **Photos** come from Sanity's image CDN, which doesn't count as requests, only bandwidth (100 GB/month free). Each visitor downloads only the size their screen needs, as WebP/AVIF.
+- **Pages are light**: list pages carry only what a card shows; the full details load on the product page.
+- **Switching sections is instant**: the menu and section tabs fetch those pages in the background, and pages already seen are reused for 5 minutes. Product pages load when you hover or tap a card.
 
 ---
 

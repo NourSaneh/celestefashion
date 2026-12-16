@@ -1,5 +1,5 @@
 import {client} from '@/sanity/lib/client'
-import {focus, imageSrcSet, imageUrl} from '@/sanity/lib/image'
+import {focus, imageBase} from '@/sanity/lib/image'
 import {ACCESSORY_TYPES, SECTIONS, sectionLabel, type Section} from '../catalog'
 import type {Collection, Img, Product, Settings} from '../types'
 import * as q from './queries'
@@ -7,8 +7,16 @@ import {ACCESSORIES_FALLBACK_TEXT, DEFAULT_SETTINGS, type ContentSource} from '.
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- raw query results are mapped into typed objects below */
 
-/** Pages refresh their content from the dashboard at most once a minute (or right away via /api/revalidate). */
-const fetchOptions: {next: {revalidate: number; tags: string[]}} = {next: {revalidate: 60, tags: ['sanity']}}
+/*
+ * How Sanity is used (keeping well inside the free plan):
+ *  - Visitors never query Sanity. Pages are built here and served from Vercel's cache worldwide.
+ *  - Each query's result is cached by Next.js for an hour and shared by every page that asks for it,
+ *    so a rebuild of 100 pages that all need the settings still makes one settings request.
+ *  - Queries go to Sanity's API CDN (useCdn: true), which has the bigger free quota (1M/month).
+ *  - Publishing in the dashboard calls the webhook (/api/revalidate), which clears the 'sanity' tag
+ *    so changes show straight away instead of waiting for the hour.
+ */
+const fetchOptions: {next: {revalidate: number; tags: string[]}} = {next: {revalidate: 3600, tags: ['sanity']}}
 
 /**
  * Every query goes through here: a plain-string query, plain params and typed caching options.
@@ -23,26 +31,33 @@ const acc = [...ACCESSORY_TYPES]
 
 // ---------- mapping raw results into the site's types ----------
 
-const toImg = (img: any, fallbackPos?: string): Img => ({
-  src: imageUrl(img, 480),
-  srcSet: imageSrcSet(img),
-  large: imageUrl(img, 1600),
-  lqip: img?.asset?.metadata?.lqip,
-  pos: focus(img, fallbackPos),
-})
+/** Drop empty fields: every byte here is sent to the browser once per product. */
+const compact = <T extends object>(o: T): T => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null && v !== '')) as T
 
-const toProduct = (p: any): Product => ({
-  ...p,
-  audience: p.audience ?? [],
-  kidsFor: p.kidsFor ?? [],
-  sizes: p.sizes ?? [],
-  colours: (p.colours ?? [])
-    .filter((c: any) => c?.images?.length)
-    .map((c: any) => ({name: c.name, hex: c.hex, images: c.images.map((i: any) => toImg(i))})),
-})
+const toImg = (img: any, fallbackPos?: string): Img =>
+  compact({
+    base: imageBase(img),
+    pos: focus(img, fallbackPos),
+    lqip: img?.asset?.metadata?.lqip,
+    bg: img?.asset?.metadata?.palette?.dominant?.background,
+  })
+
+const toProduct = (p: any): Product =>
+  compact({
+    ...p,
+    audience: p.audience ?? [],
+    kidsFor: p.kidsFor?.length ? p.kidsFor : undefined,
+    sizes: p.sizes ?? [],
+    colours: (p.colours ?? [])
+      .filter((c: any) => c?.images?.length)
+      .map((c: any) => ({name: c.name, hex: c.hex, images: c.images.map((i: any) => toImg(i))})),
+    related: p.related ? withPhotos(p.related.map(toProduct)) : undefined,
+  })
 
 /** A product without any photo isn't shown. */
-const withPhotos = (ps: Product[]) => ps.filter((p) => p.colours.length)
+function withPhotos(ps: Product[]) {
+  return ps.filter((p) => p.colours.length)
+}
 
 const toCollection = (c: any): Collection => ({
   slug: c.slug,
