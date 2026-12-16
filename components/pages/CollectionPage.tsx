@@ -17,34 +17,39 @@ export default async function CollectionPage({slug}: {slug: string}) {
 
   return (
     <>
+      {/* a compact header: small fabric sample beside the title, so the pieces start near the top of the screen */}
       <section className="board">
-        <div className="mx-auto grid max-w-[1240px] items-center gap-[clamp(28px,5vw,72px)] px-5 py-[clamp(36px,5vw,76px)] md:grid-cols-[minmax(0,.7fr)_minmax(0,1.3fr)]">
-          <div className="mx-auto w-[min(360px,72%)]">
+        <div className="mx-auto max-w-[1240px] px-5 py-[clamp(20px,3vw,40px)]">
+          <Breadcrumbs title={c.title} />
+          <div className="grid grid-cols-[clamp(72px,10vw,132px)_minmax(0,1fr)] items-center gap-[clamp(16px,3vw,36px)]">
             <Swatch c={c} size="lg" />
+            <div>
+              <h1 className="text-[clamp(28px,4vw,48px)] leading-[1.05]">{c.title}</h1>
+              {c.description && <p className="mt-2 hidden max-w-[40em] text-muted sm:block">{c.description}</p>}
+              <p className="mt-2 text-[13px] tracking-[.08em] text-muted">{products.length} PIECES</p>
+            </div>
           </div>
-          <div>
-            <Breadcrumbs title={c.title} />
-            <h1 className="text-[clamp(32px,5.5vw,64px)]">{c.title}</h1>
-            {c.description && <p className="mt-4 max-w-[30em] text-lg text-muted">{c.description}</p>}
-            <p className="mt-5 text-[13px] tracking-[.08em] text-muted">{products.length} PIECES</p>
-            <div className="mt-7 flex flex-wrap gap-2.5">
+          {c.description && <p className="mt-3 text-[15px] text-muted sm:hidden">{c.description}</p>}
+          {others.length > 0 && (
+            <div className="strip -mx-5 mt-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+              <span className="shrink-0 self-center whitespace-nowrap pr-1 text-[13px] tracking-[.08em] text-muted">ALSO SEE</span>
               {others.map((o) => (
                 <Link
                   key={o.slug}
                   href={`/${o.slug}`}
-                  className="flex items-center gap-2.5 rounded-full border border-line bg-card py-1.5 pl-1.5 pr-4 text-[15px] transition-colors hover:border-rose"
+                  className="flex shrink-0 items-center gap-2 rounded-full border border-line bg-card py-1 pl-1 pr-3.5 text-[14px] transition-colors hover:border-rose"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={imgAt(o.swatch, 320)} alt="" loading="lazy" className="size-8 rounded-full object-cover" />
+                  <img src={imgAt(o.swatch, 320)} alt="" loading="lazy" className="size-7 rounded-full object-cover" />
                   {o.title}
                 </Link>
               ))}
             </div>
-          </div>
+          )}
         </div>
       </section>
 
-      <div className="pt-8">
+      <div className="pt-6">
         <ProductGrid products={products} currency={s.currency} facets={['for', 'type']} />
       </div>
 

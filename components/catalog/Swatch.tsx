@@ -12,7 +12,7 @@ export default function Swatch({c, size = 'md'}: {c: Collection; size?: 'md' | '
             <Pic
               img={c.swatch}
               alt={`${c.title} print`}
-              sizes={size === 'lg' ? '360px' : '(max-width: 640px) 45vw, 200px'}
+              sizes={size === 'lg' ? '140px' : '(max-width: 640px) 45vw, 200px'}
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
           </div>
