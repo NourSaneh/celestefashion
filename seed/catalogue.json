@@ -66,9 +66,17 @@
    "slug": "mare",
    "title": "Mare",
    "subtitle": "Swim & beach",
-   "description": "Bikinis, swim shorts, pareos, beach bags and Positano caps: everything for the day by the sea.",
+   "description": "Bikinis, swim shorts, pareos, beach towels, bucket hats and Positano caps: everything for the day by the sea.",
    "order": 5,
    "swatch": "swatch-mare.jpg"
+  },
+  {
+   "slug": "bijoux",
+   "title": "Bijoux",
+   "subtitle": "Handmade jewellery",
+   "description": "Beaded necklaces, lace tassel earrings and coral branches, threaded by hand to wear with every print.",
+   "order": 6,
+   "swatch": "swatch-bijoux.jpg"
   }
  ],
  "products": [
@@ -2101,7 +2109,10 @@
      ]
     }
    ],
-   "madeIn": "Italy"
+   "madeIn": "Italy",
+   "kidsFor": [
+    "Girls"
+   ]
   },
   {
    "slug": "mens-majolica-shirt",
@@ -2275,7 +2286,10 @@
      ]
     }
    ],
-   "madeIn": "Italy"
+   "madeIn": "Italy",
+   "kidsFor": [
+    "Boys"
+   ]
   },
   {
    "slug": "majolica-off-shoulder-playsuit",
@@ -2928,7 +2942,10 @@
      ]
     }
    ],
-   "madeIn": "Italy"
+   "madeIn": "Italy",
+   "kidsFor": [
+    "Girls"
+   ]
   },
   {
    "slug": "lemon-majolica-swim-shorts",
@@ -3078,7 +3095,10 @@
      ]
     }
    ],
-   "madeIn": "Italy"
+   "madeIn": "Italy",
+   "kidsFor": [
+    "Boys"
+   ]
   },
   {
    "slug": "boys-majolica-swim-shorts",
@@ -3108,7 +3128,10 @@
      ]
     }
    ],
-   "madeIn": "Italy"
+   "madeIn": "Italy",
+   "kidsFor": [
+    "Boys"
+   ]
   },
   {
    "slug": "majolica-lemon-pareo",
@@ -3653,6 +3676,1355 @@
      "hex": "#e0553f",
      "images": [
       "ew125-corallo.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lace-petal-tassel-earrings",
+   "name": "Lace Petal Tassel Earrings",
+   "code": "CC712",
+   "collection": "bijoux",
+   "audience": [
+    "Women"
+   ],
+   "type": "Earrings",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 121,
+   "featured": true,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#2bb5c4",
+     "images": [
+      "cc712.jpg"
+     ]
+    },
+    {
+     "name": "Rosa",
+     "hex": "#ef8fb0",
+     "images": [
+      "cc712-rosa.jpg"
+     ]
+    },
+    {
+     "name": "Rosso",
+     "hex": "#d8312b",
+     "images": [
+      "cc712-rosso.jpg"
+     ]
+    },
+    {
+     "name": "Giallo",
+     "hex": "#e7b83d",
+     "images": [
+      "cc712-giallo.jpg"
+     ]
+    },
+    {
+     "name": "Arancio",
+     "hex": "#e0642a",
+     "images": [
+      "cc712-arancio.jpg"
+     ]
+    },
+    {
+     "name": "Blu",
+     "hex": "#2453b8",
+     "images": [
+      "cc712-viola.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "white-lace-fringe-earrings",
+   "name": "White Lace Fringe Earrings",
+   "code": "C4018",
+   "collection": "bijoux",
+   "audience": [
+    "Women"
+   ],
+   "type": "Earrings",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 122,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "c4018.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "pompom-hoop-earrings",
+   "name": "Pompom Hoop Earrings",
+   "code": "CC731",
+   "collection": "bijoux",
+   "audience": [
+    "Women"
+   ],
+   "type": "Earrings",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 123,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Blu",
+     "hex": "#2453b8",
+     "images": [
+      "cc731-3.jpg"
+     ]
+    },
+    {
+     "name": "Viola",
+     "hex": "#6f4bb0",
+     "images": [
+      "cc731-5.jpg"
+     ]
+    },
+    {
+     "name": "Rosso",
+     "hex": "#d8312b",
+     "images": [
+      "cc731-7.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "geometric-drop-earrings",
+   "name": "Geometric Drop Earrings",
+   "code": "CC733",
+   "collection": "bijoux",
+   "audience": [
+    "Women"
+   ],
+   "type": "Earrings",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 124,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Giallo",
+     "hex": "#e7b83d",
+     "images": [
+      "cc733-giallo.jpg"
+     ]
+    },
+    {
+     "name": "Nero",
+     "hex": "#1d1d1d",
+     "images": [
+      "cc733-5.jpg"
+     ]
+    },
+    {
+     "name": "Turchese",
+     "hex": "#2bb5c4",
+     "images": [
+      "cc733-6.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "shell-and-pompom-earrings",
+   "name": "Shell & Pompom Earrings",
+   "code": "DV1218",
+   "collection": "bijoux",
+   "audience": [
+    "Women"
+   ],
+   "type": "Earrings",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 125,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Verde",
+     "hex": "#2f9e47",
+     "images": [
+      "dv1218-verde.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "beaded-tassel-earrings",
+   "name": "Beaded Tassel Earrings",
+   "code": "DV734",
+   "collection": "bijoux",
+   "audience": [
+    "Women"
+   ],
+   "type": "Earrings",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 126,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Celeste",
+     "hex": "#7fc4e8",
+     "images": [
+      "dv734-celeste.jpg"
+     ]
+    },
+    {
+     "name": "Nero",
+     "hex": "#1d1d1d",
+     "images": [
+      "dv734-nero.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "dreamcatcher-earrings",
+   "name": "Dreamcatcher Earrings",
+   "code": "DV739",
+   "collection": "bijoux",
+   "audience": [
+    "Women"
+   ],
+   "type": "Earrings",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 127,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dv739-white.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "pompom-dreamcatcher-earrings",
+   "name": "Pompom Dreamcatcher Earrings",
+   "code": "JTE9672",
+   "collection": "bijoux",
+   "audience": [
+    "Women"
+   ],
+   "type": "Earrings",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 128,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Rosso",
+     "hex": "#d8312b",
+     "images": [
+      "jte9672-rosso.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "long-beaded-charm-necklace",
+   "name": "Long Beaded Charm Necklace",
+   "code": "CC691",
+   "collection": "bijoux",
+   "audience": [
+    "Women"
+   ],
+   "type": "Necklaces",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 129,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Viola",
+     "hex": "#6f4bb0",
+     "images": [
+      "cc691-viola.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "long-seed-bead-necklace",
+   "name": "Long Seed-Bead Necklace",
+   "code": "DV736",
+   "collection": "bijoux",
+   "audience": [
+    "Women"
+   ],
+   "type": "Necklaces",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 130,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Rosso",
+     "hex": "#d8312b",
+     "images": [
+      "dv736-red.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "coral-branch-collar",
+   "name": "Coral Branch Collar",
+   "code": "S1709",
+   "collection": "bijoux",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Necklaces",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 131,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#2bb5c4",
+     "images": [
+      "s1709-turchese.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "multi-strand-lemon-bead-necklace",
+   "name": "Multi-Strand Lemon Bead Necklace",
+   "code": "EC807",
+   "collection": "bijoux",
+   "audience": [
+    "Women"
+   ],
+   "type": "Necklaces",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 132,
+   "featured": true,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#2bb5c4",
+     "images": [
+      "ec807-turchese-1.jpg"
+     ]
+    },
+    {
+     "name": "Rosa",
+     "hex": "#ef8fb0",
+     "images": [
+      "ec807-rosa-1.jpg"
+     ]
+    },
+    {
+     "name": "Rosso",
+     "hex": "#d8312b",
+     "images": [
+      "ec807-rosso-1.jpg"
+     ]
+    },
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "ec807-bianco-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "striped-bead-necklace",
+   "name": "Striped Bead Necklace",
+   "code": "EC810",
+   "collection": "bijoux",
+   "audience": [
+    "Women"
+   ],
+   "type": "Necklaces",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 133,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Blu",
+     "hex": "#2453b8",
+     "images": [
+      "ec810-blu-1.jpg"
+     ]
+    },
+    {
+     "name": "Rosso",
+     "hex": "#d8312b",
+     "images": [
+      "ec810-rosso.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "two-tone-bead-necklace",
+   "name": "Two-Tone Bead Necklace",
+   "code": "EC816",
+   "collection": "bijoux",
+   "audience": [
+    "Women"
+   ],
+   "type": "Necklaces",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 134,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Giallo",
+     "hex": "#e7b83d",
+     "images": [
+      "ec816-giallo-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "petal-bead-necklace",
+   "name": "Petal Bead Necklace",
+   "code": "EC817",
+   "collection": "bijoux",
+   "audience": [
+    "Women"
+   ],
+   "type": "Necklaces",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 135,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Rosa",
+     "hex": "#ef8fb0",
+     "images": [
+      "ec817-rosa-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "coral-branch-necklace",
+   "name": "Coral Branch Necklace",
+   "code": "EC820",
+   "collection": "bijoux",
+   "audience": [
+    "Women"
+   ],
+   "type": "Necklaces",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 136,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Fucsia",
+     "hex": "#e0448e",
+     "images": [
+      "ec820-fucsia-1.jpg"
+     ]
+    },
+    {
+     "name": "Giallo",
+     "hex": "#e7b83d",
+     "images": [
+      "ec820-giallo-1.jpg"
+     ]
+    },
+    {
+     "name": "Verde",
+     "hex": "#2f9e47",
+     "images": [
+      "antica-ec820-modifica.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "coral-fringe-necklace",
+   "name": "Coral Fringe Necklace",
+   "code": "EC822",
+   "collection": "bijoux",
+   "audience": [
+    "Women"
+   ],
+   "type": "Necklaces",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 137,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Giallo",
+     "hex": "#e7b83d",
+     "images": [
+      "ec822-giallo-1.jpg"
+     ]
+    },
+    {
+     "name": "Smeraldo",
+     "hex": "#1e8a4f",
+     "images": [
+      "ec822-smeraldo-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lemon-slice-pendant",
+   "name": "Lemon Slice Pendant",
+   "code": "EC833",
+   "collection": "bijoux",
+   "audience": [
+    "Women"
+   ],
+   "type": "Necklaces",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 138,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Giallo",
+     "hex": "#e7b83d",
+     "images": [
+      "ec833.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lemon-chain-necklace",
+   "name": "Lemon Chain Necklace",
+   "code": "EC844",
+   "collection": "bijoux",
+   "audience": [
+    "Women"
+   ],
+   "type": "Necklaces",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 139,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Giallo",
+     "hex": "#e7b83d",
+     "images": [
+      "ec844-giallo-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "tassel-bunting-necklace",
+   "name": "Tassel Bunting Necklace",
+   "code": "EC870",
+   "collection": "bijoux",
+   "audience": [
+    "Women"
+   ],
+   "type": "Necklaces",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 140,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#2bb5c4",
+     "images": [
+      "ec870-turchese-1.jpg"
+     ]
+    },
+    {
+     "name": "Rosa",
+     "hex": "#ef8fb0",
+     "images": [
+      "ec870-rosa-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "love-beaded-necklace",
+   "name": "LOVE Beaded Necklace",
+   "code": "EC877",
+   "collection": "bijoux",
+   "audience": [
+    "Women"
+   ],
+   "type": "Necklaces",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 141,
+   "featured": true,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#2bb5c4",
+     "images": [
+      "ec877-turchese-1.jpg"
+     ]
+    },
+    {
+     "name": "Rosso",
+     "hex": "#d8312b",
+     "images": [
+      "ec877-rosso-2.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "zig-zag-rose-bucket-hat",
+   "name": "Zig-Zag Rose Bucket Hat",
+   "code": "CW029",
+   "collection": "mare",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Hats",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 142,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Blu",
+     "hex": "#2453b8",
+     "images": [
+      "cw029.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "aqua-zig-zag-bucket-hat",
+   "name": "Aqua Zig-Zag Bucket Hat",
+   "code": "CW031",
+   "collection": "mare",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Hats",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 143,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#2bb5c4",
+     "images": [
+      "cw031.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "majolica-bucket-hat",
+   "name": "Majolica Bucket Hat",
+   "code": "DW040",
+   "collection": "mare",
+   "audience": [
+    "Women"
+   ],
+   "type": "Hats",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 144,
+   "featured": true,
+   "colours": [
+    {
+     "name": "Blu",
+     "hex": "#2453b8",
+     "images": [
+      "dw040.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "scallop-print-silk-square",
+   "name": "Scallop Print Silk Square",
+   "code": "DV3009",
+   "collection": "mare",
+   "audience": [
+    "Women"
+   ],
+   "type": "Scarves",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 145,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Blu",
+     "hex": "#2453b8",
+     "images": [
+      "dv3009.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "patchwork-print-scarf",
+   "name": "Patchwork Print Scarf",
+   "code": "DV3004",
+   "collection": "mare",
+   "audience": [
+    "Women"
+   ],
+   "type": "Scarves",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 146,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Multicolour",
+     "hex": "#e2a21e",
+     "images": [
+      "dv3004.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "majolica-tile-sarong",
+   "name": "Majolica Tile Sarong",
+   "code": "EC545",
+   "collection": "majolica",
+   "audience": [
+    "Women"
+   ],
+   "type": "Pareos",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 147,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Giallo",
+     "hex": "#e7b83d",
+     "images": [
+      "ec545-giallo-1.jpg"
+     ]
+    },
+    {
+     "name": "Turchese",
+     "hex": "#2bb5c4",
+     "images": [
+      "ec545-turchese-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "green-majolica-pareo",
+   "name": "Green Majolica Pareo",
+   "code": "EC584",
+   "collection": "majolica",
+   "audience": [
+    "Women"
+   ],
+   "type": "Pareos",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 148,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Verde",
+     "hex": "#2f9e47",
+     "images": [
+      "ec584-verde-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "blue-tile-pareo",
+   "name": "Blue Tile Pareo",
+   "code": "ER015",
+   "collection": "majolica",
+   "audience": [
+    "Women"
+   ],
+   "type": "Pareos",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 149,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Blu",
+     "hex": "#2453b8",
+     "images": [
+      "er015-blu-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "striped-blossom-pareo",
+   "name": "Striped Blossom Pareo",
+   "code": "EC641",
+   "collection": "riviera",
+   "audience": [
+    "Women"
+   ],
+   "type": "Pareos",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 150,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Blu",
+     "hex": "#2453b8",
+     "images": [
+      "ec641-blu-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "coral-stripe-pareo",
+   "name": "Coral Stripe Pareo",
+   "code": "ER014",
+   "collection": "mare",
+   "audience": [
+    "Women"
+   ],
+   "type": "Pareos",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 151,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#2bb5c4",
+     "images": [
+      "er014-turchese-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "folk-stripe-pareo",
+   "name": "Folk Stripe Pareo",
+   "code": "EV256",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Pareos",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 152,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#2bb5c4",
+     "images": [
+      "ev256-turchese-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "paisley-border-pareo",
+   "name": "Paisley Border Pareo",
+   "code": "EV258",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Pareos",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 153,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Verde",
+     "hex": "#2f9e47",
+     "images": [
+      "ev258-verde-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "shell-medallion-pareo",
+   "name": "Shell Medallion Pareo",
+   "code": "EV259",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Pareos",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 154,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#2bb5c4",
+     "images": [
+      "ev259-turchese-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "violet-medallion-pareo",
+   "name": "Violet Medallion Pareo",
+   "code": "EV260",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Pareos",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 155,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Viola",
+     "hex": "#6f4bb0",
+     "images": [
+      "ev260-viola-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "coral-medallion-pareo",
+   "name": "Coral Medallion Pareo",
+   "code": "EV261",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Pareos",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 156,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Rosso",
+     "hex": "#d8312b",
+     "images": [
+      "ev261-rosso-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "red-coral-beach-towel",
+   "name": "Red Coral Beach Towel",
+   "code": "EW002",
+   "collection": "mare",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Beach towels",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 157,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Corallo",
+     "hex": "#ee6a4f",
+     "images": [
+      "ew002-corallo.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "sailboat-stripe-beach-towel",
+   "name": "Sailboat Stripe Beach Towel",
+   "code": "EW003",
+   "collection": "mare",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Beach towels",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 158,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#2bb5c4",
+     "images": [
+      "ew003-turchese.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "fuchsia-baroque-beach-towel",
+   "name": "Fuchsia Baroque Beach Towel",
+   "code": "EW004",
+   "collection": "majolica",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Beach towels",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 159,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Fucsia",
+     "hex": "#e0448e",
+     "images": [
+      "ew004-fucsia.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "golden-baroque-beach-towel",
+   "name": "Golden Baroque Beach Towel",
+   "code": "EW005",
+   "collection": "majolica",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Beach towels",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 160,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Giallo",
+     "hex": "#e7b83d",
+     "images": [
+      "ew005-giallo.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "aqua-baroque-beach-towel",
+   "name": "Aqua Baroque Beach Towel",
+   "code": "EW013",
+   "collection": "majolica",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Beach towels",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 161,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#2bb5c4",
+     "images": [
+      "ew013-turchese.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "green-baroque-beach-towel",
+   "name": "Green Baroque Beach Towel",
+   "code": "EW014",
+   "collection": "majolica",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Beach towels",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 162,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Verde",
+     "hex": "#2f9e47",
+     "images": [
+      "ew014-verde.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lemon-majolica-beach-towel",
+   "name": "Lemon Majolica Beach Towel",
+   "code": "EW009",
+   "collection": "majolica",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Beach towels",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 163,
+   "featured": true,
+   "colours": [
+    {
+     "name": "Blu",
+     "hex": "#2453b8",
+     "images": [
+      "ew009.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lemon-grove-beach-towel",
+   "name": "Lemon Grove Beach Towel",
+   "code": "EW007",
+   "collection": "riviera",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Beach towels",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 164,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Giallo",
+     "hex": "#e7b83d",
+     "images": [
+      "ew007-giallo.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "striped-blossom-beach-towel",
+   "name": "Striped Blossom Beach Towel",
+   "code": "EW010",
+   "collection": "riviera",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Beach towels",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 165,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Blu",
+     "hex": "#2453b8",
+     "images": [
+      "ew010-blu.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "positano-lemon-beach-towel",
+   "name": "Positano Lemon Beach Towel",
+   "code": "EW011",
+   "collection": "riviera",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Beach towels",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 166,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Rosa",
+     "hex": "#ef8fb0",
+     "images": [
+      "ew011-rosa-def.jpg"
      ]
     }
    ],

@@ -23,7 +23,7 @@ export default function ProductCard({p, currency, i, priority = false}: {p: Prod
           sizes={CARD_SIZES}
           priority={priority}
           className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-105"
-          pos={['Caps', 'Bags', 'Home', 'Pareos'].includes(p.type ?? '') ? '50% 50%' : img.pos}
+          pos={['Caps', 'Hats', 'Bags', 'Home', 'Pareos', 'Beach towels', 'Scarves', 'Earrings', 'Necklaces'].includes(p.type ?? '') ? '50% 50%' : img.pos}
         />
         {colour.images[1] && (
           // second photo fades in on hover

@@ -65,7 +65,7 @@ async function AudiencePage({a}: {a: Audience}) {
           </div>
         </div>
       </section>
-      <ProductGrid products={products} currency={s.currency} facets={['collection', 'type']} />
+      <ProductGrid products={products} currency={s.currency} facets={a === 'kids' ? ['kids', 'collection', 'type'] : ['collection', 'type']} />
     </>
   )
 }

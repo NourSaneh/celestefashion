@@ -12,6 +12,8 @@ export type Product = {
   name: string
   code?: string
   audience: string[]
+  /** Girls and/or Boys, for kids pieces */
+  kidsFor?: string[]
   type?: string
   price?: number | null
   salePrice?: number | null

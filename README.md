@@ -46,7 +46,9 @@ Open http://localhost:3000. You'll see the site with the sample products.
    ```bash
    npm run seed
    ```
-   This uploads the 5 collections, 120 products and their photos (it takes a few minutes). You can delete the token afterwards.
+   This uploads the 6 collections, 166 products and their photos (it takes a few minutes). You can delete the token afterwards.
+
+   Running it again later only **adds** what's new (for example after new products are added to `seed/`). Anything you already edited in the dashboard is left alone. To reset everything back to the starter catalogue: `npm run seed -- --overwrite`.
 
 Restart `npm run dev`, then open http://localhost:3000/studio and log in. Everything is now editable.
 

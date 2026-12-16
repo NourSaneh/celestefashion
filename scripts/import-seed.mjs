@@ -1,9 +1,12 @@
 /**
- * One-time import of the starter catalogue (5 collections, 120 products, 161 photos)
- * into your Sanity project. Safe to run again: it overwrites the same documents.
+ * Imports the starter catalogue (collections, products, photos) into your Sanity project.
  *
  *   1. Fill in .env.local (project id, dataset, SANITY_API_WRITE_TOKEN)
  *   2. npm run seed
+ *
+ * Safe to run again: it only ADDS collections and products that aren't in the dashboard yet,
+ * so prices, descriptions and photos you edited there are kept.
+ * To reset everything back to the starter catalogue instead: npm run seed -- --overwrite
  */
 import {createClient} from '@sanity/client'
 import {createReadStream, readFileSync} from 'node:fs'
@@ -20,6 +23,11 @@ const data = JSON.parse(readFileSync(new URL('../seed/catalogue.json', import.me
 // fileURLToPath gives a correct path on Windows too (URL.pathname would give /C:/…)
 const imgDir = fileURLToPath(new URL('../public/seed/', import.meta.url))
 
+const overwrite = process.argv.includes('--overwrite')
+const existing = new Set(overwrite ? [] : await client.fetch(`*[_type in ["settings", "collection", "product"]]._id`))
+const has = (id) => existing.has(id) || existing.has(`drafts.${id}`)
+const save = (doc) => (overwrite ? tx.createOrReplace(doc) : tx.createIfNotExists(doc))
+let added = 0
 const uploaded = new Map()
 async function image(file) {
   if (!uploaded.has(file)) {
@@ -35,10 +43,12 @@ console.log('Uploading photos')
 const tx = client.transaction()
 const {windows, ...settings} = data.settings
 const win = async (k) => ({_type: 'object', text: windows[k].text, image: await image(windows[k].image)})
-tx.createOrReplace({_id: 'siteSettings', _type: 'settings', ...settings, windows: {women: await win('women'), men: await win('men'), kids: await win('kids')}})
+if (!has('siteSettings')) save({_id: 'siteSettings', _type: 'settings', ...settings, windows: {women: await win('women'), men: await win('men'), kids: await win('kids')}})
 
 for (const c of data.collections) {
-  tx.createOrReplace({
+  if (has(`collection-${c.slug}`)) continue
+  added++
+  save({
     _id: `collection-${c.slug}`,
     _type: 'collection',
     title: c.title,
@@ -50,14 +60,18 @@ for (const c of data.collections) {
   })
 }
 for (const p of data.products) {
-  tx.createOrReplace({
-    _id: `product-${p.code.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+  const _id = `product-${p.code.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
+  if (has(_id)) continue
+  added++
+  save({
+    _id,
     _type: 'product',
     name: p.name,
     slug: {_type: 'slug', current: p.slug},
     code: p.code,
     collection: {_type: 'reference', _ref: `collection-${p.collection}`},
     audience: p.audience,
+    ...(p.kidsFor ? {kidsFor: p.kidsFor} : {}),
     type: p.type,
     ...(p.price != null ? {price: p.price} : {}),
     sizes: p.sizes,
@@ -76,5 +90,9 @@ for (const p of data.products) {
     ),
   })
 }
+if (added === 0 && uploaded.size === 0) {
+  console.log('Nothing new to add: everything in the catalogue is already in your dashboard.')
+  process.exit(0)
+}
 await tx.commit()
-console.log(`\nDone: ${data.collections.length} collections, ${data.products.length} products, ${uploaded.size} photos.`)
+console.log(`\nDone: ${overwrite ? 'replaced' : 'added'} ${added} collections/products and uploaded ${uploaded.size} photos.`)

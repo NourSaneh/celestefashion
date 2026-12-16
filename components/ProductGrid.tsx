@@ -1,28 +1,36 @@
 'use client'
-import {useMemo, useState} from 'react'
+import {useEffect, useMemo, useState} from 'react'
 import type {Product} from '@/lib/types'
 import ProductCard from './ProductCard'
 
-const TYPE_ORDER = ['Dresses', 'Sets', 'Tops & shirts', 'Shorts & skirts', 'Swim', 'Pareos', 'Bags', 'Caps', 'Home']
+const TYPE_ORDER = ['Dresses', 'Sets', 'Tops & shirts', 'Shorts & skirts', 'Swim', 'Pareos', 'Beach towels', 'Bags', 'Hats', 'Caps', 'Scarves', 'Earrings', 'Necklaces', 'Home']
 const FOR_ORDER = ['Women', 'Men', 'Kids']
-type Facet = 'for' | 'type' | 'collection'
+const KIDS_ORDER = ['Girls', 'Boys']
+type Facet = 'for' | 'kids' | 'type' | 'collection'
 
-const valuesOf = (p: Product, f: Facet): string[] => (f === 'for' ? p.audience : f === 'type' ? (p.type ? [p.type] : []) : [p.collection.title])
+const valuesOf = (p: Product, f: Facet): string[] =>
+  f === 'for' ? p.audience : f === 'kids' ? (p.kidsFor ?? []) : f === 'type' ? (p.type ? [p.type] : []) : [p.collection.title]
 
 export default function ProductGrid({products, currency, facets}: {products: Product[]; currency: string; facets: Facet[]}) {
   const options = useMemo(() => {
     const out: Partial<Record<Facet, string[]>> = {}
     for (const f of facets) {
       const vals = Array.from(new Set(products.flatMap((p) => valuesOf(p, f))))
-      const order = f === 'type' ? TYPE_ORDER : f === 'for' ? FOR_ORDER : []
+      const order = f === 'type' ? TYPE_ORDER : f === 'for' ? FOR_ORDER : f === 'kids' ? KIDS_ORDER : []
       if (order.length) vals.sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99))
-      if (vals.length > 1) out[f] = vals
+      if (vals.length > 1 || (f === 'kids' && vals.length)) out[f] = vals
     }
     return out
   }, [products, facets])
   const [sel, setSel] = useState<Partial<Record<Facet, string>>>({})
+  // deep links such as /kids?for=girls
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get('for')
+    const hit = q && options.kids?.find((v) => v.toLowerCase() === q.toLowerCase())
+    if (hit) setSel((s) => ({...s, kids: hit}))
+  }, [options])
   const shown = products.filter((p) => facets.every((f) => !sel[f] || valuesOf(p, f).includes(sel[f]!)))
-  const label: Record<Facet, string> = {for: 'For', type: 'Type', collection: 'Collection'}
+  const label: Record<Facet, string> = {for: 'For', kids: 'For', type: 'Type', collection: 'Collection'}
 
   return (
     <>

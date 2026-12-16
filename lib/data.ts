@@ -19,7 +19,7 @@ const label = (a: Audience) => AUDIENCES.find((x) => x.slug === a)!.label
 // image fields: the asset id plus a tiny blurred preview (lqip) to show while the photo loads
 const IMG = `asset->{_id, metadata{lqip}}, hotspot, crop`
 const productFields = `
-  name, "slug": slug.current, code, audience, type, price, salePrice, sizes, soldOut, featured,
+  name, "slug": slug.current, code, audience, kidsFor, type, price, salePrice, sizes, soldOut, featured,
   description, features, fabric, fit, care, madeIn,
   colours[]{name, hex, images[]{${IMG}}},
   "collection": collection->{title, "slug": slug.current}
@@ -35,6 +35,7 @@ const sImg = (img: any, fallback?: string): Img => ({
 const sProduct = (p: any): Product => ({
   ...p,
   audience: p.audience ?? [],
+  kidsFor: p.kidsFor ?? [],
   sizes: p.sizes ?? [],
   colours: (p.colours ?? []).filter((c: any) => c?.images?.length).map((c: any) => ({name: c.name, hex: c.hex, images: c.images.map((i: any) => sImg(i))})),
 })
@@ -159,7 +160,7 @@ export const getAudienceCounts = cache(async (): Promise<Record<Audience, number
 
 /** Pieces ticked "New / featured" in the dashboard. */
 export const getFeatured = cache(async (limit = 10): Promise<Product[]> => {
-  if (!isSanityConfigured) return catalogue.products.filter((p) => p.featured).slice(0, limit).map(seedProduct)
+  if (!isSanityConfigured) return [...catalogue.products].filter((p) => p.featured).sort((a, b) => b.sortOrder - a.sortOrder).slice(0, limit).map(seedProduct)
   const rows = await client.fetch(`*[_type == "product" && featured == true && defined(slug.current)] | order(_updatedAt desc)[0...$limit]{${productFields}}`, {limit}, opts)
   return valid(rows.map(sProduct))
 })

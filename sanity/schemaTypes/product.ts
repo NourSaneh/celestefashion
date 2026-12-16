@@ -1,7 +1,7 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export const AUDIENCES = ['Women', 'Men', 'Kids']
-export const TYPES = ['Dresses', 'Sets', 'Tops & shirts', 'Shorts & skirts', 'Swim', 'Pareos', 'Bags', 'Caps', 'Home']
+export const TYPES = ['Dresses', 'Sets', 'Tops & shirts', 'Shorts & skirts', 'Swim', 'Pareos', 'Beach towels', 'Bags', 'Hats', 'Caps', 'Scarves', 'Earrings', 'Necklaces', 'Home']
 
 const SIZE_PRESETS = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'S/M', 'L/XL', 'One size', '2Y', '4Y', '6Y', '8Y', '10Y', '12Y', '14Y']
 
@@ -43,6 +43,16 @@ export const product = defineType({
       of: [defineArrayMember({type: 'string'})],
       options: {list: AUDIENCES, layout: 'grid'},
       initialValue: ['Women'],
+    }),
+    defineField({
+      name: 'kidsFor',
+      title: 'Kids: girls or boys',
+      description: 'Shows under Girls / Boys on the Kids page. Tick both for unisex kids pieces.',
+      type: 'array',
+      group: 'main',
+      of: [defineArrayMember({type: 'string'})],
+      options: {list: ['Girls', 'Boys'], layout: 'grid'},
+      hidden: ({document}) => !(document?.audience as string[] | undefined)?.includes('Kids'),
     }),
     defineField({
       name: 'type',
