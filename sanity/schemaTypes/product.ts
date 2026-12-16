@@ -37,7 +37,7 @@ export const product = defineType({
       description: 'Used for the filter buttons on the collection page.',
       type: 'string',
       group: 'main',
-      options: {list: ['Women', 'Kids', 'Caps', 'Accessories'], layout: 'radio', direction: 'horizontal'},
+      options: {list: ['Women', 'Men', 'Kids', 'Caps', 'Accessories'], layout: 'radio', direction: 'horizontal'},
       initialValue: 'Women',
     }),
     defineField({

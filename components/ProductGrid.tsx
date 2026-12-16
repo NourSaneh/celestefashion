@@ -4,7 +4,8 @@ import type {Product} from '@/lib/types'
 import ProductCard from './ProductCard'
 
 export default function ProductGrid({products, currency}: {products: Product[]; currency: string}) {
-  const cats = Array.from(new Set(products.map((p) => p.category).filter(Boolean))) as string[]
+  const ORDER = ['Women', 'Men', 'Kids', 'Caps', 'Accessories']
+  const cats = (Array.from(new Set(products.map((p) => p.category).filter(Boolean))) as string[]).sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99))
   const filters = cats.length > 1 ? ['All', ...cats] : []
   const [f, setF] = useState('All')
   const shown = products.filter((p) => f === 'All' || p.category === f)
