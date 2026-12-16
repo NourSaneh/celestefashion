@@ -22,7 +22,7 @@ export default function ProductView({p, currency, whatsapp, url}: {p: Product; c
   const wa = whatsappLink(whatsapp, msg)
 
   return (
-    <div className="mx-auto grid max-w-[1240px] gap-10 px-5 py-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-16 md:py-16">
+    <div className="mx-auto grid max-w-[1240px] gap-7 px-5 pb-12 pt-5 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-16 md:py-16">
       {/* gallery */}
       <div className="flex flex-col-reverse gap-3 sm:flex-row">
         {imgs.length > 1 && (
@@ -43,10 +43,10 @@ export default function ProductView({p, currency, whatsapp, url}: {p: Product; c
       {/* details */}
       <div className="md:pt-6">
         <p className="text-xs tracking-[.16em] text-muted">{[p.code, p.audience.join(' · '), p.type].filter(Boolean).join('  ·  ')}</p>
-        <h1 className="mt-2 text-[clamp(38px,5vw,60px)]">{p.name}</h1>
+        <h1 className="mt-2 text-[clamp(32px,5vw,60px)]">{p.name}</h1>
         <Price price={p.price} sale={p.salePrice} currency={currency} className="mt-4 text-xl" />
 
-        <div className="mt-8">
+        <div className="mt-6 sm:mt-8">
           <p className="text-sm text-muted">
             Colour: <span className="text-ink">{colour.name}</span>
           </p>
@@ -112,7 +112,7 @@ export default function ProductView({p, currency, whatsapp, url}: {p: Product; c
               </ul>
             )}
             {(p.fabric || p.madeIn) && (
-              <dl className="grid grid-cols-[8rem_1fr] gap-y-2 py-5 text-[15px]">
+              <dl className="grid grid-cols-[6.5rem_1fr] gap-y-2 py-5 text-[15px] sm:grid-cols-[8rem_1fr]">
                 {p.fabric && (
                   <>
                     <dt className="text-muted">Fabric</dt>

@@ -27,10 +27,11 @@ export default function ProductGrid({products, currency, facets}: {products: Pro
   return (
     <>
       {Object.keys(options).length > 0 && (
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-3 px-5">
+        <div className="mx-auto flex max-w-[1240px] flex-col gap-4 sm:gap-3 sm:px-5">
           {(Object.keys(options) as Facet[]).map((f) => (
-            <div key={f} className="flex flex-wrap items-center gap-2" role="group" aria-label={label[f]}>
-              <span className="mr-1 w-[5.5rem] text-xs tracking-[.14em] text-muted">{label[f].toUpperCase()}</span>
+            <div key={f} className="sm:flex sm:items-center sm:gap-2" role="group" aria-label={label[f]}>
+              <span className="mb-2 block px-5 text-xs tracking-[.14em] text-muted sm:mb-0 sm:mr-1 sm:w-[5.5rem] sm:flex-none sm:px-0">{label[f].toUpperCase()}</span>
+              <div className="flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
               {['All', ...options[f]!].map((x) => {
                 const on = (sel[f] ?? 'All') === x
                 return (
@@ -39,18 +40,19 @@ export default function ProductGrid({products, currency, facets}: {products: Pro
                     type="button"
                     aria-pressed={on}
                     onClick={() => setSel({...sel, [f]: x === 'All' ? undefined : x})}
-                    className={`min-h-11 rounded-full border px-5 text-[15px] transition-colors ${on ? 'border-blue bg-blue text-ivory' : 'border-line hover:border-blue'}`}
+                    className={`min-h-11 flex-none whitespace-nowrap rounded-full border px-4 text-[15px] transition-colors sm:px-5 ${on ? 'border-blue bg-blue text-ivory' : 'border-line hover:border-blue'}`}
                   >
                     {x}
                   </button>
                 )
               })}
+              </div>
             </div>
           ))}
         </div>
       )}
-      <p className="mx-auto mt-5 max-w-[1240px] px-5 text-sm text-muted">{shown.length} pieces</p>
-      <div className="mx-auto grid max-w-[1240px] grid-cols-[repeat(auto-fill,minmax(min(100%,230px),1fr))] gap-x-[22px] gap-y-10 px-5 pb-20 pt-4">
+      <p className="mx-auto mt-5 max-w-[1240px] px-5 text-sm text-muted" aria-live="polite">{shown.length} pieces</p>
+      <div className="mx-auto grid max-w-[1240px] grid-cols-2 gap-x-3 gap-y-8 px-4 pb-16 pt-4 sm:grid-cols-[repeat(auto-fill,minmax(230px,1fr))] sm:gap-x-[22px] sm:gap-y-10 sm:px-5 sm:pb-20">
         {shown.map((p, i) => (
           <ProductCard key={p.slug} p={p} currency={currency} i={Math.min(i, 12)} priority={i < 4} />
         ))}

@@ -21,8 +21,8 @@ export default async function SiteLayout({children}: {children: React.ReactNode}
         </div>
       )}
       <header className="sticky top-0 z-10 border-b border-line bg-ivory/90 backdrop-blur">
-        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-5 px-5 py-3">
-          <Link href="/" className="font-serif text-[26px] font-semibold tracking-[.14em] text-blue">
+        <div className="relative mx-auto flex max-w-[1240px] items-center gap-5 px-5 py-2 md:py-3">
+          <Link href="/" className="font-serif text-[22px] font-semibold tracking-[.14em] text-blue md:text-[26px]">
             CELESTE
           </Link>
           <Nav items={[{href: '/women', label: 'Women'}, {href: '/men', label: 'Men'}, {href: '/kids', label: 'Kids'}, {href: '/#collections', label: 'Collections'}, {href: '/#story', label: 'Our story'}]} />
@@ -30,7 +30,7 @@ export default async function SiteLayout({children}: {children: React.ReactNode}
       </header>
       <main>{children}</main>
       <footer id="contact" className="bg-navy text-sm text-[#cfe0ea]">
-        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-8 gap-y-4 px-5 py-8">
+        <div className="mx-auto flex max-w-[1240px] flex-col items-start gap-x-8 gap-y-3 px-5 py-9 sm:flex-row sm:flex-wrap sm:items-center sm:py-8">
           <span className="font-serif text-2xl font-semibold tracking-[.14em] text-ivory">CELESTE</span>
           {settings.footerNote && <span>{settings.footerNote}</span>}
           <span className="flex gap-4">
@@ -46,7 +46,7 @@ export default async function SiteLayout({children}: {children: React.ReactNode}
             )}
           </span>
           {/* plain link so the page reloads and the intro plays again */}
-          <a href="/?intro=1" className="pill ml-auto min-h-11 border border-white/40 text-sm tracking-normal text-ivory hover:border-terra hover:bg-terra">
+          <a href="/?intro=1" className="pill mt-2 min-h-11 border border-white/40 text-sm tracking-normal text-ivory hover:border-terra hover:bg-terra sm:ml-auto sm:mt-0">
             Replay the window intro
           </a>
         </div>

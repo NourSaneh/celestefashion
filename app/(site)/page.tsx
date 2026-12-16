@@ -67,7 +67,7 @@ export default async function Home() {
             <h2 className="text-[clamp(32px,4.4vw,50px)]">The collections</h2>
             <p className="mb-12 mt-2 text-muted">Five prints, pinned from our sample book.</p>
           </Reveal>
-          <div className="grid grid-cols-2 gap-x-[clamp(18px,3vw,40px)] gap-y-12 sm:grid-cols-3 lg:grid-cols-5 [&>*:last-child:nth-child(odd)]:col-span-2 [&>*:last-child:nth-child(odd)]:mx-auto [&>*:last-child:nth-child(odd)]:w-1/2 sm:[&>*:last-child:nth-child(odd)]:col-span-1 sm:[&>*:last-child:nth-child(odd)]:w-auto">
+          <div className="grid grid-cols-2 gap-x-[clamp(18px,3vw,40px)] gap-y-10 sm:gap-y-12 sm:grid-cols-3 lg:grid-cols-5 [&>*:last-child:nth-child(odd)]:col-span-2 [&>*:last-child:nth-child(odd)]:mx-auto [&>*:last-child:nth-child(odd)]:w-1/2 sm:[&>*:last-child:nth-child(odd)]:col-span-1 sm:[&>*:last-child:nth-child(odd)]:w-auto">
             {collections.map((c, i) => (
               <Swatch key={c.slug} c={c} i={i} />
             ))}
@@ -82,9 +82,9 @@ export default async function Home() {
             <h2 className="text-[clamp(30px,4vw,46px)]">New this week</h2>
             <span className="text-sm text-muted">Swipe →</span>
           </div>
-          <div className="strip mx-auto mt-8 flex max-w-[1240px] gap-[22px] overflow-x-auto px-5 pb-4">
+          <div className="strip mx-auto mt-6 flex max-w-[1240px] gap-3 overflow-x-auto px-4 pb-4 sm:mt-8 sm:gap-[22px] sm:px-5">
             {featured.map((p, i) => (
-              <div key={p.slug} className="w-[min(240px,70vw)] flex-none">
+              <div key={p.slug} className="w-[min(240px,46vw)] flex-none">
                 <ProductCard p={p} currency={s.currency} i={i} />
               </div>
             ))}

@@ -29,7 +29,7 @@ export default async function ProductPage({params}: {params: Promise<{slug: stri
 
   return (
     <>
-      <p className="mx-auto max-w-[1240px] px-5 pt-6 text-sm text-muted">
+      <p className="mx-auto max-w-[1240px] truncate px-5 pt-5 text-sm text-muted sm:pt-6">
         <Link href="/" className="text-blue">
           Home
         </Link>{' '}
@@ -42,10 +42,10 @@ export default async function ProductPage({params}: {params: Promise<{slug: stri
       <ProductView p={p} currency={s.currency} whatsapp={s.whatsapp} url={url} />
       {more.length > 0 && (
         <section className="border-t border-line bg-card">
-          <div className="mx-auto max-w-[1240px] px-5 pt-14">
+          <div className="mx-auto max-w-[1240px] px-5 pt-10 sm:pt-14">
             <h2 className="text-[clamp(28px,3.6vw,40px)]">More from {p.collection.title}</h2>
           </div>
-          <div className="mx-auto grid max-w-[1240px] grid-cols-[repeat(auto-fill,minmax(min(100%,230px),1fr))] gap-x-[22px] gap-y-10 px-5 pb-20 pt-8">
+          <div className="mx-auto grid max-w-[1240px] grid-cols-2 gap-x-3 gap-y-8 px-4 pb-16 pt-6 sm:grid-cols-[repeat(auto-fill,minmax(230px,1fr))] sm:gap-x-[22px] sm:gap-y-10 sm:px-5 sm:pb-20 sm:pt-8">
             {more.map((x, i) => (
               <ProductCard key={x.slug} p={x} currency={s.currency} i={i} />
             ))}

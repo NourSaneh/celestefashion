@@ -15,7 +15,7 @@ export default function AudiencePanels({panels}: {panels: Panel[]}) {
         <Link
           key={p.slug}
           href={`/${p.slug}`}
-          className="panel group relative block h-[62vh] min-h-[380px] overflow-hidden bg-[#eef0f2] md:h-full md:min-h-0"
+          className="panel group relative block h-[min(118vw,520px)] overflow-hidden bg-[#eef0f2] md:h-full md:min-h-0"
           style={{'--i': i} as React.CSSProperties}
         >
           <Pic

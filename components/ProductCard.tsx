@@ -6,7 +6,7 @@ import Pic from './Pic'
 import Price from './Price'
 
 // cards are ~260px wide on desktop, full width (minus gutters) on small phones
-const CARD_SIZES = '(max-width: 540px) 92vw, (max-width: 900px) 45vw, 280px'
+const CARD_SIZES = '(max-width: 640px) 47vw, (max-width: 900px) 33vw, 280px'
 
 export default function ProductCard({p, currency, i, priority = false}: {p: Product; currency: string; i: number; priority?: boolean}) {
   const [c, setC] = useState(0)
@@ -29,21 +29,21 @@ export default function ProductCard({p, currency, i, priority = false}: {p: Prod
           // second photo fades in on hover
           <Pic img={colour.images[1]} alt="" sizes={CARD_SIZES} className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
         )}
-        <span className="absolute left-3 top-3 flex gap-1.5">
+        <span className="absolute left-2 top-2 flex gap-1.5 sm:left-3 sm:top-3">
           {p.soldOut && <span className="rounded-full bg-ink/85 px-3 py-1 text-xs tracking-wider text-white">SOLD OUT</span>}
           {p.featured && !p.soldOut && <span className="rounded-full bg-terra px-3 py-1 text-xs tracking-wider text-white">NEW</span>}
         </span>
       </Link>
-      <h3 className="mt-3.5 text-[23px]">
+      <h3 className="mt-3 text-[18px] leading-[1.1] sm:mt-3.5 sm:text-[23px]">
         <Link href={href} className="hover:underline hover:decoration-terra hover:underline-offset-4">
           {p.name}
         </Link>
       </h3>
-      <div className="mt-1 flex items-baseline justify-between gap-3">
+      <div className="mt-1 flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
         {p.code && <span className="text-xs tracking-[.14em] text-muted">{p.code}</span>}
-        <Price price={p.price} sale={p.salePrice} currency={currency} className="text-[15px]" />
+        <Price price={p.price} sale={p.salePrice} currency={currency} className="text-sm sm:text-[15px]" />
       </div>
-      <div className="mt-2.5 flex flex-wrap items-center gap-1.5" role="group" aria-label="Colours">
+      <div className="mt-2 flex flex-wrap items-center gap-1 sm:mt-2.5 sm:gap-1.5" role="group" aria-label="Colours">
         {p.colours.map((col, j) => (
           <button
             key={col.name + j}
@@ -51,13 +51,13 @@ export default function ProductCard({p, currency, i, priority = false}: {p: Prod
             aria-label={col.name}
             aria-pressed={j === c}
             onClick={() => setC(j)}
-            className={`size-[34px] rounded-full border-[3px] border-ivory transition-shadow ${j === c ? 'shadow-[0_0_0_2px_var(--color-blue)]' : 'shadow-[0_0_0_1px_var(--color-line)]'}`}
+            className={`size-8 rounded-full border-[3px] border-ivory transition-shadow sm:size-[34px] ${j === c ? 'shadow-[0_0_0_2px_var(--color-blue)]' : 'shadow-[0_0_0_1px_var(--color-line)]'}`}
             style={{background: col.hex}}
           />
         ))}
-        <span className="ml-1 text-[13px] text-muted">{p.colours.length > 1 ? `${p.colours.length} colours` : colour.name}</span>
+        <span className="ml-1 text-xs text-muted sm:text-[13px]">{p.colours.length > 1 ? `${p.colours.length} colours` : colour.name}</span>
       </div>
-      {p.sizes.length > 0 && <p className="mt-2 text-[13px] tracking-wide text-muted">{p.sizes.join(' · ')}</p>}
+      {p.sizes.length > 0 && <p className="mt-1.5 text-xs tracking-wide text-muted sm:mt-2 sm:text-[13px]">{p.sizes.join(' · ')}</p>}
     </article>
   )
 }

@@ -47,8 +47,8 @@ async function AudiencePage({a}: {a: Audience}) {
   const win = s.windows[a]
   return (
     <>
-      <section className="mx-auto grid max-w-[1240px] items-center gap-[clamp(28px,5vw,72px)] px-5 py-[clamp(30px,5vw,70px)] md:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
-        <div className="relative mx-auto aspect-[4/5] w-full max-w-[440px] overflow-hidden rounded-[999px_999px_6px_6px] bg-[#eef0f2] shadow-[0_30px_50px_-30px_rgba(7,85,138,.55)]">
+      <section className="mx-auto grid max-w-[1240px] items-center gap-[clamp(24px,5vw,72px)] px-5 pb-8 pt-7 md:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] md:py-[clamp(30px,5vw,70px)]">
+        <div className="relative mx-auto aspect-[4/5] w-[min(100%,300px)] overflow-hidden md:w-full md:max-w-[440px] rounded-[999px_999px_6px_6px] bg-[#eef0f2] shadow-[0_30px_50px_-30px_rgba(7,85,138,.55)]">
           <Pic img={win.image} alt={`Celeste ${meta.label.toLowerCase()}`} sizes="(max-width: 768px) 90vw, 440px" priority pos="50% 10%" className="absolute inset-0 h-full w-full object-cover" />
         </div>
         <div>
@@ -82,7 +82,7 @@ async function CollectionPage({slug}: {slug: string}) {
     <>
       <section className="board">
         <div className="mx-auto grid max-w-[1240px] items-center gap-[clamp(28px,5vw,72px)] px-5 py-[clamp(36px,5vw,76px)] md:grid-cols-[minmax(0,.7fr)_minmax(0,1.3fr)]">
-          <div className="mx-auto w-[min(360px,80%)]">
+          <div className="mx-auto w-[min(360px,72%)]">
             <Swatch c={c} i={idx} size="lg" />
           </div>
           <div>
