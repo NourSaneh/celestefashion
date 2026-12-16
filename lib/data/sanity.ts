@@ -3,7 +3,7 @@ import {focus, imageBase} from '@/sanity/lib/image'
 import {ACCESSORY_TYPES, SECTIONS, sectionLabel, type Section} from '../catalog'
 import type {Collection, Img, Product, Settings} from '../types'
 import * as q from './queries'
-import {ACCESSORIES_FALLBACK_TEXT, DEFAULT_SETTINGS, type ContentSource} from './source'
+import {ACCESSORIES_FALLBACK_TEXT, DEFAULT_FAQ, DEFAULT_SETTINGS, type ContentSource} from './source'
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- raw query results are mapped into typed objects below */
 
@@ -85,6 +85,7 @@ export const sanitySource: ContentSource = {
       ...DEFAULT_SETTINGS,
       ...(s ?? {}),
       announcements: s?.announcements ?? [],
+      faq: s?.faq?.length ? s.faq : DEFAULT_FAQ,
       windows: Object.fromEntries(SECTIONS.map(({slug}) => [slug, photo(slug)])) as Settings['windows'],
     }
   },

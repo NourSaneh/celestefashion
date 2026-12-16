@@ -8,6 +8,9 @@ export default function Footer({settings}: {settings: Settings}) {
         <Logo light />
         {settings.footerNote && <span>{settings.footerNote}</span>}
         <span className="flex gap-4">
+          <a href="/#faq" className="underline-offset-4 hover:underline">
+            FAQ
+          </a>
           {settings.instagram && (
             <a href={settings.instagram} className="underline-offset-4 hover:underline">
               Instagram

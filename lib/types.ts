@@ -63,6 +63,8 @@ export type Settings = {
   instagram?: string
   tiktok?: string
   footerNote?: string
+  /** Homepage FAQ, edited in Site settings */
+  faq?: {question: string; answer: string}[]
   /** Stored as "windows" in the dashboard, a name kept from the first design. */
   windows: Record<Section, SectionPhoto>
 }

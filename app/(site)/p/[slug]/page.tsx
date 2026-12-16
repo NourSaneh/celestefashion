@@ -50,8 +50,19 @@ export default async function ProductPage({params}: {params: Promise<{slug: stri
       <ProductView p={p} currency={s.currency} whatsapp={s.whatsapp} url={url} />
       {more.length > 0 && (
         <section className="border-t border-line bg-card">
-          <div className="mx-auto max-w-[1240px] px-5 pt-10 sm:pt-14">
-            <h2 className="text-[clamp(28px,3.6vw,40px)]">More from {p.collection.title}</h2>
+          <div className="mx-auto flex max-w-[1240px] flex-wrap items-end justify-between gap-x-6 gap-y-2 px-5 pt-10 sm:pt-14">
+            <h2 className="text-[clamp(26px,3.2vw,40px)]">More from {p.collection.title}</h2>
+            <Link
+              href={`/${p.collection.slug}`}
+              className="group inline-flex min-h-11 items-center gap-2 text-[15px] font-medium text-blue"
+            >
+              <span className="underline decoration-rose/40 decoration-2 underline-offset-[6px] group-hover:decoration-rose">
+                View all {p.collection.title}
+              </span>
+              <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
+                →
+              </span>
+            </Link>
           </div>
           <div className="mx-auto grid max-w-[1240px] grid-cols-2 gap-x-3 gap-y-8 px-4 pb-16 pt-6 sm:grid-cols-[repeat(auto-fill,minmax(230px,1fr))] sm:gap-x-[22px] sm:gap-y-10 sm:px-5 sm:pb-20 sm:pt-8">
             {more.map((x, i) => (

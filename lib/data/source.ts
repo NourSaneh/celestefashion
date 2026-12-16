@@ -27,4 +27,7 @@ export const DEFAULT_SETTINGS: Omit<Settings, 'windows'> = {
   heroTitle: 'The art of Italian summer',
 }
 
+/** Shown on the homepage until FAQ entries are added in the dashboard. */
+export {default as DEFAULT_FAQ} from './default-faq.json'
+
 export const ACCESSORIES_FALLBACK_TEXT = 'Jewellery, hats, bags and beach towels'

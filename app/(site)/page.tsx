@@ -1,4 +1,5 @@
 import CollectionsBoard from '@/components/home/CollectionsBoard'
+import Faq from '@/components/home/Faq'
 import Hero from '@/components/home/Hero'
 import NewThisWeek from '@/components/home/NewThisWeek'
 import OrderBand from '@/components/home/OrderBand'
@@ -22,6 +23,7 @@ export default async function Home() {
       <CollectionsBoard collections={collections} />
       <NewThisWeek products={featured} currency={s.currency} />
       <Story title={s.storyTitle} text={s.storyText} />
+      <Faq items={s.faq ?? []} />
       <OrderBand settings={s} />
     </>
   )

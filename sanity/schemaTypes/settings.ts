@@ -47,6 +47,23 @@ export const settings = defineType({
     defineField({name: 'storyText', title: 'Story text', type: 'text', rows: 5}),
     defineField({name: 'instagram', title: 'Instagram link', type: 'url'}),
     defineField({name: 'tiktok', title: 'TikTok link', type: 'url'}),
+    defineField({
+      name: 'faq',
+      title: 'Questions & answers (FAQ)',
+      description: 'Shown near the bottom of the homepage. Drag to reorder.',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'qa',
+          fields: [
+            defineField({name: 'question', title: 'Question', type: 'string', validation: (r) => r.required()}),
+            defineField({name: 'answer', title: 'Answer', type: 'text', rows: 4, validation: (r) => r.required()}),
+          ],
+          preview: {select: {title: 'question', subtitle: 'answer'}},
+        }),
+      ],
+    }),
     defineField({name: 'footerNote', title: 'Footer line', type: 'string', initialValue: 'Italian resort wear · Delivered across the UAE'}),
   ],
   preview: {prepare: () => ({title: 'Site settings'})},

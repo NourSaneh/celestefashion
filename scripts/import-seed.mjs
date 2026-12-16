@@ -74,13 +74,16 @@ async function image(file) {
 const key = () => Math.random().toString(36).slice(2, 10)
 
 console.log('Uploading photos')
-const {windows, ...settings} = data.settings
+const {windows, faq: faqItems = [], ...settings} = data.settings
+// list items in Sanity need a unique _key
+const faq = faqItems.map((q, i) => ({_type: 'qa', _key: `faq${i}`, ...q}))
 const win = async (k) => ({_type: 'object', text: windows[k].text, image: await image(windows[k].image)})
 if (!has('siteSettings'))
   await save({
     _id: 'siteSettings',
     _type: 'settings',
     ...settings,
+    faq,
     windows: {women: await win('women'), men: await win('men'), kids: await win('kids'), accessories: await win('accessories')},
   })
 
@@ -138,6 +141,10 @@ if (!overwrite) {
       tx.patch(_id, (x) => x.setIfMissing({kidsFor: p.kidsFor}))
       filled++
     }
+  }
+  if (faq.length && existing.has('siteSettings')) {
+    tx.patch('siteSettings', (x) => x.setIfMissing({faq}))
+    filled++
   }
   const acc = data.settings.windows.accessories
   if (acc && existing.has('siteSettings')) {
