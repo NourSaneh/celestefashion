@@ -43,6 +43,40 @@ export const settings = defineType({
     defineField({name: 'tagline', title: 'Intro line', type: 'string', initialValue: 'A summer escape awaits.'}),
     defineField({name: 'heroTitle', title: 'Homepage headline', type: 'string', initialValue: 'The art of Italian summer'}),
     defineField({name: 'heroText', title: 'Homepage intro text', type: 'text', rows: 2}),
+    defineField({
+      name: 'heroLooks',
+      title: 'Homepage photos (hero)',
+      description:
+        'The products shown in the swiping photos at the top of the homepage, in this order (computers show 3 at a time). Each uses the product’s first photo unless you add a different one. Leave empty to keep the built-in looks.',
+      type: 'array',
+      validation: (r) => r.max(8),
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'look',
+          fields: [
+            defineField({
+              name: 'product',
+              title: 'Product',
+              type: 'reference',
+              to: [{type: 'product'}],
+              validation: (r) => r.required(),
+            }),
+            defineField({
+              name: 'photo',
+              title: 'Use a different photo (optional)',
+              description: 'A tall photo works best. Leave empty to use the product’s first photo.',
+              type: 'image',
+              options: {hotspot: true},
+            }),
+          ],
+          preview: {
+            select: {title: 'product.name', media: 'photo', productMedia: 'product.colours.0.images.0'},
+            prepare: ({title, media, productMedia}) => ({title: title ?? 'Pick a product', media: media ?? productMedia}),
+          },
+        }),
+      ],
+    }),
     defineField({name: 'storyTitle', title: 'Story heading', type: 'string'}),
     defineField({name: 'storyText', title: 'Story text', type: 'text', rows: 5}),
     defineField({name: 'instagram', title: 'Instagram link', type: 'url'}),

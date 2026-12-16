@@ -40,7 +40,11 @@ const inSection = (s: Section) => (s === 'accessories' ? 'type in $acc' : '$labe
 
 const photo = (k: Section) => `${k}{text, image{${IMG}}}`
 
-export const settingsQuery = `*[_id == "siteSettings"][0]{..., windows{${SECTIONS.map((s) => photo(s.slug)).join(', ')}}}`
+export const settingsQuery = `*[_id == "siteSettings"][0]{
+  ...,
+  windows{${SECTIONS.map((s) => photo(s.slug)).join(', ')}},
+  heroLooks[]{_key, photo{${IMG}}, "product": product->{${PRODUCT_CARD}}}
+}`
 
 /** A photo for the Accessories panel when none is picked in the dashboard: the newest hat, else any accessory. */
 export const accessoriesPhotoQuery = `coalesce(

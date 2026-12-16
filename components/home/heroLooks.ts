@@ -1,6 +1,8 @@
 import type {Section} from '@/lib/catalog'
+import type {HeroSlide} from '@/lib/types'
 
 /**
+ * The built-in hero looks, used until photos are picked in the dashboard (Settings → Homepage photos).
  * The photos that swipe in the homepage hero, in order. To change a look: put the photo in /public/hero
  * (a 1000px-wide .webp plus a 640px "-640" copy for phones) and point `slug` at the product being worn.
  * If that product is ever removed, its "Shop this look" button simply disappears.
@@ -44,3 +46,13 @@ export const HERO_LOOKS: HeroLook[] = [
     bg: '#e6e6e8',
   },
 ]
+
+/** The built-in looks as hero slides; `slugs` are the products that exist, so a removed one loses its link. */
+export const builtInSlides = (slugs: string[]): HeroSlide[] =>
+  HERO_LOOKS.map((l) => ({
+    key: l.file,
+    section: l.section,
+    alt: l.alt,
+    image: {small: `/hero/${l.file}-640.webp`, file: `/hero/${l.file}.webp`, pos: '50% 0%', bg: l.bg},
+    href: slugs.includes(l.slug) ? `/p/${l.slug}` : undefined,
+  }))

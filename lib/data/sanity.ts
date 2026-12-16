@@ -1,7 +1,7 @@
 import {client} from '@/sanity/lib/client'
 import {ACCESSORY_TYPES, SECTIONS, sectionLabel, type Section} from '../catalog'
 import type {Settings} from '../types'
-import {toCollection, toCollections, toFaq, toImg, toProduct, toProducts} from './map'
+import {toCollection, toCollections, toFaq, toImg, toProduct, toProducts, toHeroSlides} from './map'
 import * as q from './queries'
 import {ACCESSORIES_FALLBACK_TEXT, DEFAULT_FAQ, DEFAULT_SETTINGS, type ContentSource} from './source'
 
@@ -47,6 +47,7 @@ export const sanitySource: ContentSource = {
       announcements: (s?.announcements ?? []).filter((a: unknown) => typeof a === 'string' && a.trim()),
       faq: toFaq(s?.faq).length ? toFaq(s?.faq) : DEFAULT_FAQ,
       windows: Object.fromEntries(SECTIONS.map(({slug}) => [slug, photo(slug)])) as Settings['windows'],
+      heroLooks: toHeroSlides(s?.heroLooks),
     }
   },
 

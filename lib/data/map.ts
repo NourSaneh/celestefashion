@@ -1,5 +1,6 @@
 import {focus, imageBase} from '@/sanity/lib/image'
-import type {Collection, Img, Product} from '../types'
+import {SECTIONS, isAccessory, type Section} from '@/lib/catalog'
+import type {Collection, HeroSlide, Img, Product} from '../types'
 
 /*
  * Turning raw dashboard data into the site's types, defensively.
@@ -98,3 +99,19 @@ export const toFaq = (rows: unknown) =>
   (Array.isArray(rows) ? rows : [])
     .map((r: any) => ({question: str(r?.question), answer: str(r?.answer)}))
     .filter((r): r is {question: string; answer: string} => !!r.question && !!r.answer)
+
+/** Section a product belongs to, for the hero label: accessories by type, otherwise the first audience ticked. */
+const sectionOf = (p: Product): Section | null =>
+  isAccessory(p.type) ? 'accessories' : (SECTIONS.find((s) => s.slug !== 'accessories' && p.audience.includes(s.label))?.slug ?? null)
+
+/** Hero photos picked in the dashboard. Looks whose product was deleted or has no photo are skipped. */
+export function toHeroSlides(rows: unknown): HeroSlide[] {
+  if (!Array.isArray(rows)) return []
+  return rows.flatMap((row: any, i): HeroSlide[] => {
+    const p = toProduct(row?.product)
+    const section = p && sectionOf(p)
+    if (!p || !section) return []
+    const image = row?.photo?.asset ? toImg(row.photo, '50% 20%') : p.colours[0].images[0]
+    return [{key: str(row?._key) ?? `${p.slug}-${i}`, section, image, alt: p.name, href: `/p/${p.slug}`}]
+  })
+}

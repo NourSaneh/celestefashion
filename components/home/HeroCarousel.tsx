@@ -2,9 +2,10 @@
 import Link from 'next/link'
 import {useCallback, useEffect, useRef, useState} from 'react'
 import {sectionLabel} from '@/lib/catalog'
-import type {HeroLook} from './heroLooks'
+import {imgAt, imgSrcSet} from '@/lib/img'
+import type {HeroSlide} from '@/lib/types'
 
-export type Slide = HeroLook & {href?: string}
+export type Slide = HeroSlide
 
 const AUTOPLAY_MS = 5500
 
@@ -66,8 +67,8 @@ export default function HeroCarousel({slides}: {slides: Slide[]}) {
   // fetch the other photos once the page has settled, so autoplay never shows an empty frame
   useEffect(() => {
     const t = window.setTimeout(() => {
-      const w = window.innerWidth >= 1400 ? '' : '-640'
-      slides.slice(1).forEach((s) => (new Image().src = `/hero/${s.file}${w}.webp`))
+      const w = window.innerWidth >= 1024 ? 960 : 480
+      slides.slice(1).forEach((s) => (new Image().src = imgAt(s.image, w)))
     }, 2000)
     return () => window.clearTimeout(t)
   }, [slides])
@@ -91,9 +92,9 @@ export default function HeroCarousel({slides}: {slides: Slide[]}) {
       >
         {slides.map((s, i) => (
           <div
-            key={s.file}
+            key={s.key}
             className="relative h-full w-full shrink-0 snap-start snap-always lg:w-1/3 lg:border-l-2 lg:border-ivory lg:first:border-l-0"
-            style={{background: s.bg}}
+            style={{background: s.image.bg ?? '#eef0f2'}}
             role="group"
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${n}: ${sectionLabel(s.section)}`}
@@ -101,8 +102,8 @@ export default function HeroCarousel({slides}: {slides: Slide[]}) {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={`/hero/${s.file}.webp`}
-              srcSet={`/hero/${s.file}-640.webp 640w, /hero/${s.file}.webp 1000w`}
+              src={imgAt(s.image, 1000)}
+              srcSet={imgSrcSet(s.image)}
               sizes="(min-width: 1400px) 34vw, (min-width: 1024px) 640px, 100vw"
               alt={s.alt}
               fetchPriority={i === 0 ? 'high' : 'low'}
@@ -136,7 +137,7 @@ export default function HeroCarousel({slides}: {slides: Slide[]}) {
           <div className="absolute inset-x-0 bottom-4 flex justify-center gap-1 sm:bottom-6">
             {slides.slice(0, stops).map((s, i) => (
               <button
-                key={s.file}
+                key={s.key}
                 type="button"
                 aria-label={`Show look ${i + 1}`}
                 aria-current={i === active ? 'true' : undefined}

@@ -48,6 +48,9 @@ export type Collection = {
   products?: Product[]
 }
 
+/** One photo in the homepage hero: what it shows, which section it belongs to, and the product it links to. */
+export type HeroSlide = {key: string; section: Section; image: Img; alt: string; href?: string}
+
 /** The photo and line shown for a section (homepage panel and the top of its page). */
 export type SectionPhoto = {image: Img; text?: string}
 
@@ -58,6 +61,8 @@ export type Settings = {
   tagline: string
   heroTitle: string
   heroText?: string
+  /** Chosen in the dashboard; empty means the built-in looks */
+  heroLooks?: HeroSlide[]
   storyTitle?: string
   storyText?: string
   instagram?: string
