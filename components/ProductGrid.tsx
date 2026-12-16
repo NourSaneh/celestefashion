@@ -52,7 +52,7 @@ export default function ProductGrid({products, currency, facets}: {products: Pro
       <p className="mx-auto mt-5 max-w-[1240px] px-5 text-sm text-muted">{shown.length} pieces</p>
       <div className="mx-auto grid max-w-[1240px] grid-cols-[repeat(auto-fill,minmax(min(100%,230px),1fr))] gap-x-[22px] gap-y-10 px-5 pb-20 pt-4">
         {shown.map((p, i) => (
-          <ProductCard key={p.slug} p={p} currency={currency} i={Math.min(i, 12)} />
+          <ProductCard key={p.slug} p={p} currency={currency} i={Math.min(i, 12)} priority={i < 4} />
         ))}
         {shown.length === 0 && <p className="text-muted">Nothing here yet.</p>}
       </div>

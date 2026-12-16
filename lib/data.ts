@@ -1,7 +1,7 @@
 import 'server-only'
 import {cache} from 'react'
 import {client} from '@/sanity/lib/client'
-import {focus, imageUrl} from '@/sanity/lib/image'
+import {focus, imageSrcSet, imageUrl} from '@/sanity/lib/image'
 import {isSanityConfigured} from '@/sanity/env'
 import catalogue from '@/seed/catalogue.json'
 import {AUDIENCES, type Audience, type Collection, type Img, type Product, type Settings} from './types'
@@ -16,14 +16,22 @@ const opts = {next: {revalidate: 60, tags: ['sanity']}}
 const label = (a: Audience) => AUDIENCES.find((x) => x.slug === a)!.label
 
 // ---------- Sanity ----------
+// image fields: the asset id plus a tiny blurred preview (lqip) to show while the photo loads
+const IMG = `asset->{_id, metadata{lqip}}, hotspot, crop`
 const productFields = `
   name, "slug": slug.current, code, audience, type, price, salePrice, sizes, soldOut, featured,
   description, features, fabric, fit, care, madeIn,
-  colours[]{name, hex, images[]{asset, hotspot}},
+  colours[]{name, hex, images[]{${IMG}}},
   "collection": collection->{title, "slug": slug.current}
 `
 const productOrder = `order(coalesce(sortOrder, 999) asc, _createdAt desc)`
-const sImg = (img: any, fallback?: string): Img => ({src: imageUrl(img, 900), large: imageUrl(img, 1800), pos: focus(img, fallback)})
+const sImg = (img: any, fallback?: string): Img => ({
+  src: imageUrl(img, 480),
+  srcSet: imageSrcSet(img),
+  large: imageUrl(img, 1600),
+  lqip: img?.asset?.metadata?.lqip,
+  pos: focus(img, fallback),
+})
 const sProduct = (p: any): Product => ({
   ...p,
   audience: p.audience ?? [],
@@ -43,7 +51,10 @@ const sCollection = (c: any): Collection => ({
 
 // ---------- Sample catalogue ----------
 type SeedP = (typeof catalogue.products)[number]
-const seedImg = (file: string, pos = '50% 22%'): Img => ({src: `/seed/${file}`, large: `/seed/${file}`, pos})
+const seedImg = (file: string, pos = '50% 22%'): Img => {
+  const small = `/seed/sm/${file.replace(/\.jpg$/, '.webp')}`
+  return {src: small, srcSet: `${small} 480w, /seed/${file} 1000w`, large: `/seed/${file}`, pos}
+}
 const seedCols = [...catalogue.collections].sort((a, b) => a.order - b.order)
 const seedProduct = (p: SeedP): Product => {
   const col = seedCols.find((c) => c.slug === p.collection)!
@@ -78,7 +89,11 @@ export const getSettings = cache(async (): Promise<Settings> => {
     const w = (k: Audience) => ({text: windows[k].text, image: seedImg(windows[k].image, '50% 18%')})
     return {...defaults, ...s, windows: {women: w('women'), men: w('men'), kids: w('kids')}}
   }
-  const s = await client.fetch(`*[_id == "siteSettings"][0]`, {}, opts)
+  const s = await client.fetch(
+    `*[_id == "siteSettings"][0]{..., windows{women{text, image{${IMG}}}, men{text, image{${IMG}}}, kids{text, image{${IMG}}}}}`,
+    {},
+    opts,
+  )
   const w = (k: Audience) => ({text: s?.windows?.[k]?.text, image: sImg(s?.windows?.[k]?.image, '50% 20%')})
   return {...defaults, ...(s ?? {}), announcements: s?.announcements ?? [], windows: {women: w('women'), men: w('men'), kids: w('kids')}}
 })
@@ -87,7 +102,7 @@ export const getCollections = cache(async (): Promise<Collection[]> => {
   if (!isSanityConfigured) return seedCols.map((c) => seedCollection(c))
   const rows = await client.fetch(
     `*[_type == "collection" && defined(slug.current)] | order(order asc){
-      title, "slug": slug.current, subtitle, description, swatch,
+      title, "slug": slug.current, subtitle, description, swatch{${IMG}},
       "count": count(*[_type == "product" && references(^._id)])
     }`,
     {},
@@ -103,7 +118,7 @@ export const getCollection = cache(async (slug: string): Promise<Collection | nu
   }
   const c = await client.fetch(
     `*[_type == "collection" && slug.current == $slug][0]{
-      title, "slug": slug.current, subtitle, description, swatch,
+      title, "slug": slug.current, subtitle, description, swatch{${IMG}},
       "products": *[_type == "product" && references(^._id) && defined(slug.current)] | ${productOrder}{${productFields}}
     }`,
     {slug},

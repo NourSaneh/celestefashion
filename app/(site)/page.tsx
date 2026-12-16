@@ -24,7 +24,7 @@ export default async function Home() {
 
       {/* hero */}
       <section className="relative flex min-h-[min(88vh,860px)] items-end overflow-hidden bg-[#0a2438] text-white">
-        <div className="hbg absolute inset-0 bg-[url(/intro/hero.jpg)] bg-cover bg-[center_40%]" aria-hidden="true" />
+        <div className="hbg absolute inset-0 bg-[url(/intro/hero.webp)] bg-cover bg-[center_40%]" aria-hidden="true" />
         <div className="absolute inset-0 z-[1] bg-gradient-to-b from-transparent from-40% to-[#031c2e]/75" />
         <div className="relative z-[2] mx-auto w-full max-w-[1240px] px-5 py-[clamp(28px,6vw,72px)]">
           <h1 className="max-w-[11em] text-[clamp(42px,7vw,84px)] text-white [text-shadow:0_2px_24px_rgba(0,0,0,.35)]">
@@ -106,7 +106,7 @@ export default async function Home() {
           <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 py-[clamp(48px,7vw,90px)] md:grid-cols-2">
             <Reveal as="figure" className="m-0 aspect-[4/4.6] overflow-hidden rounded-[50%_50%_8px_8px/34%_34%_8px_8px] border-[10px] border-ivory/15 shadow-[0_40px_60px_-30px_rgba(0,0,0,.6)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/intro/town.jpg" alt="Colourful houses of an Italian seaside village" loading="lazy" className="h-full w-full object-cover" />
+              <img src="/intro/town.webp" alt="Colourful houses of an Italian seaside village" loading="lazy" className="h-full w-full object-cover" />
             </Reveal>
             <Reveal>
               <h2 className="mb-5 text-[clamp(34px,4.6vw,54px)] text-ivory">{s.storyTitle}</h2>

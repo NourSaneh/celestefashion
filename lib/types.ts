@@ -1,4 +1,5 @@
-export type Img = {src: string; large: string; pos: string}
+/** src: small (cards) · srcSet: all sizes for the browser to pick from · large: product page · lqip: tiny blurred preview */
+export type Img = {src: string; large: string; pos: string; srcSet?: string; lqip?: string}
 export type Colour = {name: string; hex: string; images: Img[]}
 export type Audience = 'women' | 'men' | 'kids'
 export const AUDIENCES: {slug: Audience; label: 'Women' | 'Men' | 'Kids'}[] = [

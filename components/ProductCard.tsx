@@ -2,9 +2,13 @@
 import Link from 'next/link'
 import {useState} from 'react'
 import type {Product} from '@/lib/types'
+import Pic from './Pic'
 import Price from './Price'
 
-export default function ProductCard({p, currency, i}: {p: Product; currency: string; i: number}) {
+// cards are ~260px wide on desktop, full width (minus gutters) on small phones
+const CARD_SIZES = '(max-width: 540px) 92vw, (max-width: 900px) 45vw, 280px'
+
+export default function ProductCard({p, currency, i, priority = false}: {p: Product; currency: string; i: number; priority?: boolean}) {
   const [c, setC] = useState(0)
   const colour = p.colours[c]
   const img = colour.images[0]
@@ -12,19 +16,18 @@ export default function ProductCard({p, currency, i}: {p: Product; currency: str
   return (
     <article className="pc group" style={{animationDelay: `${i * 0.06}s`}}>
       <Link href={href} className="relative block aspect-[3/4] overflow-hidden rounded bg-[#e9f2f7]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Pic
           key={img.src}
-          src={img.src}
+          img={img}
           alt={`${p.name}, ${colour.name}`}
-          loading="lazy"
+          sizes={CARD_SIZES}
+          priority={priority}
           className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-105"
-          style={{objectPosition: ['Caps', 'Bags', 'Home', 'Pareos'].includes(p.type ?? '') ? '50% 50%' : img.pos}}
+          pos={['Caps', 'Bags', 'Home', 'Pareos'].includes(p.type ?? '') ? '50% 50%' : img.pos}
         />
         {colour.images[1] && (
           // second photo fades in on hover
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={colour.images[1].src} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{objectPosition: colour.images[1].pos}} />
+          <Pic img={colour.images[1]} alt="" sizes={CARD_SIZES} className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
         )}
         <span className="absolute left-3 top-3 flex gap-1.5">
           {p.soldOut && <span className="rounded-full bg-ink/85 px-3 py-1 text-xs tracking-wider text-white">SOLD OUT</span>}

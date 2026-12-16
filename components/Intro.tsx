@@ -310,7 +310,7 @@ export default function Intro({tagline}: {tagline: string}) {
               <div className="opening" ref={opening}>
                 <div className="vw">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/intro/view.jpg" alt="View of Positano and the sea through an open window" fetchPriority="high" />
+                  <img src="/intro/view.webp" alt="View of Positano and the sea through an open window" fetchPriority="high" />
                 </div>
                 <div className="leaf l" aria-hidden="true" onClick={open}>
                   <i className="hinge a" />
@@ -329,7 +329,7 @@ export default function Intro({tagline}: {tagline: string}) {
             <div className="sill" />
             <div className="planter" aria-hidden="true">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/intro/flowers.jpg" alt="" />
+              <img src="/intro/flowers.webp" alt="" />
             </div>
           </div>
         </div>

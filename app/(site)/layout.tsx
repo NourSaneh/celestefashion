@@ -1,8 +1,10 @@
 import Link from 'next/link'
+import {preconnect} from 'react-dom'
 import Nav from '@/components/Nav'
 import {getSettings} from '@/lib/data'
 
 export default async function SiteLayout({children}: {children: React.ReactNode}) {
+  preconnect('https://cdn.sanity.io') // start the connection to the photo CDN early
   const settings = await getSettings()
   const msgs = settings.announcements
   return (

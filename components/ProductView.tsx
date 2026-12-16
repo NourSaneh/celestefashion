@@ -2,6 +2,7 @@
 import {useState} from 'react'
 import type {Product} from '@/lib/types'
 import {whatsappLink} from '@/lib/format'
+import Pic from './Pic'
 import Price from './Price'
 
 export default function ProductView({p, currency, whatsapp, url}: {p: Product; currency: string; whatsapp?: string; url: string}) {
@@ -28,15 +29,13 @@ export default function ProductView({p, currency, whatsapp, url}: {p: Product; c
           <div className="flex gap-2 overflow-x-auto sm:flex-col" role="group" aria-label="Photos">
             {imgs.map((im, j) => (
               <button key={im.src} type="button" aria-label={`Photo ${j + 1}`} aria-pressed={j === i} onClick={() => setI(j)} className={`w-16 flex-none overflow-hidden rounded border-2 sm:w-20 ${j === i ? 'border-blue' : 'border-transparent'}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={im.src} alt="" className="aspect-[3/4] w-full object-cover" />
+                <Pic img={im} alt="" sizes="80px" className="aspect-[3/4] w-full object-cover" />
               </button>
             ))}
           </div>
         )}
         <div className="relative flex-1 overflow-hidden rounded bg-[#e9f2f7]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img key={img.large} src={img.large} alt={`${p.name}, ${colour.name}`} className="aspect-[3/4] w-full animate-[pcin_.6s_ease_both] object-cover" style={{objectPosition: img.pos}} />
+          <Pic key={img.large} img={img} large priority alt={`${p.name}, ${colour.name}`} sizes="(max-width: 768px) 92vw, 55vw" className="aspect-[3/4] w-full animate-[pcin_.6s_ease_both] object-cover" />
           {p.soldOut && <span className="absolute left-4 top-4 rounded-full bg-ink/85 px-3.5 py-1.5 text-xs tracking-wider text-white">SOLD OUT</span>}
         </div>
       </div>

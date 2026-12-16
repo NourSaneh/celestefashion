@@ -65,7 +65,7 @@
 .cview{position:absolute;inset:0;background-repeat:no-repeat;filter:brightness(.6) blur(2px);transition:filter 1.4s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .cvwrap{position:absolute;inset:0;overflow:hidden}
 .cw .leaf{transition:transform 1.7s cubic-bezier(.55,.06,.25,1),filter 1.7s;transition-delay:var(--d,0s)}
-.cw .leaf.l{background-image:url(/intro/leaf-l.jpg)}.cw .leaf.r{background-image:url(/intro/leaf-r.jpg)}
+.cw .leaf.l{background-image:url(/intro/leaf-l.webp)}.cw .leaf.r{background-image:url(/intro/leaf-r.webp)}
 .cw .hinge{height:6%}.cw .hinge.b{top:47%}
 .csill{height:12px;width:min(364px,100% - 26px);margin:0 auto;background:linear-gradient(#fffaf0,#e7dcc6 60%,#bfb092);box-shadow:0 8px 10px -5px rgba(0,0,0,.4);border-radius:2px}
 .cw.shown .leaf.l{transform:rotateY(-100deg);filter:brightness(.65)}
@@ -88,7 +88,7 @@
   /* ---------- intro ---------- */
 
 #intro{position:fixed;inset:0;z-index:50;overflow:hidden;background:#1b2630;color:#fff}
-#intro .town{position:absolute;inset:-30px;background:url(/intro/town.jpg) center 55%/cover no-repeat;filter:blur(2.5px) saturate(1.08) brightness(.92);animation:drift 9s cubic-bezier(.2,.6,.2,1) both;transition:transform 4s cubic-bezier(.3,0,.2,1),filter 2.4s}
+#intro .town{position:absolute;inset:-30px;background:url(/intro/town.webp) center 55%/cover no-repeat;filter:blur(2.5px) saturate(1.08) brightness(.92);animation:drift 9s cubic-bezier(.2,.6,.2,1) both;transition:transform 4s cubic-bezier(.3,0,.2,1),filter 2.4s}
 @keyframes drift{from{transform:scale(1.16);filter:blur(7px) brightness(.6)}to{transform:scale(1.04)}}
 #intro::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 42% 60% at 50% 48%,transparent,rgba(12,18,24,.55) 100%),linear-gradient(rgba(8,24,38,.55),transparent 26%,transparent 60%,rgba(8,24,38,.75))}
 #intro::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,rgba(255,214,150,.22),transparent 45%);mix-blend-mode:soft-light}
@@ -109,8 +109,8 @@
 .vw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(5px) brightness(.6) saturate(.85);transform:scale(1.06);transition:filter 1.8s ease .5s,transform 3.8s cubic-bezier(.3,0,.2,1)}
 .bloom{position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(255,248,226,.95),rgba(255,236,190,.4) 50%,transparent 75%);opacity:0}
 .leaf{position:absolute;top:0;bottom:0;width:50%;z-index:2;cursor:pointer;background:center/100% 100% no-repeat;box-shadow:0 0 0 1px rgba(1,20,34,.7);transition:filter 1.9s}
-.leaf.l{left:0;transform-origin:left center;background-image:url(/intro/leaf-l.jpg)}
-.leaf.r{right:0;transform-origin:right center;background-image:url(/intro/leaf-r.jpg)}
+.leaf.l{left:0;transform-origin:left center;background-image:url(/intro/leaf-l.webp)}
+.leaf.r{right:0;transform-origin:right center;background-image:url(/intro/leaf-r.webp)}
 .leaf::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,240,210,.22) 45%,transparent 60%) -150% 0/250% 100% no-repeat;animation:glint 7s 2.4s ease-in-out infinite}
 @keyframes glint{0%,60%{background-position:-150% 0}100%{background-position:250% 0}}
 .hinge{position:absolute;width:8px;height:7%;border-radius:3px;background:linear-gradient(90deg,#181512,#5a5249 45%,#25201b);box-shadow:0 2px 3px rgba(0,0,0,.6)}
