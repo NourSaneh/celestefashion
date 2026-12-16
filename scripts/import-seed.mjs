@@ -18,7 +18,7 @@ if (!projectId || !token) {
   console.error('Missing NEXT_PUBLIC_SANITY_PROJECT_ID or SANITY_API_WRITE_TOKEN in .env.local')
   process.exit(1)
 }
-const client = createClient({projectId, dataset, token, apiVersion: '2025-10-01', useCdn: false})
+const client = createClient({projectId, dataset, token, apiVersion: '2025-10-01', useCdn: false, maxRetries: 5, timeout: 120000})
 const data = JSON.parse(readFileSync(new URL('../seed/catalogue.json', import.meta.url)))
 // fileURLToPath gives a correct path on Windows too (URL.pathname would give /C:/…)
 const imgDir = fileURLToPath(new URL('../public/seed/', import.meta.url))
@@ -26,12 +26,39 @@ const imgDir = fileURLToPath(new URL('../public/seed/', import.meta.url))
 const overwrite = process.argv.includes('--overwrite')
 const existing = new Set(overwrite ? [] : await client.fetch(`*[_type in ["settings", "collection", "product"]]._id`))
 const has = (id) => existing.has(id) || existing.has(`drafts.${id}`)
-const save = (doc) => (overwrite ? tx.createOrReplace(doc) : tx.createIfNotExists(doc))
+// Save in small batches, so a dropped connection doesn't lose the work done so far:
+// running the script again picks up where it stopped.
+let tx = client.transaction()
+let pending = 0
+const save = async (doc) => {
+  overwrite ? tx.createOrReplace(doc) : tx.createIfNotExists(doc)
+  if (++pending >= 10) await flush()
+}
+const flush = async () => {
+  if (!pending) return
+  await retry(() => tx.commit(), 'saving')
+  tx = client.transaction()
+  pending = 0
+  process.stdout.write('|')
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+async function retry(fn, what, tries = 6) {
+  for (let i = 1; ; i++) {
+    try {
+      return await fn()
+    } catch (e) {
+      if (i >= tries || (e.statusCode && e.statusCode < 500 && e.statusCode !== 429)) throw e
+      process.stdout.write(`\n  connection problem while ${what} (${e.cause?.code ?? e.code ?? e.message}), retrying in ${i * 3}s…\n`)
+      await sleep(i * 3000)
+    }
+  }
+}
 let added = 0
 const uploaded = new Map()
 async function image(file) {
   if (!uploaded.has(file)) {
-    const asset = await client.assets.upload('image', createReadStream(join(imgDir, file)), {filename: basename(file)})
+    // a fresh stream per attempt; Sanity recognises identical photos, so a retry never makes duplicates
+    const asset = await retry(() => client.assets.upload('image', createReadStream(join(imgDir, file)), {filename: basename(file)}), `uploading ${file}`)
     uploaded.set(file, asset._id)
     process.stdout.write('.')
   }
@@ -40,15 +67,14 @@ async function image(file) {
 const key = () => Math.random().toString(36).slice(2, 10)
 
 console.log('Uploading photos')
-const tx = client.transaction()
 const {windows, ...settings} = data.settings
 const win = async (k) => ({_type: 'object', text: windows[k].text, image: await image(windows[k].image)})
-if (!has('siteSettings')) save({_id: 'siteSettings', _type: 'settings', ...settings, windows: {women: await win('women'), men: await win('men'), kids: await win('kids'), accessories: await win('accessories')}})
+if (!has('siteSettings')) await save({_id: 'siteSettings', _type: 'settings', ...settings, windows: {women: await win('women'), men: await win('men'), kids: await win('kids'), accessories: await win('accessories')}})
 
 for (const c of data.collections) {
   if (has(`collection-${c.slug}`)) continue
   added++
-  save({
+  await save({
     _id: `collection-${c.slug}`,
     _type: 'collection',
     title: c.title,
@@ -63,7 +89,7 @@ for (const p of data.products) {
   const _id = `product-${p.code.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
   if (has(_id)) continue
   added++
-  save({
+  await save({
     _id,
     _type: 'product',
     name: p.name,
@@ -90,9 +116,30 @@ for (const p of data.products) {
     ),
   })
 }
-if (added === 0 && uploaded.size === 0) {
+// Fill in newer fields on documents imported by an earlier run, only where they are still empty
+let filled = 0
+if (!overwrite) {
+  for (const p of data.products) {
+    const _id = `product-${p.code.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
+    if (p.kidsFor && existing.has(_id)) {
+      tx.patch(_id, (x) => x.setIfMissing({kidsFor: p.kidsFor}))
+      filled++
+    }
+  }
+  const acc = data.settings.windows.accessories
+  if (acc && existing.has('siteSettings')) {
+    const now = await client.fetch(`*[_id == "siteSettings"][0].windows.accessories.image.asset._ref`)
+    if (!now) {
+      const img = await image(acc.image)
+      tx.patch('siteSettings', (x) => x.setIfMissing({windows: {}}).set({'windows.accessories': {_type: 'object', text: acc.text, image: img}}))
+      filled++
+    }
+  }
+  pending += filled
+}
+if (added === 0 && filled === 0 && uploaded.size === 0) {
   console.log('Nothing new to add: everything in the catalogue is already in your dashboard.')
   process.exit(0)
 }
-await tx.commit()
-console.log(`\nDone: ${overwrite ? 'replaced' : 'added'} ${added} collections/products and uploaded ${uploaded.size} photos.`)
+await flush()
+console.log(`\nDone: ${overwrite ? 'replaced' : 'added'} ${added} collections/products, updated ${filled}, uploaded ${uploaded.size} photos.`)
