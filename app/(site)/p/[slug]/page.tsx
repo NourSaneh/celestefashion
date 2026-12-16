@@ -1,0 +1,57 @@
+import type {Metadata} from 'next'
+import Link from 'next/link'
+import {notFound} from 'next/navigation'
+import ProductCard from '@/components/ProductCard'
+import ProductView from '@/components/ProductView'
+import {getCollection, getProduct, getProductSlugs, getSettings} from '@/lib/data'
+
+export const revalidate = 60
+
+export async function generateStaticParams() {
+  return (await getProductSlugs()).map((slug) => ({slug}))
+}
+
+export async function generateMetadata({params}: {params: Promise<{slug: string}>}): Promise<Metadata> {
+  const p = await getProduct((await params).slug)
+  if (!p) return {}
+  const img = p.colours[0]?.images[0]?.large
+  return {title: p.name, description: p.description ?? `${p.name} from the ${p.collection.title} collection.`, openGraph: {images: img ? [img] : []}}
+}
+
+export default async function ProductPage({params}: {params: Promise<{slug: string}>}) {
+  const {slug} = await params
+  const [p, s] = await Promise.all([getProduct(slug), getSettings()])
+  if (!p) notFound()
+  const col = await getCollection(p.collection.slug)
+  const more = (col?.products ?? []).filter((x) => x.slug !== p.slug).slice(0, 4)
+  const site = process.env.NEXT_PUBLIC_SITE_URL || ''
+  const url = `${site}/p/${p.slug}`
+
+  return (
+    <>
+      <p className="mx-auto max-w-[1240px] px-5 pt-6 text-sm text-muted">
+        <Link href="/" className="text-blue">
+          Home
+        </Link>{' '}
+        /{' '}
+        <Link href={`/${p.collection.slug}`} className="text-blue">
+          {p.collection.title}
+        </Link>{' '}
+        / {p.name}
+      </p>
+      <ProductView p={p} currency={s.currency} whatsapp={s.whatsapp} url={url} />
+      {more.length > 0 && (
+        <section className="border-t border-line bg-card">
+          <div className="mx-auto max-w-[1240px] px-5 pt-14">
+            <h2 className="text-[clamp(28px,3.6vw,40px)]">More from {p.collection.title}</h2>
+          </div>
+          <div className="mx-auto grid max-w-[1240px] grid-cols-[repeat(auto-fill,minmax(min(100%,230px),1fr))] gap-x-[22px] gap-y-10 px-5 pb-20 pt-8">
+            {more.map((x, i) => (
+              <ProductCard key={x.slug} p={x} currency={s.currency} i={i} />
+            ))}
+          </div>
+        </section>
+      )}
+    </>
+  )
+}

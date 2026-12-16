@@ -1,0 +1,96 @@
+# Celeste: website + dashboard
+
+A showcase site for Celeste (Next.js 16, Tailwind CSS 4) with a Sanity dashboard at **/studio**, where you add collections, products, prices, sizes, colours and photos. Every product page has an **Ask on WhatsApp** button that pre-fills the piece, colour and size.
+
+Until you connect Sanity, the site runs on the sample catalogue in `seed/`, so you can preview it straight away.
+
+```
+app/(site)/            pages: home (intro + windows), /[collection], /p/[product]
+app/studio/            the dashboard (Sanity Studio)
+components/            Intro (shutters, sound, petals), ShutterWindow, ProductCard, ProductView …
+sanity/schemaTypes/    what the dashboard lets you edit (collection, product, site settings)
+lib/data.ts            fetches content from Sanity (or the sample catalogue)
+app/globals.css        Tailwind setup, brand colours, and the custom CSS for the 3D shutters
+seed/ + public/seed/   starter catalogue and photos, imported by `npm run seed`
+public/intro/          intro artwork (shutter textures, village, Positano view)
+```
+
+---
+
+## 1. Run it on your computer
+
+Needs [Node.js](https://nodejs.org) 20.19 or newer.
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Open http://localhost:3000. You'll see the site with the sample products.
+
+## 2. Create the Sanity project (free)
+
+1. Sign up at [sanity.io](https://www.sanity.io) and go to [sanity.io/manage](https://www.sanity.io/manage) → **Create new project** (name it *Celeste*, dataset *production*).
+2. Copy the **Project ID** into `.env.local`:
+   ```
+   NEXT_PUBLIC_SANITY_PROJECT_ID=abc123xy
+   NEXT_PUBLIC_SANITY_DATASET=production
+   ```
+3. In the project → **API → CORS origins**, add `http://localhost:3000` and tick **Allow credentials**. (Later, add your live address too.)
+
+## 3. Import the starter catalogue
+
+1. In the project → **API → Tokens** → *Add API token*, permission **Editor**. Paste it into `.env.local` as `SANITY_API_WRITE_TOKEN`.
+2. Run:
+   ```bash
+   npm run seed
+   ```
+   This uploads the 3 collections, 18 products and 23 photos. You can delete the token afterwards.
+
+Restart `npm run dev`, then open http://localhost:3000/studio and log in. Everything is now editable.
+
+## 4. Using the dashboard
+
+| To… | Go to |
+|---|---|
+| Set the WhatsApp number, announcement bar, homepage text, social links | **Site settings** |
+| Add or edit a collection (name, Italian subtitle, window photo, order) | **Collections** |
+| Add a product | **All products → +** |
+
+A product has three tabs:
+
+- **Basics**: name, *Generate* the web address, code, collection, category (drives the Women/Kids/Caps filters), price, sale price, sizes (type a size and press Enter), sold out, "New" label, position.
+- **Colours & photos**: one entry per colour, with a name, a swatch hex code (e.g. `#1fa3c9`) and its photos. Drag to reorder; the first photo is the main one, and the second shows on hover.
+- **Details**: description, highlights, fabric, fit note, care, made in.
+
+Press **Publish**. The site picks up the change within a minute (instantly if you add the webhook in step 6). Leave the price empty to show "Price on request".
+
+Tips: photos can be any size; Sanity resizes and compresses them for each screen. Use the **hotspot** (crop icon) on a photo to choose which part stays in view.
+
+## 5. Put it online
+
+Any Next.js host works. Free options that allow a business site: **Netlify** or **Cloudflare Pages** (Vercel's free plan is for non-commercial use, so use Vercel Pro if you prefer Vercel).
+
+1. Push this folder to a GitHub repository (the `.env.local` file is ignored on purpose; never commit it).
+2. On the host, import the repo. The build command `npm run build` is detected automatically.
+3. Add the environment variables: `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `NEXT_PUBLIC_SITE_URL` (your address, e.g. `https://celeste.ae`) and `SANITY_REVALIDATE_SECRET` (any long random text).
+4. In sanity.io/manage → **API → CORS origins**, add your live address with credentials allowed.
+5. Connect your domain in the host's domain settings.
+
+## 6. Instant updates (optional)
+
+In sanity.io/manage → **API → Webhooks** → *Create*:
+- URL: `https://YOUR-SITE/api/revalidate?secret=YOUR_SANITY_REVALIDATE_SECRET`
+- Dataset: production, trigger on create/update/delete, HTTP method **POST**.
+
+Now pages refresh the moment you hit Publish.
+
+---
+
+### Notes
+
+- Product names in the starter catalogue are working titles, and sizes are placeholders; change them in the dashboard.
+- Supplier photos carry watermarks; replace them with clean files when you have them, and make sure you're allowed to use them.
+- On Sanity's free plan your published content is publicly readable through the API. That's fine for a showcase, but don't store private notes (supplier costs, contacts) in the dashboard.
+- The intro plays once per browser session. Visitors can skip it with the button or Esc, and the footer has "Replay the window intro".

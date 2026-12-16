@@ -1,0 +1,75 @@
+/**
+ * One-time import of the starter catalogue (3 collections, 18 products, 23 photos)
+ * into your Sanity project. Safe to run again: it overwrites the same documents.
+ *
+ *   1. Fill in .env.local (project id, dataset, SANITY_API_WRITE_TOKEN)
+ *   2. npm run seed
+ */
+import {createClient} from '@sanity/client'
+import {createReadStream, readFileSync} from 'node:fs'
+import {basename, join} from 'node:path'
+
+const {NEXT_PUBLIC_SANITY_PROJECT_ID: projectId, NEXT_PUBLIC_SANITY_DATASET: dataset = 'production', SANITY_API_WRITE_TOKEN: token} = process.env
+if (!projectId || !token) {
+  console.error('Missing NEXT_PUBLIC_SANITY_PROJECT_ID or SANITY_API_WRITE_TOKEN in .env.local')
+  process.exit(1)
+}
+const client = createClient({projectId, dataset, token, apiVersion: '2025-10-01', useCdn: false})
+const data = JSON.parse(readFileSync(new URL('../seed/catalogue.json', import.meta.url)))
+const imgDir = new URL('../public/seed/', import.meta.url).pathname
+
+const uploaded = new Map()
+async function image(file) {
+  if (!uploaded.has(file)) {
+    const asset = await client.assets.upload('image', createReadStream(join(imgDir, file)), {filename: basename(file)})
+    uploaded.set(file, asset._id)
+    process.stdout.write('.')
+  }
+  return {_type: 'image', asset: {_type: 'reference', _ref: uploaded.get(file)}}
+}
+const key = () => Math.random().toString(36).slice(2, 10)
+
+console.log('Uploading photos')
+const tx = client.transaction()
+tx.createOrReplace({_id: 'siteSettings', _type: 'settings', ...data.settings})
+
+for (const c of data.collections) {
+  tx.createOrReplace({
+    _id: `collection-${c.slug}`,
+    _type: 'collection',
+    title: c.title,
+    slug: {_type: 'slug', current: c.slug},
+    subtitle: c.subtitle,
+    description: c.description,
+    windowImage: await image(c.window),
+    order: c.order,
+  })
+}
+for (const p of data.products) {
+  tx.createOrReplace({
+    _id: `product-${p.code.toLowerCase()}`,
+    _type: 'product',
+    name: p.name,
+    slug: {_type: 'slug', current: p.slug},
+    code: p.code,
+    collection: {_type: 'reference', _ref: `collection-${p.collection}`},
+    category: p.category,
+    ...(p.price != null ? {price: p.price} : {}),
+    sizes: p.sizes,
+    sortOrder: p.sortOrder,
+    madeIn: p.madeIn,
+    soldOut: false,
+    featured: false,
+    colours: await Promise.all(
+      p.colours.map(async (col) => ({
+        _key: key(),
+        _type: 'colour',
+        name: col.name,
+        hex: col.hex,
+        images: await Promise.all(col.images.map(async (f) => ({_key: key(), ...(await image(f))}))),
+      })),
+    ),
+  })
+}
+await tx.commit()
+console.log(`\nDone: ${data.collections.length} collections, ${data.products.length} products, ${uploaded.size} photos.`)

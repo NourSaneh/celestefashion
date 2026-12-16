@@ -1,0 +1,87 @@
+import Intro from '@/components/Intro'
+import Reveal from '@/components/Reveal'
+import ShutterWindow from '@/components/ShutterWindow'
+import {getCollections, getSettings} from '@/lib/data'
+
+export const revalidate = 60
+
+export default async function Home() {
+  const [s, collections] = await Promise.all([getSettings(), getCollections()])
+  return (
+    <>
+      {/* hide the intro before paint for visitors who already saw it this session */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `try{if(sessionStorage.getItem('celeste-intro')==='1'&&!location.search.includes('intro')){document.documentElement.classList.add('intro-seen')}}catch(e){}`,
+        }}
+      />
+      <Intro tagline={s.tagline} />
+
+      {/* hero */}
+      <section className="relative flex min-h-[min(88vh,860px)] items-end overflow-hidden bg-[#0a2438] text-white">
+        <div className="hbg absolute inset-0 bg-[url(/intro/hero.jpg)] bg-cover bg-[center_40%]" aria-hidden="true" />
+        <div className="absolute inset-0 z-[1] bg-gradient-to-b from-transparent from-40% to-[#031c2e]/75" />
+        <div className="relative z-[2] mx-auto w-full max-w-[1240px] px-5 py-[clamp(28px,6vw,72px)]">
+          <h1 className="max-w-[11em] text-[clamp(42px,7vw,84px)] text-white [text-shadow:0_2px_24px_rgba(0,0,0,.35)]">
+            {s.heroTitle.split(' ').map((w, i) => (
+              <span key={i}>
+                <span className="word">
+                  <i style={{transitionDelay: `${0.15 + i * 0.09}s`}}>{w}</i>
+                </span>{' '}
+              </span>
+            ))}
+          </h1>
+          {s.heroText && <p className="fx mb-6 mt-4 max-w-[30em] text-lg text-[#f1ece2]">{s.heroText}</p>}
+          <div className="fx flex flex-wrap gap-2.5">
+            <a href="#shop" className="pill bg-ivory text-blue hover:bg-terra hover:text-white">
+              EXPLORE THE COLLECTION
+            </a>
+            <a href="#story" className="pill border-[1.5px] border-white/80 text-white hover:bg-white/15">
+              Our story
+            </a>
+          </div>
+        </div>
+        <span className="scrollcue absolute bottom-7 right-6 z-[2] hidden flex-col items-center gap-2.5 text-xs tracking-[.18em] text-[#f1ece2] sm:flex" aria-hidden="true">
+          SCROLL
+        </span>
+      </section>
+
+      {/* collection windows */}
+      <section id="shop" className="mx-auto max-w-[1240px] px-5 py-[clamp(44px,7vw,88px)] text-center">
+        <Reveal>
+          <h2 className="text-[clamp(32px,4.4vw,50px)]">The summer edit</h2>
+          <p className="mb-14 mt-2 text-muted">Three windows, three collections. Open one.</p>
+        </Reveal>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-[clamp(36px,5vw,64px)] px-[clamp(0px,2vw,24px)]">
+          {collections.map((c, i) => (
+            <ShutterWindow key={c.slug} href={`/${c.slug}`} img={c.window} label={c.title} delay={0.35 + i * 0.35} fade>
+              <h3 className="mt-5 text-[30px]">{c.title}</h3>
+              {c.description && <p className="mx-auto mt-1.5 max-w-[24em] text-[15px] text-muted">{c.description}</p>}
+              <span className="mt-2.5 inline-block border-b border-transparent font-medium text-terra transition group-hover:border-terra">Shop the collection →</span>
+            </ShutterWindow>
+          ))}
+        </div>
+      </section>
+
+      {/* story */}
+      {s.storyTitle && (
+        <section id="story" className="bg-blue text-ivory">
+          <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 py-[clamp(48px,7vw,90px)] md:grid-cols-2">
+            <Reveal as="figure" className="arch m-0 aspect-[4/4.6] overflow-hidden rounded-[50%_50%_8px_8px/34%_34%_8px_8px] border-[10px] border-ivory/15 shadow-[0_40px_60px_-30px_rgba(0,0,0,.6)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/intro/town.jpg" alt="Colourful houses of an Italian seaside village" loading="lazy" className="h-full w-full object-cover" />
+            </Reveal>
+            <Reveal>
+              <h2 className="mb-5 text-[clamp(34px,4.6vw,54px)] text-ivory">{s.storyTitle}</h2>
+              {s.storyText?.split(/\n\s*\n/).map((para, i) => (
+                <p key={i} className="mb-3.5 max-w-[34em] text-[#dbe8f0]">
+                  {para}
+                </p>
+              ))}
+            </Reveal>
+          </div>
+        </section>
+      )}
+    </>
+  )
+}
