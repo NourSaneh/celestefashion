@@ -8,6 +8,7 @@
 import {createClient} from '@sanity/client'
 import {createReadStream, readFileSync} from 'node:fs'
 import {basename, join} from 'node:path'
+import {fileURLToPath} from 'node:url'
 
 const {NEXT_PUBLIC_SANITY_PROJECT_ID: projectId, NEXT_PUBLIC_SANITY_DATASET: dataset = 'production', SANITY_API_WRITE_TOKEN: token} = process.env
 if (!projectId || !token) {
@@ -16,7 +17,8 @@ if (!projectId || !token) {
 }
 const client = createClient({projectId, dataset, token, apiVersion: '2025-10-01', useCdn: false})
 const data = JSON.parse(readFileSync(new URL('../seed/catalogue.json', import.meta.url)))
-const imgDir = new URL('../public/seed/', import.meta.url).pathname
+// fileURLToPath gives a correct path on Windows too (URL.pathname would give /C:/…)
+const imgDir = fileURLToPath(new URL('../public/seed/', import.meta.url))
 
 const uploaded = new Map()
 async function image(file) {
