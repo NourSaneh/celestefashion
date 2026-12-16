@@ -16,7 +16,6 @@ import Breadcrumbs from './Breadcrumbs'
 export default function SectionBrowser({
   section,
   label,
-  tagline,
   photo,
   products,
   currency,
@@ -24,7 +23,6 @@ export default function SectionBrowser({
 }: {
   section: Section
   label: string
-  tagline?: string
   photo: React.ReactNode
   products: Product[]
   currency: string
@@ -44,8 +42,7 @@ export default function SectionBrowser({
             <Breadcrumbs title={label} />
           </div>
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-0.5 sm:gap-x-5 sm:gap-y-1">
-            <h1 className="text-[clamp(38px,7vw,88px)] leading-none">{label}</h1>
-            {tagline && <p className="font-serif text-[clamp(17px,2.2vw,26px)] italic text-terra-ink">{tagline}</p>}
+            <h1 className="text-[clamp(30px,5.5vw,64px)] leading-none">{label}</h1>
           </div>
 
           <div className="mt-4 rounded-2xl border border-line bg-card/70 p-2.5 shadow-[0_18px_40px_-30px_rgba(7,85,138,.35)] sm:mt-6 sm:p-5">
@@ -99,7 +96,7 @@ export default function SectionBrowser({
                 <button
                   type="button"
                   onClick={clear}
-                  className="ml-auto min-h-8 text-blue underline underline-offset-4 hover:text-terra sm:ml-0"
+                  className="ml-auto min-h-8 text-blue underline underline-offset-4 hover:text-rose sm:ml-0"
                 >
                   Clear
                 </button>

@@ -9,7 +9,7 @@ export default function Logo({light = false, className = ''}: {light?: boolean; 
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/brand/emblem.webp" alt="" width={171} height={104} className="h-9 w-auto md:h-11" />
       {light ? (
-        <span className="font-serif text-2xl font-semibold tracking-[.14em] text-ivory">CELESTE</span>
+        <span className="font-serif text-xl font-medium tracking-[.12em] text-ivory">CELESTE</span>
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
         <img src="/brand/wordmark.webp" alt="Celeste" width={376} height={64} className="h-[17px] w-auto md:h-[21px]" />

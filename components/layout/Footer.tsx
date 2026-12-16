@@ -22,7 +22,7 @@ export default function Footer({settings}: {settings: Settings}) {
         {/* plain link (not <Link>) so the page reloads and the intro plays again */}
         <a
           href="/?intro=1"
-          className="pill mt-2 min-h-11 border border-white/40 text-sm tracking-normal text-ivory hover:border-terra hover:bg-terra sm:ml-auto sm:mt-0"
+          className="pill mt-2 min-h-11 border border-white/40 text-sm tracking-normal text-ivory hover:border-rose hover:bg-rose sm:ml-auto sm:mt-0"
         >
           Replay the window intro
         </a>

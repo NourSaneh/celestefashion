@@ -20,20 +20,19 @@ export default async function CollectionPage({slug}: {slug: string}) {
       <section className="board">
         <div className="mx-auto grid max-w-[1240px] items-center gap-[clamp(28px,5vw,72px)] px-5 py-[clamp(36px,5vw,76px)] md:grid-cols-[minmax(0,.7fr)_minmax(0,1.3fr)]">
           <div className="mx-auto w-[min(360px,72%)]">
-            <Swatch c={c} i={idx} size="lg" />
+            <Swatch c={c} size="lg" />
           </div>
           <div>
             <Breadcrumbs title={c.title} />
-            <h1 className="text-[clamp(48px,7vw,92px)]">{c.title}</h1>
-            {c.subtitle && <p className="mb-4 mt-2 font-serif text-[clamp(22px,2.4vw,28px)] italic text-terra-ink">{c.subtitle}</p>}
-            {c.description && <p className="max-w-[30em] text-lg text-muted">{c.description}</p>}
+            <h1 className="text-[clamp(32px,5.5vw,64px)]">{c.title}</h1>
+            {c.description && <p className="mt-4 max-w-[30em] text-lg text-muted">{c.description}</p>}
             <p className="mt-5 text-[13px] tracking-[.08em] text-muted">{products.length} PIECES</p>
             <div className="mt-7 flex flex-wrap gap-2.5">
               {others.map((o) => (
                 <Link
                   key={o.slug}
                   href={`/${o.slug}`}
-                  className="flex items-center gap-2.5 rounded-full border border-line bg-card py-1.5 pl-1.5 pr-4 text-[15px] transition-colors hover:border-terra"
+                  className="flex items-center gap-2.5 rounded-full border border-line bg-card py-1.5 pl-1.5 pr-4 text-[15px] transition-colors hover:border-rose"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={imgAt(o.swatch, 320)} alt="" loading="lazy" className="size-8 rounded-full object-cover" />
@@ -54,7 +53,7 @@ export default async function CollectionPage({slug}: {slug: string}) {
           <div className="mx-auto max-w-[1240px] px-5 py-[clamp(44px,6vw,80px)]">
             <p className="mb-8 text-[13px] tracking-[.08em] text-muted">NEXT COLLECTION</p>
             <div className="mx-auto w-[min(240px,70%)]">
-              <Swatch c={next} i={idx + 1} />
+              <Swatch c={next} />
             </div>
           </div>
         </section>

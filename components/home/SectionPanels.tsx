@@ -30,7 +30,7 @@ export default function SectionPanels({panels}: {panels: Panel[]}) {
             {p.count} PIECES
           </span>
           <div className="absolute inset-x-0 bottom-0 p-[clamp(20px,3vw,40px)] text-white">
-            <h3 className="text-[clamp(38px,3.4vw,64px)] text-white [text-shadow:0_2px_20px_rgba(0,0,0,.3)]">{p.label}</h3>
+            <h3 className="text-[clamp(28px,2.6vw,44px)] text-white [text-shadow:0_2px_20px_rgba(0,0,0,.3)]">{p.label}</h3>
             {p.photo.text && <p className="mt-1 max-w-[22em] text-[clamp(15px,1.2vw,17px)] text-white/90">{p.photo.text}</p>}
             <span className="mt-4 inline-flex items-center gap-2 border-b border-white/60 pb-1 text-[15px] font-medium tracking-wide transition-all duration-500 group-hover:gap-4 group-hover:border-white">
               Shop {p.label.toLowerCase()} <span aria-hidden="true">→</span>

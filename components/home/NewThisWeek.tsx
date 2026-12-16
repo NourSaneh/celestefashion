@@ -7,7 +7,7 @@ export default function NewThisWeek({products, currency}: {products: Product[]; 
   return (
     <section className="py-[clamp(48px,7vw,90px)]">
       <div className="mx-auto flex max-w-[1240px] items-end justify-between gap-4 px-5">
-        <h2 className="text-[clamp(30px,4vw,46px)]">New this week</h2>
+        <h2 className="text-[clamp(28px,3.2vw,40px)]">New this week</h2>
         <span className="text-sm text-muted md:hidden">Swipe →</span>
       </div>
       {/* a swipe row on phones, a tidy grid of 5 per row from tablet width */}

@@ -69,7 +69,7 @@ export default function ProductView({p, currency, whatsapp, url}: {p: Product; c
       {/* details */}
       <div className="md:pt-6">
         <p className="text-xs tracking-[.16em] text-muted">{[p.code, p.audience.join(' · '), p.type].filter(Boolean).join('  ·  ')}</p>
-        <h1 className="mt-2 text-[clamp(32px,5vw,60px)]">{p.name}</h1>
+        <h1 className="mt-2 text-[clamp(26px,3.6vw,42px)]">{p.name}</h1>
         <Price price={p.price} sale={p.salePrice} currency={currency} className="mt-4 text-xl" />
 
         <div className="mt-6 sm:mt-8">
@@ -147,7 +147,7 @@ export default function ProductView({p, currency, whatsapp, url}: {p: Product; c
           <div className="mt-10 divide-y divide-line border-y border-line">
             {p.description && <p className="whitespace-pre-line py-5 leading-relaxed">{p.description}</p>}
             {(p.features?.length ?? 0) > 0 && (
-              <ul className="list-disc space-y-1 py-5 pl-5 marker:text-terra">
+              <ul className="list-disc space-y-1 py-5 pl-5 marker:text-rose">
                 {p.features!.map((f) => (
                   <li key={f}>{f}</li>
                 ))}

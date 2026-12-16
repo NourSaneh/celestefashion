@@ -1,39 +1,30 @@
-'use client'
 import Link from 'next/link'
-import {useReveal} from '@/components/ui/Reveal'
-import type {Collection} from '@/lib/types'
 import Pic from '@/components/ui/Pic'
+import type {Collection} from '@/lib/types'
 
-/** A collection shown as a pinned fabric sample with pinked (zig-zag) edges. */
-export default function Swatch({c, i = 0, size = 'md'}: {c: Collection; i?: number; size?: 'md' | 'lg'}) {
-  const ref = useReveal<HTMLAnchorElement>(0.2)
-  const tilt = [-3, 2.5, -1.5, 3, -2.5][i % 5]
+/** A collection shown as a fabric sample with pinked (zig-zag) edges, its name and piece count underneath. */
+export default function Swatch({c, size = 'md'}: {c: Collection; size?: 'md' | 'lg'}) {
   return (
-    <Link
-      ref={ref}
-      href={`/${c.slug}`}
-      className={`swatch-card rv group block text-center ${size === 'lg' ? 'pointer-events-none' : ''}`}
-      style={{transitionDelay: `${i * 0.08}s`, '--r': `${tilt}deg`} as React.CSSProperties}
-    >
-      <div className="swatch-tilt relative mx-auto">
-        <span className="swatch-pin" aria-hidden="true" />
+    <Link href={`/${c.slug}`} className={`group block ${size === 'lg' ? 'pointer-events-none' : ''}`}>
+      <div className="swatch-tilt relative">
         <div className="zz-x">
           <div className="zz-y aspect-square overflow-hidden bg-card">
             <Pic
               img={c.swatch}
               alt={`${c.title} print`}
-              sizes={size === 'lg' ? '360px' : '(max-width: 640px) 45vw, 240px'}
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+              sizes={size === 'lg' ? '360px' : '(max-width: 640px) 45vw, 200px'}
+              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
           </div>
         </div>
       </div>
       {size === 'md' && (
-        <>
-          <h3 className="mt-6 text-[28px]">{c.title}</h3>
-          {c.subtitle && <p className="font-serif text-lg italic text-terra-ink">{c.subtitle}</p>}
-          {c.count != null && <p className="mt-1 text-xs tracking-[.14em] text-muted">{c.count} PIECES</p>}
-        </>
+        <p className="mt-4">
+          <span className="block font-serif text-[18px] font-medium leading-tight text-blue decoration-rose decoration-2 underline-offset-4 group-hover:underline">
+            {c.title}
+          </span>
+          {c.count != null && <span className="mt-1 block text-xs tracking-[.1em] text-muted">{c.count} PIECES</span>}
+        </p>
       )}
     </Link>
   )

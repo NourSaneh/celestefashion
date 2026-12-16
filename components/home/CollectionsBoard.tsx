@@ -1,20 +1,27 @@
+import Link from 'next/link'
 import Swatch from '@/components/catalog/Swatch'
-import Reveal from '@/components/ui/Reveal'
 import type {Collection} from '@/lib/types'
 
-/** The collections as fabric swatches pinned to a board. */
+/** The collections as fabric samples: heading on the left, samples in a row. */
 export default function CollectionsBoard({collections}: {collections: Collection[]}) {
   return (
     <section id="collections" className="board">
-      <div className="mx-auto max-w-[1240px] px-5 py-[clamp(48px,7vw,96px)]">
-        <Reveal className="text-center">
-          <h2 className="text-[clamp(32px,4.4vw,50px)]">The collections</h2>
-          <p className="mb-12 mt-2 text-muted">Prints and handmade pieces, pinned from our sample book.</p>
-        </Reveal>
-        {/* 2 / 3 / 6 per row; an odd last swatch is centred on phones */}
-        <div className="grid grid-cols-2 gap-x-[clamp(18px,3vw,40px)] gap-y-10 sm:grid-cols-3 sm:gap-y-12 lg:grid-cols-6 [&>*:last-child:nth-child(odd)]:col-span-2 [&>*:last-child:nth-child(odd)]:mx-auto [&>*:last-child:nth-child(odd)]:w-1/2 sm:[&>*:last-child:nth-child(odd)]:col-span-1 sm:[&>*:last-child:nth-child(odd)]:w-auto">
-          {collections.map((c, i) => (
-            <Swatch key={c.slug} c={c} i={i} />
+      <div className="mx-auto grid max-w-[1240px] gap-x-12 gap-y-8 px-5 py-[clamp(44px,6vw,84px)] lg:grid-cols-[250px_1fr]">
+        <div>
+          <h2 className="text-[clamp(28px,2.6vw,36px)]">Collections</h2>
+          <p className="mt-3 max-w-[18em] text-muted">
+            Each collection is one print or craft. Tap a sample to see every piece made from it.
+          </p>
+          <Link
+            href="/women"
+            className="mt-5 hidden text-[15px] text-blue underline underline-offset-4 hover:text-rose-ink lg:inline-block"
+          >
+            Or shop everything →
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 sm:gap-x-7 xl:grid-cols-6">
+          {collections.map((c) => (
+            <Swatch key={c.slug} c={c} />
           ))}
         </div>
       </div>

@@ -30,7 +30,6 @@ export default async function SectionPage({section}: {section: Section}) {
     <SectionBrowser
       section={section}
       label={label}
-      tagline={photo.text}
       products={arrange(section, all)}
       currency={s.currency}
       facets={FACETS[section]}

@@ -81,11 +81,8 @@
     transform-origin: var(--ox, 50%) var(--oy, 45%);
   }
   .mark {
-    font:
-      500 clamp(24px, 3.2vw, 36px)/1 'Cormorant Garamond',
-      Georgia,
-      serif;
-    letter-spacing: 0.22em;
+    font: 500 clamp(24px, 3.2vw, 36px)/1 var(--font-serif);
+    letter-spacing: 0.16em;
     margin: 0 0 4px 0.22em;
     text-align: center;
     text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
@@ -328,10 +325,8 @@
       0 8px 12px -4px rgba(0, 0, 0, 0.5);
   }
   .line {
-    font:
-      italic 500 clamp(22px, 3vw, 32px)/1.15 'Cormorant Garamond',
-      Georgia,
-      serif;
+    font: 400 clamp(15px, 1.6vw, 18px)/1.4 var(--font-sans);
+    letter-spacing: 0.08em;
     margin: 12px 0 0;
     text-align: center;
     text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
@@ -372,7 +367,7 @@
     }
   }
   #openBtn:hover {
-    background: #d97745;
+    background: var(--color-rose-ink);
     transform: translateY(-2px);
   }
   #skip {
@@ -524,14 +519,6 @@
       opacity: 0.45;
     }
   }
-  #air {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    width: 100%;
-    height: 100%;
-  }
   .tilt {
     transform: perspective(1600px) rotateY(calc(var(--px, 0) * 5deg)) rotateX(calc(var(--py, 0) * -3.5deg))
       translate(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 6px));
@@ -552,60 +539,10 @@
       transparent 55%
     );
   }
-  #snd {
-    position: fixed;
-    top: 14px;
-    left: 16px;
-    z-index: 5;
-    min-height: 44px;
-    padding: 0 16px;
-    font-size: 14px;
-    letter-spacing: 0.02em;
-    color: #f3ede2;
-    background: rgba(0, 0, 0, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    backdrop-filter: blur(6px);
-    gap: 8px;
-    animation: fade 1.2s 1.7s ease both;
-  }
-  #snd:hover {
-    background: rgba(0, 0, 0, 0.35);
-  }
-  #snd b {
-    display: inline-flex;
-    gap: 2px;
-    align-items: flex-end;
-    height: 12px;
-  }
-  #snd b i {
-    width: 2px;
-    background: currentColor;
-    animation: eq 1s ease-in-out infinite alternate;
-  }
-  #snd b i:nth-child(1) {
-    height: 5px;
-  }
-  #snd b i:nth-child(2) {
-    height: 11px;
-    animation-delay: -0.4s;
-  }
-  #snd b i:nth-child(3) {
-    height: 7px;
-    animation-delay: -0.7s;
-  }
-  #snd[aria-pressed='false'] b i {
-    animation: none;
-    height: 2px;
-  }
   @keyframes eq {
     to {
       transform: scaleY(0.35);
     }
-  }
-  #intro.open #snd {
-    opacity: 0;
-    transition: opacity 0.6s 2.6s;
-    animation: none;
   }
   @media (max-height: 700px) {
     .planter {
@@ -617,12 +554,10 @@
   }
 
   #openBtn,
-  #skip,
-  #snd {
+  #skip {
     @apply pill;
   }
-  #skip,
-  #snd {
+  #skip {
     @apply min-h-11 px-4 text-sm tracking-normal;
   }
 }

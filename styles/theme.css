@@ -1,18 +1,20 @@
-/* Brand colours, fonts and base element styles. The tokens become Tailwind classes: bg-blue, text-terra, font-serif … */
+/* Brand colours (from the logo), fonts and base element styles. The tokens become Tailwind classes: bg-blue, text-rose, font-serif … */
 
 @theme {
-  --color-blue: #07558a;
-  --color-navy: #053f66;
-  --color-terra: #d97745;
-  --color-terra-ink: #ad5026; /* terra for small text and labels: readable on ivory and under white text */
-  --color-lemon: #e7b83d;
-  --color-pink: #d94f91;
-  --color-ivory: #f7f1e5;
-  --color-card: #fffdf8;
-  --color-ink: #292b29;
+  /* colours taken from the logo */
+  --color-blue: #043869; /* the CELESTE lettering: headings, buttons, links */
+  --color-navy: #032a50; /* darker navy: announcement bar, footer */
+  --color-majolica: #1b73a6; /* tile blue */
+  --color-sea: #57adbb; /* turquoise waves */
+  --color-rose: #f43971; /* bougainvillea: accents, hover lines */
+  --color-rose-ink: #c2185b; /* bougainvillea for small text and labels (readable on cream and under white text) */
+  --color-lemon: #fcca32; /* lemons */
+  --color-ivory: #fdf5e3; /* the logo's cream background */
+  --color-card: #fffbf2;
+  --color-ink: #262b30;
   --color-muted: #5d625e;
-  --color-line: #e4d9c5;
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --color-line: #ece0c6;
+  --font-serif: Cinzel, 'Times New Roman', serif;
   --font-sans: Jost, system-ui, sans-serif;
   --animate-marquee: marquee 38s linear infinite;
   @keyframes marquee {
@@ -44,8 +46,9 @@
   h1,
   h2,
   h3 {
-    @apply font-serif font-semibold text-blue;
-    line-height: 1.05;
+    @apply font-serif font-medium text-blue;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
   }
   :focus-visible {
     outline: 3px solid var(--color-lemon);

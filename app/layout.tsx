@@ -1,9 +1,8 @@
 import type {Metadata} from 'next'
 import {SITE_URL} from '@/lib/site'
-// Self-hosted fonts (no request to Google at runtime)
-import '@fontsource/cormorant-garamond/500.css'
-import '@fontsource/cormorant-garamond/600.css'
-import '@fontsource/cormorant-garamond/500-italic.css'
+// Self-hosted fonts (no request to Google at runtime). Cinzel: Roman capitals like the logo's CELESTE.
+import '@fontsource/cinzel/500.css'
+import '@fontsource/cinzel/600.css'
 import '@fontsource/jost/400.css'
 import '@fontsource/jost/500.css'
 import './globals.css'

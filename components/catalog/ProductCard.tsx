@@ -43,11 +43,11 @@ export default function ProductCard({p, currency, i, priority = false}: {p: Prod
         )}
         <span className="absolute left-2 top-2 flex gap-1.5 sm:left-3 sm:top-3">
           {p.soldOut && <span className="rounded-full bg-ink/85 px-3 py-1 text-xs tracking-wider text-white">SOLD OUT</span>}
-          {p.featured && !p.soldOut && <span className="rounded-full bg-terra-ink px-3 py-1 text-xs tracking-wider text-white">NEW</span>}
+          {p.featured && !p.soldOut && <span className="rounded-full bg-rose-ink px-3 py-1 text-xs tracking-wider text-white">NEW</span>}
         </span>
       </Link>
-      <h3 className="mt-3 text-[18px] leading-[1.1] sm:mt-3.5 sm:text-[23px]">
-        <Link href={href} prefetch={false} className="hover:underline hover:decoration-terra hover:underline-offset-4">
+      <h3 className="mt-3 text-[15px] leading-[1.25] sm:mt-3.5 sm:text-[17px]">
+        <Link href={href} prefetch={false} className="hover:underline hover:decoration-rose hover:underline-offset-4">
           {p.name}
         </Link>
       </h3>

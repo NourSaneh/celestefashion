@@ -15,7 +15,7 @@ export default function Price({
   if (sale != null && sale < price)
     return (
       <p className={className}>
-        <span className="font-medium text-terra-ink">{money(sale, currency)}</span> <s className="text-muted">{money(price, currency)}</s>
+        <span className="font-medium text-rose-ink">{money(sale, currency)}</span> <s className="text-muted">{money(price, currency)}</s>
       </p>
     )
   return <p className={`font-medium ${className}`}>{money(price, currency)}</p>

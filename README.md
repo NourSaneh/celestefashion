@@ -147,7 +147,7 @@ components/
   home/                      Hero, ShopSections (+ SectionPanels), CollectionsBoard, NewThisWeek, Story, OrderBand
   pages/                     SectionPage + SectionBrowser (/women …: photo, tabs and filters together), CollectionPage (/carretto …), Breadcrumbs
   catalog/                   ProductCard, ProductList, FilterRows + useFacets (filter logic), ProductGrid (filters + list), ProductView, Price, Swatch
-  intro/                     Intro (wrapper) → IntroScene (timing) + sound.ts + air.ts (dust & petals) + storage.ts
+  intro/                     Intro (wrapper) → IntroScene (timing, parallax) + storage.ts
   ui/                        Pic (responsive photos), Reveal (scroll-in animation)
 
 lib/
@@ -182,9 +182,9 @@ public/intro/                intro artwork
 | Add a whole section (e.g. "Home")         | Add it to `SECTIONS` in `lib/catalog.ts`, then add its filter rows in `FACETS` (`components/pages/SectionPage.tsx`) and its rule in `inSection` (`lib/data/queries.ts` and `lib/data/seed.ts`). The page, menu link, homepage panel and dashboard photo slot follow. |
 | Add, remove or reorder a homepage section | `app/(site)/page.tsx`: it's a short list of components.                                                                                                                                                                                                              |
 | Change a menu link                        | `NAV_LINKS` in `lib/site.ts`.                                                                                                                                                                                                                                        |
-| Change colours or fonts                   | `@theme` in `styles/theme.css` (they become classes like `bg-blue`, `text-terra`).                                                                                                                                                                                   |
+| Change colours or fonts                   | `@theme` in `styles/theme.css` (taken from the logo; they become classes like `bg-blue`, `text-rose`).                                                                                                                                                               |
 | Add a field to products (e.g. "Material") | Add it in `sanity/schemaTypes/product.ts`, to `PRODUCT` in `lib/data/queries.ts`, to `Product` in `lib/types.ts`, then show it in `components/catalog/ProductView.tsx`.                                                                                              |
-| Change the intro                          | Look: `styles/intro.css` · timing: `components/intro/IntroScene.tsx` · sounds: `sound.ts` · petals: `air.ts`.                                                                                                                                                        |
+| Change the intro                          | Look: `styles/intro.css` · timing: `components/intro/IntroScene.tsx`.                                                                                                                                                                                                |
 
 ### Before you push
 
