@@ -12,6 +12,7 @@ export default function FilterRows({
   onSelect,
   edge = 'px-5',
   bleed = '',
+  side = false,
 }: {
   options: Options
   selection: Selection
@@ -20,14 +21,23 @@ export default function FilterRows({
   edge?: string
   /** negative margin that cancels the parent's padding on phones */
   bleed?: string
+  /** in a side column on computers: label above its buttons */
+  side?: boolean
 }) {
   const facets = Object.keys(options) as Facet[]
   if (!facets.length) return null
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
       {facets.map((f) => (
-        <div key={f} className={`sm:flex sm:items-center sm:gap-2 ${bleed} sm:mx-0`} role="group" aria-label={FACET_LABEL[f]}>
-          <span className="hidden text-xs tracking-[.14em] text-muted sm:mr-1 sm:block sm:w-[5.5rem] sm:flex-none">
+        <div
+          key={f}
+          className={`sm:flex sm:items-center sm:gap-2 ${bleed} sm:mx-0 ${side ? 'lg:block' : ''}`}
+          role="group"
+          aria-label={FACET_LABEL[f]}
+        >
+          <span
+            className={`hidden text-xs tracking-[.14em] text-muted sm:mr-1 sm:block sm:w-[5.5rem] sm:flex-none ${side ? 'lg:mb-2 lg:w-auto' : ''}`}
+          >
             {FACET_LABEL[f].toUpperCase()}
           </span>
           <div
