@@ -50,7 +50,8 @@ const inSection = (p: SeedProduct, s: Section) =>
 
 export const seedSource: ContentSource = {
   async getSettings() {
-    const {windows, ...s} = catalogue.settings
+    // heroLooks in the catalogue is only for the import script; without a dashboard the built-in looks are used
+    const {windows, heroLooks: _heroLooks, ...s} = catalogue.settings
     const photo = (k: Section) => ({text: windows[k].text, image: seedImg(windows[k].image, '50% 18%')})
     return {
       ...DEFAULT_SETTINGS,

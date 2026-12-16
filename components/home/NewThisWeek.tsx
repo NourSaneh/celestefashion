@@ -2,12 +2,12 @@ import ProductCard from '@/components/catalog/ProductCard'
 import type {Product} from '@/lib/types'
 
 /** A swipeable row of the pieces ticked "New" in the dashboard. */
-export default function NewThisWeek({products, currency}: {products: Product[]; currency: string}) {
+export default function NewThisWeek({title, products, currency}: {title: string; products: Product[]; currency: string}) {
   if (!products.length) return null
   return (
     <section className="py-[clamp(48px,7vw,90px)]">
       <div className="mx-auto flex max-w-[1240px] items-end justify-between gap-4 px-5">
-        <h2 className="text-[clamp(28px,3.2vw,40px)]">New this week</h2>
+        <h2 className="text-[clamp(28px,3.2vw,40px)]">{title}</h2>
         <span className="text-sm text-muted md:hidden">Swipe →</span>
       </div>
       {/* a swipe row on phones, a tidy grid of 5 per row from tablet width */}

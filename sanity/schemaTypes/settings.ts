@@ -5,6 +5,14 @@ export const settings = defineType({
   name: 'settings',
   title: 'Site settings',
   type: 'document',
+  fieldsets: [
+    {
+      name: 'texts',
+      title: 'Homepage headings and short texts',
+      description: 'Leave a field empty to use the original wording.',
+      options: {collapsible: true, collapsed: false},
+    },
+  ],
   fields: [
     defineField({
       name: 'whatsapp',
@@ -12,6 +20,12 @@ export const settings = defineType({
       description: 'International format, digits only, e.g. 971501234567. Powers every "Ask on WhatsApp" button.',
       type: 'string',
       validation: (r) => r.regex(/^\d{8,15}$/, {name: 'digits only'}),
+    }),
+    defineField({
+      name: 'whatsappGreeting',
+      title: 'WhatsApp opening message',
+      description: 'Typed in for the customer when they tap a WhatsApp button on the homepage.',
+      type: 'string',
     }),
     defineField({name: 'currency', title: 'Currency', type: 'string', initialValue: 'AED'}),
     defineField({
@@ -41,6 +55,7 @@ export const settings = defineType({
       ),
     }),
     defineField({name: 'tagline', title: 'Intro line', type: 'string', initialValue: 'A summer escape awaits.'}),
+    defineField({name: 'heroEyebrow', title: 'Small line above the headline', type: 'string'}),
     defineField({name: 'heroTitle', title: 'Homepage headline', type: 'string', initialValue: 'The art of Italian summer'}),
     defineField({name: 'heroText', title: 'Homepage intro text', type: 'text', rows: 2}),
     defineField({
@@ -77,6 +92,13 @@ export const settings = defineType({
         }),
       ],
     }),
+    defineField({name: 'shopTitle', title: '“Shop” heading', type: 'string', fieldset: 'texts'}),
+    defineField({name: 'collectionsTitle', title: 'Collections heading', type: 'string', fieldset: 'texts'}),
+    defineField({name: 'collectionsText', title: 'Collections text', type: 'text', rows: 2, fieldset: 'texts'}),
+    defineField({name: 'newTitle', title: '“New this week” heading', type: 'string', fieldset: 'texts'}),
+    defineField({name: 'faqTitle', title: 'FAQ heading', type: 'string', fieldset: 'texts'}),
+    defineField({name: 'orderTitle', title: '“How to order” heading', type: 'string', fieldset: 'texts'}),
+    defineField({name: 'orderText', title: '“How to order” text', type: 'text', rows: 3, fieldset: 'texts'}),
     defineField({name: 'storyTitle', title: 'Story heading', type: 'string'}),
     defineField({name: 'storyText', title: 'Story text', type: 'text', rows: 5}),
     defineField({name: 'instagram', title: 'Instagram link', type: 'url'}),

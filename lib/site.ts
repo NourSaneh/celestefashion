@@ -10,6 +10,3 @@ export const NAV_LINKS: {href: string; label: string}[] = [
   {href: '/#collections', label: 'Collections'},
   {href: '/#story', label: 'Our story'},
 ]
-
-/** Pre-filled WhatsApp messages. */
-export const WHATSAPP_GREETING = "Hi Celeste! I'd like to know more about your collection."

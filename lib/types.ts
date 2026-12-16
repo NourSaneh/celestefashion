@@ -61,6 +61,17 @@ export type Settings = {
   tagline: string
   heroTitle: string
   heroText?: string
+  /** Short headings and texts on the homepage; each falls back to lib/data/default-text.json when left empty */
+  heroEyebrow: string
+  shopTitle: string
+  collectionsTitle: string
+  collectionsText: string
+  newTitle: string
+  faqTitle: string
+  orderTitle: string
+  orderText: string
+  /** The message that opens in WhatsApp when someone taps a WhatsApp button */
+  whatsappGreeting: string
   /** Chosen in the dashboard; empty means the built-in looks */
   heroLooks?: HeroSlide[]
   storyTitle?: string

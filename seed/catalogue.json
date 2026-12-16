@@ -53,6 +53,28 @@
     "question": "Can I see more photos or other colours?",
     "answer": "Of course. Message us on WhatsApp and we'll send more photos or a short video of the piece."
    }
+  ],
+  "heroLooks": [
+   {
+    "slug": "carretto-high-low-halter-maxi",
+    "photo": "dv146d-3.jpg"
+   },
+   {
+    "slug": "mens-majolica-shirt",
+    "photo": "ec558-turchese-1.jpg"
+   },
+   {
+    "slug": "kids-majolica-ruffle-dress",
+    "photo": "ec549-giallo-2.jpg"
+   },
+   {
+    "slug": "rose-lace-halter-maxi",
+    "photo": "dv1512.jpg"
+   },
+   {
+    "slug": "kids-majolica-shirt-shorts",
+    "photo": "ec562-turchese-1.jpg"
+   }
   ]
  },
  "collections": [

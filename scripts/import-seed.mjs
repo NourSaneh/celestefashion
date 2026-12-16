@@ -24,6 +24,8 @@ if (!projectId || !token) {
 }
 const client = createClient({projectId, dataset, token, apiVersion: '2025-10-01', useCdn: false, maxRetries: 5, timeout: 120000})
 const data = JSON.parse(readFileSync(new URL('../seed/catalogue.json', import.meta.url)))
+// the homepage headings and short texts, so they appear (and can be edited) in the dashboard
+const texts = JSON.parse(readFileSync(new URL('../lib/data/default-text.json', import.meta.url)))
 // fileURLToPath gives a correct path on Windows too (URL.pathname would give /C:/…)
 const imgDir = fileURLToPath(new URL('../public/seed/', import.meta.url))
 
@@ -74,7 +76,7 @@ async function image(file) {
 const key = () => Math.random().toString(36).slice(2, 10)
 
 console.log('Uploading photos')
-const {windows, faq: faqItems = [], ...settings} = data.settings
+const {windows, faq: faqItems = [], heroLooks: heroItems = [], ...settings} = data.settings
 // list items in Sanity need a unique _key
 const faq = faqItems.map((q, i) => ({_type: 'qa', _key: `faq${i}`, ...q}))
 const win = async (k) => ({_type: 'object', text: windows[k].text, image: await image(windows[k].image)})
@@ -82,6 +84,7 @@ if (!has('siteSettings'))
   await save({
     _id: 'siteSettings',
     _type: 'settings',
+    ...texts,
     ...settings,
     faq,
     windows: {women: await win('women'), men: await win('men'), kids: await win('kids'), accessories: await win('accessories')},
@@ -142,9 +145,20 @@ if (!overwrite) {
       filled++
     }
   }
-  if (faq.length && existing.has('siteSettings')) {
-    tx.patch('siteSettings', (x) => x.setIfMissing({faq}))
+  // FAQ: filled only when the list is empty (an emptied list still counts as "there", so count the items)
+  const faqNow = existing.has('siteSettings') ? await client.fetch(`count(*[_id == "siteSettings"][0].faq)`).catch(() => 0) : 1
+  if (faq.length && !faqNow) {
+    tx.patch('siteSettings', (x) => x.set({faq}))
     filled++
+  }
+  if (existing.has('siteSettings')) {
+    // only the texts still empty in the dashboard; anything already typed there is kept
+    const current = await client.fetch(`*[_id == "siteSettings"][0]{${Object.keys(texts).join(', ')}}`)
+    const missing = Object.fromEntries(Object.entries(texts).filter(([k]) => !current?.[k]))
+    if (Object.keys(missing).length) {
+      tx.patch('siteSettings', (x) => x.setIfMissing(missing))
+      filled++
+    }
   }
   const acc = data.settings.windows.accessories
   if (acc && existing.has('siteSettings')) {
@@ -158,6 +172,30 @@ if (!overwrite) {
     }
   }
   pending += filled
+}
+// Homepage hero photos: added after the products (they point to them), and only while the list is still empty
+const productId = (slug) => {
+  const p = data.products.find((x) => x.slug === slug)
+  return p && `product-${p.code.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
+}
+const heroNow = await client.fetch(`count(*[_id == "siteSettings"][0].heroLooks)`).catch(() => 0)
+if (heroItems.length && (overwrite || !heroNow)) {
+  const heroLooks = []
+  for (const [i, l] of heroItems.entries()) {
+    const id = productId(l.slug)
+    if (!id) continue
+    heroLooks.push({
+      _type: 'look',
+      _key: `hero${i}`,
+      product: {_type: 'reference', _ref: id},
+      ...(l.photo ? {photo: await image(l.photo)} : {}),
+    })
+  }
+  if (heroLooks.length) {
+    tx.patch('siteSettings', (x) => x.set({heroLooks}))
+    pending++
+    filled++
+  }
 }
 if (added === 0 && filled === 0 && uploaded.size === 0) {
   console.log('Nothing new to add: everything in the catalogue is already in your dashboard.')

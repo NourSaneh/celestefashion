@@ -6,7 +6,7 @@ import HeroCarousel, {type Slide} from './HeroCarousel'
  * Phones: one photo at a time, with the headline and buttons underneath.
  * The text fades in once the intro has finished (body.ready).
  */
-export default function Hero({title, text, slides}: {title: string; text?: string; slides: Slide[]}) {
+export default function Hero({eyebrow, title, text, slides}: {eyebrow?: string; title: string; text?: string; slides: Slide[]}) {
   return (
     <section className="bg-ivory">
       <div className="relative aspect-[4/5] max-h-[72vh] w-full overflow-hidden bg-[#eef0f2] lg:aspect-auto lg:h-[min(70vh,720px)] lg:max-h-none">
@@ -15,7 +15,7 @@ export default function Hero({title, text, slides}: {title: string; text?: strin
 
       <div className="fx mx-auto max-w-[1240px] px-5 py-[clamp(36px,7vw,88px)] sm:px-8 lg:grid lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-16 lg:px-5 lg:py-14">
         <div>
-          <p className="text-[13px] font-medium uppercase tracking-[.22em] text-rose-ink">Italian resort wear</p>
+          {eyebrow && <p className="text-[13px] font-medium uppercase tracking-[.22em] text-rose-ink">{eyebrow}</p>}
           <h1 className="mt-4 max-w-[13em] text-[clamp(34px,4vw,54px)] leading-[1.08] text-blue">{title}</h1>
         </div>
         <div>

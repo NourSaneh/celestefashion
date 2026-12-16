@@ -20,7 +20,10 @@ export type ContentSource = {
 }
 
 /** Used when the dashboard has no value yet. */
+import DEFAULT_TEXT from './default-text.json'
+
 export const DEFAULT_SETTINGS: Omit<Settings, 'windows'> = {
+  ...DEFAULT_TEXT,
   currency: 'AED',
   announcements: [],
   tagline: 'A summer escape awaits.',

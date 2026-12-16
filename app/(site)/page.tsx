@@ -25,12 +25,20 @@ export default async function Home() {
   return (
     <>
       <Intro tagline={s.tagline} />
-      <Hero title={s.heroTitle} text={s.heroText} slides={s.heroLooks?.length ? s.heroLooks : builtInSlides(slugs)} />
-      <ShopSections panels={SECTIONS.map(({slug, label}) => ({slug, label, photo: s.windows[slug], count: counts[slug]}))} />
-      <CollectionsBoard collections={collections} />
-      <NewThisWeek products={featured} currency={s.currency} />
+      <Hero
+        eyebrow={s.heroEyebrow}
+        title={s.heroTitle}
+        text={s.heroText}
+        slides={s.heroLooks?.length ? s.heroLooks : builtInSlides(slugs)}
+      />
+      <ShopSections
+        title={s.shopTitle}
+        panels={SECTIONS.map(({slug, label}) => ({slug, label, photo: s.windows[slug], count: counts[slug]}))}
+      />
+      <CollectionsBoard title={s.collectionsTitle} text={s.collectionsText} collections={collections} />
+      <NewThisWeek title={s.newTitle} products={featured} currency={s.currency} />
       <Story title={s.storyTitle} text={s.storyText} />
-      <Faq items={s.faq ?? []} />
+      <Faq title={s.faqTitle} items={s.faq ?? []} />
       <OrderBand settings={s} />
     </>
   )

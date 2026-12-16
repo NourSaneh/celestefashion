@@ -3,7 +3,7 @@
  * Built on <details>, so each answer opens without any JavaScript and works with keyboards and screen readers.
  * Also tells search engines these are FAQs (schema.org FAQPage).
  */
-export default function Faq({items}: {items: {question: string; answer: string}[]}) {
+export default function Faq({title, items}: {title: string; items: {question: string; answer: string}[]}) {
   if (!items.length) return null
   const data = {
     '@context': 'https://schema.org',
@@ -13,7 +13,7 @@ export default function Faq({items}: {items: {question: string; answer: string}[
   return (
     <section id="faq" className="border-t border-line">
       <div className="mx-auto grid max-w-[1240px] gap-x-12 gap-y-6 px-5 py-[clamp(44px,6vw,84px)] lg:grid-cols-[250px_1fr]">
-        <h2 className="text-[clamp(28px,2.6vw,36px)]">Questions</h2>
+        <h2 className="text-[clamp(28px,2.6vw,36px)]">{title}</h2>
         <div className="border-t border-line">
           {items.map((q, i) => (
             <details key={i} className="group border-b border-line">

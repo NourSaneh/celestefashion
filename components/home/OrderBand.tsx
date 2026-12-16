@@ -1,18 +1,15 @@
 import {whatsappLink} from '@/lib/format'
-import {WHATSAPP_GREETING} from '@/lib/site'
 import type {Settings} from '@/lib/types'
 
 /** How to order: a short explanation on the left, WhatsApp and Instagram on the right. */
 export default function OrderBand({settings}: {settings: Settings}) {
-  const wa = whatsappLink(settings.whatsapp, WHATSAPP_GREETING)
+  const wa = whatsappLink(settings.whatsapp, settings.whatsappGreeting)
   return (
     <section className="border-t border-line bg-card">
       <div className="mx-auto grid max-w-[1240px] items-center gap-x-12 gap-y-6 px-5 py-[clamp(40px,5vw,64px)] md:grid-cols-[1fr_auto]">
         <div>
-          <h2 className="text-[clamp(26px,3vw,36px)]">How to order</h2>
-          <p className="mt-3 max-w-[36em] text-muted">
-            Send us the piece, colour and size on WhatsApp. We reply with availability and the delivery date. Delivery is across the UAE.
-          </p>
+          <h2 className="text-[clamp(26px,3vw,36px)]">{settings.orderTitle}</h2>
+          <p className="mt-3 max-w-[36em] text-muted">{settings.orderText}</p>
         </div>
         <div className="flex flex-wrap gap-3">
           {wa && (
