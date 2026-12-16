@@ -25,7 +25,7 @@ export default async function CollectionPage({slug}: {slug: string}) {
           <div>
             <Breadcrumbs title={c.title} />
             <h1 className="text-[clamp(48px,7vw,92px)]">{c.title}</h1>
-            {c.subtitle && <p className="mb-4 mt-2 font-serif text-[clamp(22px,2.4vw,28px)] italic text-terra">{c.subtitle}</p>}
+            {c.subtitle && <p className="mb-4 mt-2 font-serif text-[clamp(22px,2.4vw,28px)] italic text-terra-ink">{c.subtitle}</p>}
             {c.description && <p className="max-w-[30em] text-lg text-muted">{c.description}</p>}
             <p className="mt-5 text-[13px] tracking-[.08em] text-muted">{products.length} PIECES</p>
             <div className="mt-7 flex flex-wrap gap-2.5">

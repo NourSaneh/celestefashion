@@ -10,7 +10,19 @@ const PHOTO_CACHE = 'public, max-age=604800, stale-while-revalidate=2592000'
 const nextConfig: NextConfig = {
   images: {remotePatterns: [{protocol: 'https', hostname: 'cdn.sanity.io'}]},
   async headers() {
-    return ['/intro/:path*', '/seed/:path*'].map((source) => ({source, headers: [{key: 'Cache-Control', value: PHOTO_CACHE}]}))
+    return [
+      ...['/intro/:path*', '/seed/:path*'].map((source) => ({source, headers: [{key: 'Cache-Control', value: PHOTO_CACHE}]})),
+      {
+        // standard safety headers for every page
+        source: '/:path*',
+        headers: [
+          {key: 'X-Content-Type-Options', value: 'nosniff'},
+          {key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin'},
+          {key: 'X-Frame-Options', value: 'SAMEORIGIN'},
+          {key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()'},
+        ],
+      },
+    ]
   },
 }
 

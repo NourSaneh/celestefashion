@@ -4,7 +4,9 @@ import {notFound} from 'next/navigation'
 import ProductCard from '@/components/catalog/ProductCard'
 import ProductView from '@/components/catalog/ProductView'
 import {getProduct, getProductSlugs, getSettings} from '@/lib/data'
+import ProductJsonLd from '@/components/seo/ProductJsonLd'
 import {imgLarge} from '@/lib/img'
+import {SITE_URL} from '@/lib/site'
 
 // Rebuilt at most once an hour from Sanity, or right away when you publish (webhook → /api/revalidate)
 export const revalidate = 3600
@@ -30,17 +32,17 @@ export default async function ProductPage({params}: {params: Promise<{slug: stri
   const [p, s] = await Promise.all([getProduct(slug), getSettings()])
   if (!p) notFound()
   const more = p.related ?? []
-  const site = process.env.NEXT_PUBLIC_SITE_URL || ''
-  const url = `${site}/p/${p.slug}`
+  const url = `${SITE_URL}/p/${p.slug}`
 
   return (
     <>
+      <ProductJsonLd p={p} url={url} currency={s.currency} />
       <p className="mx-auto max-w-[1240px] truncate px-5 pt-5 text-sm text-muted sm:pt-6">
-        <Link href="/" className="text-blue">
+        <Link href="/" className="text-blue underline decoration-blue/30 underline-offset-4 hover:decoration-blue">
           Home
         </Link>{' '}
         /{' '}
-        <Link href={`/${p.collection.slug}`} className="text-blue">
+        <Link href={`/${p.collection.slug}`} className="text-blue underline decoration-blue/30 underline-offset-4 hover:decoration-blue">
           {p.collection.title}
         </Link>{' '}
         / {p.name}

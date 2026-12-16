@@ -55,7 +55,7 @@ export default function Nav({items}: {items: {href: string; label: string}[]}) {
               href={i.href}
               onClick={() => setOpen(false)}
               aria-current={isActive(i.href) ? 'page' : undefined}
-              className={`flex min-h-13 items-center justify-between border-b border-line/70 font-serif text-[26px] font-semibold ${isActive(i.href) ? 'text-terra' : 'text-blue'}`}
+              className={`flex min-h-13 items-center justify-between border-b border-line/70 font-serif text-[26px] font-semibold ${isActive(i.href) ? 'text-terra-ink' : 'text-blue'}`}
             >
               {i.label}
               <span className="font-sans text-base text-muted" aria-hidden="true">

@@ -31,7 +31,7 @@ export default function Swatch({c, i = 0, size = 'md'}: {c: Collection; i?: numb
       {size === 'md' && (
         <>
           <h3 className="mt-6 text-[28px]">{c.title}</h3>
-          {c.subtitle && <p className="font-serif text-lg italic text-terra">{c.subtitle}</p>}
+          {c.subtitle && <p className="font-serif text-lg italic text-terra-ink">{c.subtitle}</p>}
           {c.count != null && <p className="mt-1 text-xs tracking-[.14em] text-muted">{c.count} PIECES</p>}
         </>
       )}

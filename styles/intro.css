@@ -12,23 +12,41 @@
     background: #1b2630;
     color: #fff;
   }
+  /*
+   * The town behind the window. Its blur is baked into the images (town-soft: lightly blurred,
+   * town-blur: heavily blurred and darker) and the effect is a fade between them, because a live
+   * CSS blur on a full-screen moving layer makes slow phones repaint it every frame.
+   */
   #intro .town {
     position: absolute;
     inset: -30px;
-    background: url(/intro/town.webp) center 55% / cover no-repeat;
-    filter: blur(2.5px) saturate(1.08) brightness(0.92);
+    background: url(/intro/town-soft.webp) center 55% / cover no-repeat;
     animation: drift 9s cubic-bezier(0.2, 0.6, 0.2, 1) both;
-    transition:
-      transform 4s cubic-bezier(0.3, 0, 0.2, 1),
-      filter 2.4s;
+    transition: transform 4s cubic-bezier(0.3, 0, 0.2, 1);
+    will-change: transform;
+  }
+  #intro .town::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url(/intro/town-blur.webp) center 55% / cover no-repeat;
+    animation: unblur 9s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+    transition: opacity 2.4s;
   }
   @keyframes drift {
     from {
       transform: scale(1.16);
-      filter: blur(7px) brightness(0.6);
     }
     to {
       transform: scale(1.04);
+    }
+  }
+  @keyframes unblur {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
     }
   }
   #intro::before {
@@ -425,7 +443,10 @@
   #intro.open .town {
     animation: none;
     transform: scale(1.14);
-    filter: blur(8px) brightness(0.8);
+  }
+  #intro.open .town::after {
+    animation: none;
+    opacity: 1;
   }
   #intro.open .mark,
   #intro.open .line,
@@ -470,8 +491,10 @@
     top: -40%;
     height: 180%;
     background: linear-gradient(rgba(255, 226, 170, 0), rgba(255, 226, 170, 0.2) 45%, rgba(255, 226, 170, 0));
-    filter: blur(22px);
+    /* soft side edges from a fixed mask rather than a live blur */
+    mask-image: linear-gradient(90deg, transparent, #000 35%, #000 65%, transparent);
     transform: rotate(30deg);
+    will-change: transform, opacity;
     transform-origin: top center;
     animation: sway 11s ease-in-out infinite alternate;
   }

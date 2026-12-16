@@ -28,7 +28,9 @@ export function startAir(canvas: HTMLCanvasElement, parallax: () => {x: number; 
   }
   size()
 
-  const motes: Mote[] = Array.from({length: Math.round(Math.min(90, cw / 14))}, () => ({
+  // fewer particles on phones and low-power devices
+  const lowPower = (navigator.hardwareConcurrency || 8) <= 4 || cw < 600
+  const motes: Mote[] = Array.from({length: Math.round(Math.min(lowPower ? 40 : 90, cw / 14))}, () => ({
     x: R() * cw,
     y: R() * ch,
     r: 0.6 + R() * 1.8,
@@ -37,7 +39,7 @@ export function startAir(canvas: HTMLCanvasElement, parallax: () => {x: number; 
     p: R() * 6.3,
     z: 0.4 + R(),
   }))
-  const petals: Petal[] = Array.from({length: cw < 600 ? 5 : 9}, (_, i) => ({
+  const petals: Petal[] = Array.from({length: lowPower ? 5 : 9}, (_, i) => ({
     x: R() * cw,
     y: -40 - R() * ch,
     s: 7 + R() * 7,

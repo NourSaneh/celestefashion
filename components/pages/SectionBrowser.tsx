@@ -38,7 +38,7 @@ export default function SectionBrowser({
           <Breadcrumbs title={label} />
           <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
             <h1 className="text-[clamp(48px,7vw,88px)] leading-none">{label}</h1>
-            {tagline && <p className="font-serif text-[clamp(20px,2.2vw,26px)] italic text-terra">{tagline}</p>}
+            {tagline && <p className="font-serif text-[clamp(20px,2.2vw,26px)] italic text-terra-ink">{tagline}</p>}
           </div>
 
           <div className="mt-6 rounded-2xl border border-line bg-card/70 p-3.5 shadow-[0_18px_40px_-30px_rgba(7,85,138,.35)] sm:p-5">

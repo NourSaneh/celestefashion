@@ -38,7 +38,7 @@ export default function ProductCard({p, currency, i, priority = false}: {p: Prod
         )}
         <span className="absolute left-2 top-2 flex gap-1.5 sm:left-3 sm:top-3">
           {p.soldOut && <span className="rounded-full bg-ink/85 px-3 py-1 text-xs tracking-wider text-white">SOLD OUT</span>}
-          {p.featured && !p.soldOut && <span className="rounded-full bg-terra px-3 py-1 text-xs tracking-wider text-white">NEW</span>}
+          {p.featured && !p.soldOut && <span className="rounded-full bg-terra-ink px-3 py-1 text-xs tracking-wider text-white">NEW</span>}
         </span>
       </Link>
       <h3 className="mt-3 text-[18px] leading-[1.1] sm:mt-3.5 sm:text-[23px]">

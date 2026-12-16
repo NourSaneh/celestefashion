@@ -105,12 +105,24 @@ export default function IntroScene({tagline}: {tagline: string}) {
     }
     el.addEventListener('pointermove', onMove)
 
-    const stopAir = reduceMotion() ? () => {} : startAir(canvas.current!, () => mouse)
+    // dust and petals start once the page has finished loading, so they don't compete with it
+    let stopAir = () => {}
+    let started = false
+    const begin = () => {
+      if (started || reduceMotion() || done.current) return
+      started = true
+      stopAir = startAir(canvas.current!, () => mouse)
+    }
+    const kick = () => setTimeout(begin, 600)
+    if (document.readyState === 'complete') kick()
+    else addEventListener('load', kick, {once: true})
 
     return () => {
       removeEventListener('keydown', onKey)
       el.removeEventListener('pointermove', onMove)
       cancelAnimationFrame(frame)
+      removeEventListener('load', kick)
+      started = true
       stopAir()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
