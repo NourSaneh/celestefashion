@@ -1,23 +1,26 @@
 import HeroCarousel, {type Slide} from './HeroCarousel'
 
 /**
- * Split hero: a calm ivory panel with the headline and buttons, and swipeable looks from Women, Men and Kids
- * (the list lives in heroLooks.ts). On phones the photos come first and the text sits underneath.
+ * Swipeable looks from Women, Men and Kids (the list lives in heroLooks.ts).
+ * Computers: three photos side by side fill the hero, with the headline and buttons on an ivory strip below.
+ * Phones: one photo at a time, with the headline and buttons underneath.
  * The text fades in once the intro has finished (body.ready).
  */
 export default function Hero({title, text, slides}: {title: string; text?: string; slides: Slide[]}) {
   return (
-    <section className="grid bg-ivory lg:min-h-[min(86vh,820px)] lg:grid-cols-[1fr_minmax(0,42%)]">
-      <div className="relative order-1 aspect-[4/5] max-h-[72vh] w-full overflow-hidden bg-[#eef0f2] lg:order-2 lg:aspect-auto lg:max-h-none">
+    <section className="bg-ivory">
+      <div className="relative aspect-[4/5] max-h-[72vh] w-full overflow-hidden bg-[#eef0f2] lg:aspect-auto lg:h-[min(70vh,720px)] lg:max-h-none">
         <HeroCarousel slides={slides} />
       </div>
 
-      <div className="order-2 flex items-center lg:order-1">
-        <div className="fx w-full px-5 py-[clamp(36px,7vw,88px)] sm:px-8 lg:ml-auto lg:max-w-[640px] lg:pl-5 lg:pr-[clamp(32px,5vw,80px)]">
+      <div className="fx mx-auto max-w-[1240px] px-5 py-[clamp(36px,7vw,88px)] sm:px-8 lg:grid lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-16 lg:px-5 lg:py-14">
+        <div>
           <p className="text-[13px] font-medium uppercase tracking-[.22em] text-rose-ink">Italian resort wear</p>
-          <h1 className="mt-4 max-w-[11em] text-[clamp(34px,4.6vw,60px)] leading-[1.08] text-blue">{title}</h1>
-          {text && <p className="mt-5 max-w-[28em] text-[17px] leading-relaxed text-muted">{text}</p>}
-          <div className="mt-8 flex flex-wrap gap-2.5">
+          <h1 className="mt-4 max-w-[13em] text-[clamp(34px,4vw,54px)] leading-[1.08] text-blue">{title}</h1>
+        </div>
+        <div>
+          {text && <p className="mt-5 max-w-[30em] text-[17px] leading-relaxed text-muted lg:mt-0">{text}</p>}
+          <div className="mt-8 flex flex-wrap gap-2.5 lg:mt-6">
             <a href="#shop" className="pill bg-blue text-ivory hover:bg-rose-ink">
               Shop now
             </a>

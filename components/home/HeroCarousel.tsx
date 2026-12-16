@@ -8,6 +8,8 @@ export type Slide = HeroLook & {href?: string}
 
 const AUTOPLAY_MS = 5500
 
+const slideWidth = (el: HTMLElement) => (el.firstElementChild as HTMLElement | null)?.offsetWidth || el.clientWidth || 1
+
 /**
  * Swipeable photos (native scroll-snap, so it feels right on phones), with dots, arrows on bigger
  * screens, and a gentle autoplay that stops for good as soon as the visitor touches it.
@@ -19,22 +21,33 @@ export default function HeroCarousel({slides}: {slides: Slide[]}) {
   const [hover, setHover] = useState(false)
   const n = slides.length
 
+  const [perView, setPerView] = useState(1) // 1 photo on phones, 3 side by side on computers
+  const stops = Math.max(n - perView + 1, 1) // how many positions the strip can scroll to
+
   const goTo = useCallback(
     (i: number, smooth = true) => {
       const el = track.current
       if (!el) return
-      el.scrollTo({left: ((i + n) % n) * el.clientWidth, behavior: smooth ? 'smooth' : 'auto'})
+      el.scrollTo({left: (((i % stops) + stops) % stops) * slideWidth(el), behavior: smooth ? 'smooth' : 'auto'})
     },
-    [n],
+    [stops],
   )
 
-  // which slide is showing
+  // which position is showing, and how many photos fit side by side
   useEffect(() => {
     const el = track.current
     if (!el) return
-    const onScroll = () => setActive(Math.round(el.scrollLeft / Math.max(el.clientWidth, 1)))
-    el.addEventListener('scroll', onScroll, {passive: true})
-    return () => el.removeEventListener('scroll', onScroll)
+    const measure = () => {
+      setPerView(Math.max(1, Math.round(el.clientWidth / slideWidth(el))))
+      setActive(Math.round(el.scrollLeft / slideWidth(el)))
+    }
+    measure()
+    el.addEventListener('scroll', measure, {passive: true})
+    window.addEventListener('resize', measure)
+    return () => {
+      el.removeEventListener('scroll', measure)
+      window.removeEventListener('resize', measure)
+    }
   }, [])
 
   useEffect(() => {
@@ -43,17 +56,17 @@ export default function HeroCarousel({slides}: {slides: Slide[]}) {
 
   // autoplay, paused while hovered or while the tab is hidden
   useEffect(() => {
-    if (!auto || hover || n < 2) return
+    if (!auto || hover || stops < 2) return
     const t = window.setInterval(() => {
       if (!document.hidden) goTo(active + 1)
     }, AUTOPLAY_MS)
     return () => window.clearInterval(t)
-  }, [auto, hover, active, n, goTo])
+  }, [auto, hover, active, stops, goTo])
 
   // fetch the other photos once the page has settled, so autoplay never shows an empty frame
   useEffect(() => {
     const t = window.setTimeout(() => {
-      const w = window.innerWidth >= 1024 ? '' : '-640'
+      const w = window.innerWidth >= 1400 ? '' : '-640'
       slides.slice(1).forEach((s) => (new Image().src = `/hero/${s.file}${w}.webp`))
     }, 2000)
     return () => window.clearTimeout(t)
@@ -79,18 +92,18 @@ export default function HeroCarousel({slides}: {slides: Slide[]}) {
         {slides.map((s, i) => (
           <div
             key={s.file}
-            className="relative h-full w-full shrink-0 snap-start snap-always"
+            className="relative h-full w-full shrink-0 snap-start snap-always lg:w-1/3 lg:border-l-2 lg:border-ivory lg:first:border-l-0"
             style={{background: s.bg}}
             role="group"
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${n}: ${sectionLabel(s.section)}`}
-            inert={i !== active ? true : undefined}
+            inert={i < active || i >= active + perView ? true : undefined}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={`/hero/${s.file}.webp`}
               srcSet={`/hero/${s.file}-640.webp 640w, /hero/${s.file}.webp 1000w`}
-              sizes="(min-width: 1024px) 42vw, 100vw"
+              sizes="(min-width: 1400px) 34vw, (min-width: 1024px) 640px, 100vw"
               alt={s.alt}
               fetchPriority={i === 0 ? 'high' : 'low'}
               loading={i === 0 ? 'eager' : 'lazy'}
@@ -118,14 +131,14 @@ export default function HeroCarousel({slides}: {slides: Slide[]}) {
         ))}
       </div>
 
-      {n > 1 && (
+      {stops > 1 && (
         <>
           <div className="absolute inset-x-0 bottom-4 flex justify-center gap-1 sm:bottom-6">
-            {slides.map((s, i) => (
+            {slides.slice(0, stops).map((s, i) => (
               <button
                 key={s.file}
                 type="button"
-                aria-label={`Show look ${i + 1} of ${n}`}
+                aria-label={`Show look ${i + 1}`}
                 aria-current={i === active ? 'true' : undefined}
                 onClick={() => {
                   stop()
