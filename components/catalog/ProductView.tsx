@@ -1,8 +1,11 @@
 'use client'
-import {useState} from 'react'
+import {useEffect, useState} from 'react'
 import type {Product} from '@/lib/types'
 import {whatsappLink} from '@/lib/format'
 import Pic from '@/components/ui/Pic'
+import {loadImage, useLoadedImage} from '@/components/ui/useLoadedImage'
+
+const MAIN_SIZES = '(max-width: 768px) 92vw, 55vw'
 import Price from './Price'
 
 export default function ProductView({p, currency, whatsapp, url}: {p: Product; currency: string; whatsapp?: string; url: string}) {
@@ -11,7 +14,13 @@ export default function ProductView({p, currency, whatsapp, url}: {p: Product; c
   const [size, setSize] = useState<string | null>(p.sizes.length === 1 ? p.sizes[0] : null)
   const colour = p.colours[c]
   const imgs = colour.images
-  const img = imgs[Math.min(i, imgs.length - 1)]
+  // the big photo changes only once the chosen photo has loaded (no placeholder flash)
+  const img = useLoadedImage(imgs[Math.min(i, imgs.length - 1)], MAIN_SIZES)
+  // fetch the other big photos in the background after the page has loaded, so clicking through is instant
+  useEffect(() => {
+    const t = setTimeout(() => p.colours.forEach((col) => col.images.forEach((im) => loadImage(im, MAIN_SIZES))), 1500)
+    return () => clearTimeout(t)
+  }, [p])
 
   const msg = [
     `Hi Celeste! I'm interested in the ${p.name}${p.code ? ` (${p.code})` : ''}`,
@@ -43,12 +52,12 @@ export default function ProductView({p, currency, whatsapp, url}: {p: Product; c
         )}
         <div className="relative flex-1 overflow-hidden rounded bg-[#e9f2f7]">
           <Pic
-            key={`${c}-${i}`}
+            key={img.base ?? img.file ?? img.small}
             img={img}
             large
             priority
             alt={`${p.name}, ${colour.name}`}
-            sizes="(max-width: 768px) 92vw, 55vw"
+            sizes={MAIN_SIZES}
             className="aspect-[3/4] w-full animate-[pcin_.6s_ease_both] object-cover"
           />
           {p.soldOut && (

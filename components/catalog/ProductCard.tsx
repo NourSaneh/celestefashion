@@ -4,6 +4,7 @@ import {useState} from 'react'
 import {CENTRED_PHOTO_TYPES} from '@/lib/catalog'
 import type {Product} from '@/lib/types'
 import Pic from '@/components/ui/Pic'
+import {loadImage, noPlaceholder, useLoadedImage} from '@/components/ui/useLoadedImage'
 import Price from './Price'
 
 // cards are ~260px wide on desktop, full width (minus gutters) on small phones
@@ -14,14 +15,16 @@ const MAX_DOTS = 4
 export default function ProductCard({p, currency, i, priority = false}: {p: Product; currency: string; i: number; priority?: boolean}) {
   const [c, setC] = useState(0)
   const colour = p.colours[c]
-  const img = colour.images[0]
+  // the photo on screen changes only once the chosen colour's photo has loaded (no placeholder flash)
+  const img = useLoadedImage(colour.images[0], CARD_SIZES)
   const href = `/p/${p.slug}`
+  // on first hover/touch, fetch the other colours' photos in the background so switching is instant
+  const warm = () => p.colours.forEach((col) => col.images[0] && loadImage(col.images[0], CARD_SIZES))
   return (
-    <article className="pc group" style={{animationDelay: `${i * 0.06}s`}}>
+    <article className="pc group" style={{animationDelay: `${i * 0.06}s`}} onPointerEnter={warm} onFocus={warm}>
       {/* prefetch on hover/tap only: a grid of ~90 cards would otherwise download ~90 product pages while scrolling */}
       <Link href={href} prefetch={false} className="relative block aspect-[3/4] overflow-hidden rounded bg-[#e9f2f7]">
         <Pic
-          key={c}
           img={img}
           alt={`${p.name}, ${colour.name}`}
           sizes={CARD_SIZES}
@@ -32,7 +35,7 @@ export default function ProductCard({p, currency, i, priority = false}: {p: Prod
         {colour.images[1] && (
           // second photo fades in on hover
           <Pic
-            img={colour.images[1]}
+            img={noPlaceholder(colour.images[1])}
             alt=""
             sizes={CARD_SIZES}
             className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
@@ -61,11 +64,11 @@ export default function ProductCard({p, currency, i, priority = false}: {p: Prod
             aria-label={col.name}
             aria-pressed={j === c}
             onClick={() => setC(j)}
-            className={`size-8 rounded-full border-[3px] border-ivory transition-shadow sm:size-[34px] ${j === c ? 'shadow-[0_0_0_2px_var(--color-blue)]' : 'shadow-[0_0_0_1px_var(--color-line)]'}`}
+            className={`size-7 flex-none rounded-full border-[3px] border-ivory transition-shadow sm:size-[34px] ${j === c ? 'shadow-[0_0_0_2px_var(--color-blue)]' : 'shadow-[0_0_0_1px_var(--color-line)]'}`}
             style={{background: col.hex}}
           />
         ))}
-        <span className="ml-1 truncate text-xs text-muted sm:text-[13px]">
+        <span className="ml-0.5 min-w-0 truncate text-xs text-muted sm:ml-1 sm:text-[13px]">
           {p.colours.length > MAX_DOTS
             ? `+${p.colours.length - MAX_DOTS}`
             : p.colours.length > 1
