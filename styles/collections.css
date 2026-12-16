@@ -1,0 +1,63 @@
+/* ---------- fabric swatches (collections) ---------- */
+@layer components {
+  .swatch-tilt {
+    width: 100%;
+    transform: rotate(var(--r, 0deg));
+    transition:
+      transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+      filter 0.5s;
+    filter: drop-shadow(0 14px 16px rgba(40, 30, 10, 0.22));
+  }
+  .swatch-card:hover .swatch-tilt,
+  .swatch-card:focus-visible .swatch-tilt {
+    transform: rotate(0deg) translateY(-8px);
+    filter: drop-shadow(0 24px 22px rgba(40, 30, 10, 0.28));
+  }
+  /* pinked edges: zig-zag on left/right (outer) and top/bottom (inner) */
+  .zz-x {
+    --s: 14px;
+    mask:
+      conic-gradient(from 45deg at left, #0000, #000 1deg 89deg, #0000 90deg) left / 51% var(--s) repeat-y,
+      conic-gradient(from -135deg at right, #0000, #000 1deg 89deg, #0000 90deg) right / 51% var(--s) repeat-y;
+  }
+  .zz-y {
+    --s: 14px;
+    mask:
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--s) 51% repeat-x,
+      conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--s) 51% repeat-x;
+  }
+  .swatch-pin {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: 4px;
+    width: 18px;
+    height: 18px;
+    margin-left: -9px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f3a27a, #d97745 45%, #8f3f1c);
+    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.35);
+  }
+  .swatch-pin::after {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 15px;
+    width: 3px;
+    height: 9px;
+    border-radius: 0 0 2px 2px;
+    background: linear-gradient(90deg, #9a9a9a, #e8e8e8, #8a8a8a);
+    z-index: -1;
+  }
+  .board {
+    background: var(--noise), linear-gradient(#efe6d4, #e8dcc6);
+    background-blend-mode: soft-light, normal;
+  }
+  .strip {
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+  .strip > * {
+    scroll-snap-align: start;
+  }
+}

@@ -1,8 +1,8 @@
 'use client'
 import Link from 'next/link'
-import {useReveal} from './Reveal'
+import {useReveal} from '@/components/ui/Reveal'
 import type {Collection} from '@/lib/types'
-import Pic from './Pic'
+import Pic from '@/components/ui/Pic'
 
 /** A collection shown as a pinned fabric sample with pinked (zig-zag) edges. */
 export default function Swatch({c, i = 0, size = 'md'}: {c: Collection; i?: number; size?: 'md' | 'lg'}) {
@@ -19,7 +19,12 @@ export default function Swatch({c, i = 0, size = 'md'}: {c: Collection; i?: numb
         <span className="swatch-pin" aria-hidden="true" />
         <div className="zz-x">
           <div className="zz-y aspect-square overflow-hidden bg-card">
-            <Pic img={c.swatch} alt={`${c.title} print`} sizes={size === 'lg' ? '360px' : '(max-width: 640px) 45vw, 240px'} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+            <Pic
+              img={c.swatch}
+              alt={`${c.title} print`}
+              sizes={size === 'lg' ? '360px' : '(max-width: 640px) 45vw, 240px'}
+              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+            />
           </div>
         </div>
       </div>

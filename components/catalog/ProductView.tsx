@@ -2,7 +2,7 @@
 import {useState} from 'react'
 import type {Product} from '@/lib/types'
 import {whatsappLink} from '@/lib/format'
-import Pic from './Pic'
+import Pic from '@/components/ui/Pic'
 import Price from './Price'
 
 export default function ProductView({p, currency, whatsapp, url}: {p: Product; currency: string; whatsapp?: string; url: string}) {
@@ -28,15 +28,32 @@ export default function ProductView({p, currency, whatsapp, url}: {p: Product; c
         {imgs.length > 1 && (
           <div className="flex gap-2 overflow-x-auto sm:flex-col" role="group" aria-label="Photos">
             {imgs.map((im, j) => (
-              <button key={im.src} type="button" aria-label={`Photo ${j + 1}`} aria-pressed={j === i} onClick={() => setI(j)} className={`w-16 flex-none overflow-hidden rounded border-2 sm:w-20 ${j === i ? 'border-blue' : 'border-transparent'}`}>
+              <button
+                key={im.src}
+                type="button"
+                aria-label={`Photo ${j + 1}`}
+                aria-pressed={j === i}
+                onClick={() => setI(j)}
+                className={`w-16 flex-none overflow-hidden rounded border-2 sm:w-20 ${j === i ? 'border-blue' : 'border-transparent'}`}
+              >
                 <Pic img={im} alt="" sizes="80px" className="aspect-[3/4] w-full object-cover" />
               </button>
             ))}
           </div>
         )}
         <div className="relative flex-1 overflow-hidden rounded bg-[#e9f2f7]">
-          <Pic key={img.large} img={img} large priority alt={`${p.name}, ${colour.name}`} sizes="(max-width: 768px) 92vw, 55vw" className="aspect-[3/4] w-full animate-[pcin_.6s_ease_both] object-cover" />
-          {p.soldOut && <span className="absolute left-4 top-4 rounded-full bg-ink/85 px-3.5 py-1.5 text-xs tracking-wider text-white">SOLD OUT</span>}
+          <Pic
+            key={img.large}
+            img={img}
+            large
+            priority
+            alt={`${p.name}, ${colour.name}`}
+            sizes="(max-width: 768px) 92vw, 55vw"
+            className="aspect-[3/4] w-full animate-[pcin_.6s_ease_both] object-cover"
+          />
+          {p.soldOut && (
+            <span className="absolute left-4 top-4 rounded-full bg-ink/85 px-3.5 py-1.5 text-xs tracking-wider text-white">SOLD OUT</span>
+          )}
         </div>
       </div>
 
@@ -68,7 +85,14 @@ export default function ProductView({p, currency, whatsapp, url}: {p: Product; c
         {p.sizes.length > 0 && (
           <div className="mt-7">
             <p className="text-sm text-muted">
-              Size{size ? <>: <span className="text-ink">{size}</span></> : ''}
+              Size
+              {size ? (
+                <>
+                  : <span className="text-ink">{size}</span>
+                </>
+              ) : (
+                ''
+              )}
             </p>
             <div className="mt-2.5 flex flex-wrap gap-2" role="group" aria-label="Sizes">
               {p.sizes.map((s) => (
@@ -89,16 +113,25 @@ export default function ProductView({p, currency, whatsapp, url}: {p: Product; c
 
         <div className="mt-9">
           {wa ? (
-            <a href={wa} target="_blank" rel="noopener noreferrer" className={`pill w-full gap-2.5 sm:w-auto ${p.soldOut ? 'bg-ink/80 text-white' : 'bg-[#1f9d55] text-white hover:bg-[#178246]'}`}>
+            <a
+              href={wa}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`pill w-full gap-2.5 sm:w-auto ${p.soldOut ? 'bg-ink/80 text-white' : 'bg-[#1f9d55] text-white hover:bg-[#178246]'}`}
+            >
               <svg viewBox="0 0 24 24" className="size-5 fill-current" aria-hidden="true">
                 <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z" />
               </svg>
               {p.soldOut ? 'Ask about restock' : 'Ask on WhatsApp'}
             </a>
           ) : (
-            <p className="rounded-lg border border-dashed border-line p-4 text-sm text-muted">Add your WhatsApp number in the dashboard (Site settings) to show the order button here.</p>
+            <p className="rounded-lg border border-dashed border-line p-4 text-sm text-muted">
+              Add your WhatsApp number in the dashboard (Site settings) to show the order button here.
+            </p>
           )}
-          {wa && !size && p.sizes.length > 1 && <p className="mt-2 text-sm text-muted">Pick a size and it will be added to your message.</p>}
+          {wa && !size && p.sizes.length > 1 && (
+            <p className="mt-2 text-sm text-muted">Pick a size and it will be added to your message.</p>
+          )}
         </div>
 
         {(p.description || p.features?.length || p.fabric || p.care || p.madeIn) && (
@@ -129,7 +162,9 @@ export default function ProductView({p, currency, whatsapp, url}: {p: Product; c
             )}
             {p.care && (
               <details className="group py-5">
-                <summary className="cursor-pointer list-none font-medium">Care <span className="float-right transition group-open:rotate-45">+</span></summary>
+                <summary className="cursor-pointer list-none font-medium">
+                  Care <span className="float-right transition group-open:rotate-45">+</span>
+                </summary>
                 <p className="mt-3 whitespace-pre-line text-[15px] text-muted">{p.care}</p>
               </details>
             )}

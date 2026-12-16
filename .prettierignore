@@ -1,0 +1,6 @@
+.next
+node_modules
+public
+seed
+package-lock.json
+next-env.d.ts
