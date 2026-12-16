@@ -95,7 +95,7 @@ export const settings = defineType({
     defineField({name: 'shopTitle', title: '“Shop” heading', type: 'string', fieldset: 'texts'}),
     defineField({name: 'collectionsTitle', title: 'Collections heading', type: 'string', fieldset: 'texts'}),
     defineField({name: 'collectionsText', title: 'Collections text', type: 'text', rows: 2, fieldset: 'texts'}),
-    defineField({name: 'newTitle', title: '“New this week” heading', type: 'string', fieldset: 'texts'}),
+    defineField({name: 'newTitle', title: '“New arrivals” heading', type: 'string', fieldset: 'texts'}),
     defineField({name: 'faqTitle', title: 'FAQ heading', type: 'string', fieldset: 'texts'}),
     defineField({name: 'orderTitle', title: '“How to order” heading', type: 'string', fieldset: 'texts'}),
     defineField({name: 'orderText', title: '“How to order” text', type: 'text', rows: 3, fieldset: 'texts'}),

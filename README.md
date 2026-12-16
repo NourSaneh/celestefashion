@@ -56,7 +56,7 @@ Restart `npm run dev`, then open http://localhost:3000/studio and log in. Everyt
 
 A product has three tabs:
 
-- **Basics**: name, _Generate_ the web address, code, collection, **For** (Women / Men / Kids, tick several for unisex pieces) and **Type** (Dresses, Sets, Swim, Bags …), which drive the filters and the /women, /men, /kids pages. Pieces typed as Earrings, Necklaces, Hats, Caps, Bags, Scarves, Pareos or Beach towels appear on **/accessories** instead (still filterable by Women / Men); kids pieces also get a **Girls / Boys** tick; price, sale price, sizes (type a size and press Enter), sold out, "New" label (ticked pieces appear in _New this week_ on the homepage), position.
+- **Basics**: name, _Generate_ the web address, code, collection, **For** (Women / Men / Kids, tick several for unisex pieces) and **Type** (Dresses, Sets, Swim, Bags …), which drive the filters and the /women, /men, /kids pages. Pieces typed as Earrings, Necklaces, Hats, Caps, Bags, Scarves, Pareos or Beach towels appear on **/accessories** instead (still filterable by Women / Men); kids pieces also get a **Girls / Boys** tick; price, sale price, sizes (type a size and press Enter), sold out, "New" label (ticked pieces appear in _New arrivals_ on the homepage), position.
 - **Colours & photos**: one entry per colour, with a name, a swatch hex code (e.g. `#1fa3c9`) and its photos. Drag to reorder; the first photo is the main one, and the second shows on hover.
 - **Details**: description, highlights, fabric, fit note, care, made in.
 
