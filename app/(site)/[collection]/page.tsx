@@ -5,10 +5,11 @@ import ProductGrid from '@/components/ProductGrid'
 import Pic from '@/components/Pic'
 import Swatch from '@/components/Swatch'
 import {getAudienceProducts, getCollection, getCollections, getSettings} from '@/lib/data'
-import {AUDIENCES, type Audience} from '@/lib/types'
+import {ACCESSORY_TYPES, AUDIENCES, type Audience} from '@/lib/types'
 
 /* One route serves both kinds of page:
- *   /women  /men  /kids        → everything for that audience, across collections
+ *   /women  /men  /kids        → clothing for that audience, across collections
+ *   /accessories               → jewellery, bags, hats, scarves, pareos, beach towels
  *   /carretto  /majolica  …    → one collection
  */
 export const revalidate = 60
@@ -22,7 +23,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({params}: {params: Promise<{collection: string}>}): Promise<Metadata> {
   const {collection: slug} = await params
   const a = audience(slug)
-  if (a) return {title: a.label, description: `Celeste ${a.label.toLowerCase()}: Italian resort wear across every collection.`}
+  if (a) return {title: a.label, description: a.slug === 'accessories' ? 'Celeste accessories: handmade jewellery, bucket hats, beach bags, pareos and beach towels.' : `Celeste ${a.label.toLowerCase()}: Italian resort wear across every collection.`}
   const c = await getCollection(slug)
   return c ? {title: c.title, description: c.description, openGraph: {images: c.swatch.large ? [c.swatch.large] : []}} : {}
 }
@@ -42,14 +43,16 @@ const crumbs = (title: string) => (
 )
 
 async function AudiencePage({a}: {a: Audience}) {
-  const [products, s] = await Promise.all([getAudienceProducts(a), getSettings()])
+  const [all, s] = await Promise.all([getAudienceProducts(a), getSettings()])
+  // accessories read best grouped by kind: jewellery, hats, bags, scarves, pareos, towels
+  const products = a === 'accessories' ? [...all].sort((x, y) => ACCESSORY_TYPES.indexOf(x.type ?? '') - ACCESSORY_TYPES.indexOf(y.type ?? '')) : all
   const meta = audience(a)!
   const win = s.windows[a]
   return (
     <>
       <section className="mx-auto grid max-w-[1240px] items-center gap-[clamp(24px,5vw,72px)] px-5 pb-8 pt-7 md:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] md:py-[clamp(30px,5vw,70px)]">
         <div className="relative mx-auto aspect-[4/5] w-[min(100%,300px)] overflow-hidden md:w-full md:max-w-[440px] rounded-[999px_999px_6px_6px] bg-[#eef0f2] shadow-[0_30px_50px_-30px_rgba(7,85,138,.55)]">
-          <Pic img={win.image} alt={`Celeste ${meta.label.toLowerCase()}`} sizes="(max-width: 768px) 90vw, 440px" priority pos="50% 10%" className="absolute inset-0 h-full w-full object-cover" />
+          <Pic img={win.image} alt={`Celeste ${meta.label.toLowerCase()}`} sizes="(max-width: 768px) 90vw, 440px" priority pos={a === 'accessories' ? '50% 30%' : '50% 10%'} className="absolute inset-0 h-full w-full object-cover" />
         </div>
         <div>
           {crumbs(meta.label)}
@@ -65,7 +68,7 @@ async function AudiencePage({a}: {a: Audience}) {
           </div>
         </div>
       </section>
-      <ProductGrid products={products} currency={s.currency} facets={a === 'kids' ? ['kids', 'collection', 'type'] : ['collection', 'type']} />
+      <ProductGrid products={products} currency={s.currency} facets={a === 'kids' ? ['kids', 'collection', 'type'] : a === 'accessories' ? ['type', 'for', 'collection'] : ['collection', 'type']} />
     </>
   )
 }

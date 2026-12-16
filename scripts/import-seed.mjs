@@ -43,7 +43,7 @@ console.log('Uploading photos')
 const tx = client.transaction()
 const {windows, ...settings} = data.settings
 const win = async (k) => ({_type: 'object', text: windows[k].text, image: await image(windows[k].image)})
-if (!has('siteSettings')) save({_id: 'siteSettings', _type: 'settings', ...settings, windows: {women: await win('women'), men: await win('men'), kids: await win('kids')}})
+if (!has('siteSettings')) save({_id: 'siteSettings', _type: 'settings', ...settings, windows: {women: await win('women'), men: await win('men'), kids: await win('kids'), accessories: await win('accessories')}})
 
 for (const c of data.collections) {
   if (has(`collection-${c.slug}`)) continue

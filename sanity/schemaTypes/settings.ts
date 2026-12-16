@@ -22,8 +22,8 @@ export const settings = defineType({
     }),
     defineField({
       name: 'windows',
-      title: 'Women / Men / Kids photos',
-      description: 'The three tall photo panels on the homepage (also used at the top of /women, /men and /kids). Portrait photos on a plain background work best; use the hotspot to keep the face in view.',
+      title: 'Women / Men / Kids / Accessories photos',
+      description: 'The tall photo panels on the homepage (also used at the top of /women, /men, /kids and /accessories). Portrait photos on a plain background work best; use the hotspot to keep the face in view.',
       type: 'object',
       options: {collapsible: true},
       fields: [
@@ -51,6 +51,15 @@ export const settings = defineType({
           type: 'object',
           fields: [
             defineField({name: 'image', title: 'Photo', type: 'image', options: {hotspot: true}}),
+        defineField({
+          name: 'accessories',
+          title: 'Accessories',
+          type: 'object',
+          fields: [
+            defineField({name: 'image', title: 'Photo', type: 'image', options: {hotspot: true}}),
+            defineField({name: 'text', title: 'Line under the name', type: 'string'}),
+          ],
+        }),
             defineField({name: 'text', title: 'Line under the name', type: 'string'}),
           ],
         }),

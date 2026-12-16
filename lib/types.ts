@@ -1,12 +1,15 @@
 /** src: small (cards) · srcSet: all sizes for the browser to pick from · large: product page · lqip: tiny blurred preview */
 export type Img = {src: string; large: string; pos: string; srcSet?: string; lqip?: string}
 export type Colour = {name: string; hex: string; images: Img[]}
-export type Audience = 'women' | 'men' | 'kids'
-export const AUDIENCES: {slug: Audience; label: 'Women' | 'Men' | 'Kids'}[] = [
+export type Audience = 'women' | 'men' | 'kids' | 'accessories'
+export const AUDIENCES: {slug: Audience; label: 'Women' | 'Men' | 'Kids' | 'Accessories'}[] = [
   {slug: 'women', label: 'Women'},
   {slug: 'men', label: 'Men'},
   {slug: 'kids', label: 'Kids'},
+  {slug: 'accessories', label: 'Accessories'},
 ]
+/** Product types shown under Accessories instead of on the Women / Men / Kids pages. */
+export const ACCESSORY_TYPES = ['Earrings', 'Necklaces', 'Hats', 'Caps', 'Bags', 'Scarves', 'Pareos', 'Beach towels']
 export type Product = {
   slug: string
   name: string

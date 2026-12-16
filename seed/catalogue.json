@@ -26,6 +26,10 @@
    "kids": {
     "text": "Little sets, dresses and swim",
     "image": "panel-kids.jpg"
+   },
+   "accessories": {
+    "image": "dw040.jpg",
+    "text": "Jewellery, hats, bags and beach towels"
    }
   }
  },

@@ -58,12 +58,12 @@ Restart `npm run dev`, then open http://localhost:3000/studio and log in. Everyt
 |---|---|
 | Set the WhatsApp number, announcement bar, homepage text, social links | **Site settings** |
 | Add or edit a collection (name, Italian subtitle, fabric swatch, order) | **Collections** |
-| Change the Women / Men / Kids photos | **Site settings → Women / Men / Kids photos** |
+| Change the Women / Men / Kids / Accessories photos | **Site settings → Women / Men / Kids / Accessories photos** |
 | Add a product | **All products → +** |
 
 A product has three tabs:
 
-- **Basics**: name, *Generate* the web address, code, collection, **For** (Women / Men / Kids, tick several for unisex pieces) and **Type** (Dresses, Sets, Swim, Bags …), which drive the filters and the /women, /men, /kids pages, price, sale price, sizes (type a size and press Enter), sold out, "New" label (ticked pieces appear in *New this week* on the homepage), position.
+- **Basics**: name, *Generate* the web address, code, collection, **For** (Women / Men / Kids, tick several for unisex pieces) and **Type** (Dresses, Sets, Swim, Bags …), which drive the filters and the /women, /men, /kids pages. Pieces typed as Earrings, Necklaces, Hats, Caps, Bags, Scarves, Pareos or Beach towels appear on **/accessories** instead (still filterable by Women / Men); kids pieces also get a **Girls / Boys** tick; price, sale price, sizes (type a size and press Enter), sold out, "New" label (ticked pieces appear in *New this week* on the homepage), position.
 - **Colours & photos**: one entry per colour, with a name, a swatch hex code (e.g. `#1fa3c9`) and its photos. Drag to reorder; the first photo is the main one, and the second shows on hover.
 - **Details**: description, highlights, fabric, fit note, care, made in.
 

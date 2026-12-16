@@ -51,11 +51,11 @@ export default async function Home() {
         </span>
       </section>
 
-      {/* Women · Men · Kids */}
+      {/* Women · Men · Kids · Accessories */}
       <section id="shop" className="py-[clamp(44px,7vw,88px)]">
         <Reveal className="mx-auto mb-10 flex max-w-[1240px] flex-wrap items-end justify-between gap-x-10 gap-y-2 px-5">
           <h2 className="text-[clamp(34px,4.8vw,58px)]">Dress for the summer</h2>
-          <p className="max-w-[26em] text-muted">Women, men and little ones, in the same Italian prints.</p>
+          <p className="max-w-[26em] text-muted">Women, men and little ones in the same Italian prints, plus handmade accessories.</p>
         </Reveal>
         <AudiencePanels panels={AUDIENCES.map((a) => ({slug: a.slug, label: a.label, win: s.windows[a.slug], count: counts[a.slug]}))} />
       </section>

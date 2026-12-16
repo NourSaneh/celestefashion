@@ -25,7 +25,7 @@ export default async function SiteLayout({children}: {children: React.ReactNode}
           <Link href="/" className="font-serif text-[22px] font-semibold tracking-[.14em] text-blue md:text-[26px]">
             CELESTE
           </Link>
-          <Nav items={[{href: '/women', label: 'Women'}, {href: '/men', label: 'Men'}, {href: '/kids', label: 'Kids'}, {href: '/#collections', label: 'Collections'}, {href: '/#story', label: 'Our story'}]} />
+          <Nav items={[{href: '/women', label: 'Women'}, {href: '/men', label: 'Men'}, {href: '/kids', label: 'Kids'}, {href: '/accessories', label: 'Accessories'}, {href: '/#collections', label: 'Collections'}, {href: '/#story', label: 'Our story'}]} />
         </div>
       </header>
       <main>{children}</main>

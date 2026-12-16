@@ -3,7 +3,7 @@ import {useEffect, useMemo, useState} from 'react'
 import type {Product} from '@/lib/types'
 import ProductCard from './ProductCard'
 
-const TYPE_ORDER = ['Dresses', 'Sets', 'Tops & shirts', 'Shorts & skirts', 'Swim', 'Pareos', 'Beach towels', 'Bags', 'Hats', 'Caps', 'Scarves', 'Earrings', 'Necklaces', 'Home']
+const TYPE_ORDER = ['Dresses', 'Sets', 'Tops & shirts', 'Shorts & skirts', 'Swim', 'Earrings', 'Necklaces', 'Hats', 'Caps', 'Bags', 'Scarves', 'Pareos', 'Beach towels', 'Home']
 const FOR_ORDER = ['Women', 'Men', 'Kids']
 const KIDS_ORDER = ['Girls', 'Boys']
 type Facet = 'for' | 'kids' | 'type' | 'collection'

@@ -4,7 +4,7 @@ import {client} from '@/sanity/lib/client'
 import {focus, imageSrcSet, imageUrl} from '@/sanity/lib/image'
 import {isSanityConfigured} from '@/sanity/env'
 import catalogue from '@/seed/catalogue.json'
-import {AUDIENCES, type Audience, type Collection, type Img, type Product, type Settings} from './types'
+import {ACCESSORY_TYPES, AUDIENCES, type Audience, type Collection, type Img, type Product, type Settings} from './types'
 
 /* ------------------------------------------------------------------ *
  * Content comes from Sanity once NEXT_PUBLIC_SANITY_PROJECT_ID is set.
@@ -81,22 +81,31 @@ const defaults: Settings = {
   announcements: [],
   tagline: 'A summer escape awaits.',
   heroTitle: 'The art of Italian summer',
-  windows: {women: blankWindow, men: blankWindow, kids: blankWindow},
+  windows: {women: blankWindow, men: blankWindow, kids: blankWindow, accessories: blankWindow},
 }
 
 export const getSettings = cache(async (): Promise<Settings> => {
   if (!isSanityConfigured) {
     const {windows, ...s} = catalogue.settings
     const w = (k: Audience) => ({text: windows[k].text, image: seedImg(windows[k].image, '50% 18%')})
-    return {...defaults, ...s, windows: {women: w('women'), men: w('men'), kids: w('kids')}}
+    return {...defaults, ...s, windows: {women: w('women'), men: w('men'), kids: w('kids'), accessories: w('accessories')}}
   }
   const s = await client.fetch(
-    `*[_id == "siteSettings"][0]{..., windows{women{text, image{${IMG}}}, men{text, image{${IMG}}}, kids{text, image{${IMG}}}}}`,
+    `*[_id == "siteSettings"][0]{..., windows{women{text, image{${IMG}}}, men{text, image{${IMG}}}, kids{text, image{${IMG}}}, accessories{text, image{${IMG}}}}}`,
     {},
     opts,
   )
+  // No Accessories photo picked in the dashboard yet → borrow the first hat or accessory photo
+  if (!s?.windows?.accessories?.image?.asset) {
+    const img = await client.fetch(
+      `*[_type == "product" && type in $acc && defined(colours[0].images[0].asset)] | order(type == "Hats" desc, _updatedAt desc)[0].colours[0].images[0]{${IMG}}`,
+      {acc: ACCESSORY_TYPES},
+      opts,
+    )
+    if (img) s.windows = {...(s.windows ?? {}), accessories: {text: s.windows?.accessories?.text ?? 'Jewellery, hats, bags and beach towels', image: img}}
+  }
   const w = (k: Audience) => ({text: s?.windows?.[k]?.text, image: sImg(s?.windows?.[k]?.image, '50% 20%')})
-  return {...defaults, ...(s ?? {}), announcements: s?.announcements ?? [], windows: {women: w('women'), men: w('men'), kids: w('kids')}}
+  return {...defaults, ...(s ?? {}), announcements: s?.announcements ?? [], windows: {women: w('women'), men: w('men'), kids: w('kids'), accessories: w('accessories')}}
 })
 
 export const getCollections = cache(async (): Promise<Collection[]> => {
@@ -128,32 +137,39 @@ export const getCollection = cache(async (slug: string): Promise<Collection | nu
   return c ? sCollection(c) : null
 })
 
-/** Everything for Women, Men or Kids, across all collections. */
+const isAcc = (type?: string | null) => ACCESSORY_TYPES.includes(type ?? '')
+/** Seed-catalogue test: accessories by type; Women / Men / Kids are clothing only. */
+const inSection = (p: {audience: string[]; type?: string | null}, a: Audience) =>
+  a === 'accessories' ? isAcc(p.type) : p.audience.includes(label(a)) && !isAcc(p.type)
+/** The same test in GROQ. */
+const sectionFilter = (a: Audience) => (a === 'accessories' ? 'type in $acc' : '$label in audience && !(type in $acc)')
+
+/** Everything for Women, Men, Kids or Accessories, across all collections. */
 export const getAudienceProducts = cache(async (a: Audience): Promise<Product[]> => {
   if (!isSanityConfigured) {
     const order = seedCols.map((c) => c.slug)
     return catalogue.products
-      .filter((p) => p.audience.includes(label(a)))
+      .filter((p) => inSection(p, a))
       .sort((x, y) => order.indexOf(x.collection) - order.indexOf(y.collection) || x.sortOrder - y.sortOrder)
       .map(seedProduct)
   }
   const rows = await client.fetch(
-    `*[_type == "product" && $label in audience && defined(slug.current)] | order(collection->order asc, coalesce(sortOrder, 999) asc){${productFields}}`,
-    {label: label(a)},
+    `*[_type == "product" && ${sectionFilter(a)} && defined(slug.current)] | order(collection->order asc, coalesce(sortOrder, 999) asc){${productFields}}`,
+    {label: label(a), acc: ACCESSORY_TYPES},
     opts,
   )
   return valid(rows.map(sProduct))
 })
 
-/** Number of pieces for Women, Men and Kids. */
+/** Number of pieces in each section. */
 export const getAudienceCounts = cache(async (): Promise<Record<Audience, number>> => {
   if (!isSanityConfigured) {
-    const n = (a: Audience) => catalogue.products.filter((p) => p.audience.includes(label(a))).length
-    return {women: n('women'), men: n('men'), kids: n('kids')}
+    const n = (a: Audience) => catalogue.products.filter((p) => inSection(p, a)).length
+    return {women: n('women'), men: n('men'), kids: n('kids'), accessories: n('accessories')}
   }
   return client.fetch(
-    `{"women": count(*[_type == "product" && "Women" in audience]), "men": count(*[_type == "product" && "Men" in audience]), "kids": count(*[_type == "product" && "Kids" in audience])}`,
-    {},
+    `{${AUDIENCES.map((a) => `"${a.slug}": count(*[_type == "product" && ${sectionFilter(a.slug).replace('$label', `"${a.label}"`)}])`).join(', ')}}`,
+    {acc: ACCESSORY_TYPES},
     opts,
   )
 })
