@@ -7,7 +7,7 @@ export default function Nav({items}: {items: {href: string; label: string}[]}) {
   return (
     <nav aria-label="Main" className="ml-auto flex flex-wrap gap-x-6 gap-y-1 text-[15px]">
       {items.map((i) => {
-        const active = i.href !== '/#story' && path.startsWith(i.href)
+        const active = !i.href.includes('#') && path.startsWith(i.href)
         return (
           <Link
             key={i.href}

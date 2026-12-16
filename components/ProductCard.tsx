@@ -19,7 +19,7 @@ export default function ProductCard({p, currency, i}: {p: Product; currency: str
           alt={`${p.name}, ${colour.name}`}
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-105"
-          style={{objectPosition: p.category === 'Caps' ? '50% 50%' : img.pos}}
+          style={{objectPosition: ['Caps', 'Bags', 'Home', 'Pareos'].includes(p.type ?? '') ? '50% 50%' : img.pos}}
         />
         {colour.images[1] && (
           // second photo fades in on hover

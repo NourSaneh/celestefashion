@@ -20,6 +20,42 @@ export const settings = defineType({
       type: 'array',
       of: [defineArrayMember({type: 'string'})],
     }),
+    defineField({
+      name: 'windows',
+      title: 'Homepage windows',
+      description: 'The three shutter windows on the homepage. Use the hotspot to keep the outfit in view.',
+      type: 'object',
+      options: {collapsible: true},
+      fields: [
+        defineField({
+          name: 'women',
+          title: 'Women',
+          type: 'object',
+          fields: [
+            defineField({name: 'image', title: 'Photo', type: 'image', options: {hotspot: true}}),
+            defineField({name: 'text', title: 'Line under the window', type: 'string'}),
+          ],
+        }),
+        defineField({
+          name: 'men',
+          title: 'Men',
+          type: 'object',
+          fields: [
+            defineField({name: 'image', title: 'Photo', type: 'image', options: {hotspot: true}}),
+            defineField({name: 'text', title: 'Line under the window', type: 'string'}),
+          ],
+        }),
+        defineField({
+          name: 'kids',
+          title: 'Kids',
+          type: 'object',
+          fields: [
+            defineField({name: 'image', title: 'Photo', type: 'image', options: {hotspot: true}}),
+            defineField({name: 'text', title: 'Line under the window', type: 'string'}),
+          ],
+        }),
+      ],
+    }),
     defineField({name: 'tagline', title: 'Intro line', type: 'string', initialValue: 'A summer escape awaits.'}),
     defineField({name: 'heroTitle', title: 'Homepage headline', type: 'string', initialValue: 'The art of Italian summer'}),
     defineField({name: 'heroText', title: 'Homepage intro text', type: 'text', rows: 2}),

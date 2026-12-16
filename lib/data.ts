@@ -4,7 +4,7 @@ import {client} from '@/sanity/lib/client'
 import {focus, imageUrl} from '@/sanity/lib/image'
 import {isSanityConfigured} from '@/sanity/env'
 import catalogue from '@/seed/catalogue.json'
-import type {Collection, Img, Product, Settings} from './types'
+import {AUDIENCES, type Audience, type Collection, type Img, type Product, type Settings} from './types'
 
 /* ------------------------------------------------------------------ *
  * Content comes from Sanity once NEXT_PUBLIC_SANITY_PROJECT_ID is set.
@@ -13,61 +13,86 @@ import type {Collection, Img, Product, Settings} from './types'
  * ------------------------------------------------------------------ */
 
 const opts = {next: {revalidate: 60, tags: ['sanity']}}
+const label = (a: Audience) => AUDIENCES.find((x) => x.slug === a)!.label
 
 // ---------- Sanity ----------
 const productFields = `
-  name, "slug": slug.current, code, category, price, salePrice, sizes, soldOut, featured,
+  name, "slug": slug.current, code, audience, type, price, salePrice, sizes, soldOut, featured,
   description, features, fabric, fit, care, madeIn,
   colours[]{name, hex, images[]{asset, hotspot}},
   "collection": collection->{title, "slug": slug.current}
 `
-const sImg = (img: any): Img => ({src: imageUrl(img, 900), large: imageUrl(img, 1800), pos: focus(img)})
+const productOrder = `order(coalesce(sortOrder, 999) asc, _createdAt desc)`
+const sImg = (img: any, fallback?: string): Img => ({src: imageUrl(img, 900), large: imageUrl(img, 1800), pos: focus(img, fallback)})
 const sProduct = (p: any): Product => ({
   ...p,
+  audience: p.audience ?? [],
   sizes: p.sizes ?? [],
-  colours: (p.colours ?? []).filter((c: any) => c?.images?.length).map((c: any) => ({name: c.name, hex: c.hex, images: c.images.map(sImg)})),
+  colours: (p.colours ?? []).filter((c: any) => c?.images?.length).map((c: any) => ({name: c.name, hex: c.hex, images: c.images.map((i: any) => sImg(i))})),
 })
+const valid = (ps: Product[]) => ps.filter((p) => p.colours.length)
 const sCollection = (c: any): Collection => ({
   slug: c.slug,
   title: c.title,
   subtitle: c.subtitle,
   description: c.description,
-  window: {src: imageUrl(c.windowImage, 900), large: imageUrl(c.windowImage, 1400), pos: focus(c.windowImage)},
-  products: c.products?.map(sProduct).filter((p: Product) => p.colours.length),
+  swatch: sImg(c.swatch, '50% 50%'),
+  count: c.count,
+  products: c.products ? valid(c.products.map(sProduct)) : undefined,
 })
 
 // ---------- Sample catalogue ----------
-const seedImg = (file: string): Img => ({src: `/seed/${file}`, large: `/seed/${file}`, pos: '50% 22%'})
-const seedCols = catalogue.collections
-const seedProduct = (p: (typeof catalogue.products)[number]): Product => {
+type SeedP = (typeof catalogue.products)[number]
+const seedImg = (file: string, pos = '50% 22%'): Img => ({src: `/seed/${file}`, large: `/seed/${file}`, pos})
+const seedCols = [...catalogue.collections].sort((a, b) => a.order - b.order)
+const seedProduct = (p: SeedP): Product => {
   const col = seedCols.find((c) => c.slug === p.collection)!
+  return {...p, collection: {slug: col.slug, title: col.title}, colours: p.colours.map((c) => ({...c, images: c.images.map((f) => seedImg(f))}))}
+}
+const seedCollection = (c: (typeof seedCols)[number], withProducts = false): Collection => {
+  const ps = catalogue.products.filter((p) => p.collection === c.slug)
   return {
-    ...p,
-    collection: {slug: col.slug, title: col.title},
-    colours: p.colours.map((c) => ({...c, images: c.images.map(seedImg)})),
+    slug: c.slug,
+    title: c.title,
+    subtitle: c.subtitle,
+    description: c.description,
+    swatch: seedImg(c.swatch, '50% 50%'),
+    count: ps.length,
+    products: withProducts ? ps.map(seedProduct) : undefined,
   }
 }
-const seedCollection = (c: (typeof seedCols)[number], withProducts = false): Collection => ({
-  slug: c.slug,
-  title: c.title,
-  subtitle: c.subtitle,
-  description: c.description,
-  window: {...seedImg(c.window), pos: '50% 20%'},
-  products: withProducts ? catalogue.products.filter((p) => p.collection === c.slug).map(seedProduct) : undefined,
-})
 
 // ---------- Public API ----------
-const defaults: Settings = {currency: 'AED', announcements: [], tagline: 'A summer escape awaits.', heroTitle: 'The art of Italian summer'}
+const blankWindow = {image: {src: '', large: '', pos: '50% 20%'}}
+const defaults: Settings = {
+  currency: 'AED',
+  announcements: [],
+  tagline: 'A summer escape awaits.',
+  heroTitle: 'The art of Italian summer',
+  windows: {women: blankWindow, men: blankWindow, kids: blankWindow},
+}
 
 export const getSettings = cache(async (): Promise<Settings> => {
-  if (!isSanityConfigured) return {...defaults, ...catalogue.settings}
+  if (!isSanityConfigured) {
+    const {windows, ...s} = catalogue.settings
+    const w = (k: Audience) => ({text: windows[k].text, image: seedImg(windows[k].image, '50% 18%')})
+    return {...defaults, ...s, windows: {women: w('women'), men: w('men'), kids: w('kids')}}
+  }
   const s = await client.fetch(`*[_id == "siteSettings"][0]`, {}, opts)
-  return {...defaults, ...(s ?? {}), announcements: s?.announcements ?? []}
+  const w = (k: Audience) => ({text: s?.windows?.[k]?.text, image: sImg(s?.windows?.[k]?.image, '50% 20%')})
+  return {...defaults, ...(s ?? {}), announcements: s?.announcements ?? [], windows: {women: w('women'), men: w('men'), kids: w('kids')}}
 })
 
 export const getCollections = cache(async (): Promise<Collection[]> => {
-  if (!isSanityConfigured) return [...seedCols].sort((a, b) => a.order - b.order).map((c) => seedCollection(c))
-  const rows = await client.fetch(`*[_type == "collection" && defined(slug.current)] | order(order asc){title, "slug": slug.current, subtitle, description, windowImage}`, {}, opts)
+  if (!isSanityConfigured) return seedCols.map((c) => seedCollection(c))
+  const rows = await client.fetch(
+    `*[_type == "collection" && defined(slug.current)] | order(order asc){
+      title, "slug": slug.current, subtitle, description, swatch,
+      "count": count(*[_type == "product" && references(^._id)])
+    }`,
+    {},
+    opts,
+  )
   return rows.map(sCollection)
 })
 
@@ -78,13 +103,37 @@ export const getCollection = cache(async (slug: string): Promise<Collection | nu
   }
   const c = await client.fetch(
     `*[_type == "collection" && slug.current == $slug][0]{
-      title, "slug": slug.current, subtitle, description, windowImage,
-      "products": *[_type == "product" && references(^._id) && defined(slug.current)] | order(coalesce(sortOrder, 999) asc, _createdAt desc){${productFields}}
+      title, "slug": slug.current, subtitle, description, swatch,
+      "products": *[_type == "product" && references(^._id) && defined(slug.current)] | ${productOrder}{${productFields}}
     }`,
     {slug},
     opts,
   )
   return c ? sCollection(c) : null
+})
+
+/** Everything for Women, Men or Kids, across all collections. */
+export const getAudienceProducts = cache(async (a: Audience): Promise<Product[]> => {
+  if (!isSanityConfigured) {
+    const order = seedCols.map((c) => c.slug)
+    return catalogue.products
+      .filter((p) => p.audience.includes(label(a)))
+      .sort((x, y) => order.indexOf(x.collection) - order.indexOf(y.collection) || x.sortOrder - y.sortOrder)
+      .map(seedProduct)
+  }
+  const rows = await client.fetch(
+    `*[_type == "product" && $label in audience && defined(slug.current)] | order(collection->order asc, coalesce(sortOrder, 999) asc){${productFields}}`,
+    {label: label(a)},
+    opts,
+  )
+  return valid(rows.map(sProduct))
+})
+
+/** Pieces ticked "New / featured" in the dashboard. */
+export const getFeatured = cache(async (limit = 10): Promise<Product[]> => {
+  if (!isSanityConfigured) return catalogue.products.filter((p) => p.featured).slice(0, limit).map(seedProduct)
+  const rows = await client.fetch(`*[_type == "product" && featured == true && defined(slug.current)] | order(_updatedAt desc)[0...$limit]{${productFields}}`, {limit}, opts)
+  return valid(rows.map(sProduct))
 })
 
 export const getProduct = cache(async (slug: string): Promise<Product | null> => {

@@ -43,7 +43,7 @@ export default function ProductView({p, currency, whatsapp, url}: {p: Product; c
 
       {/* details */}
       <div className="md:pt-6">
-        {p.code && <p className="text-xs tracking-[.16em] text-muted">{p.code}</p>}
+        <p className="text-xs tracking-[.16em] text-muted">{[p.code, p.audience.join(' · '), p.type].filter(Boolean).join('  ·  ')}</p>
         <h1 className="mt-2 text-[clamp(38px,5vw,60px)]">{p.name}</h1>
         <Price price={p.price} sale={p.salePrice} currency={currency} className="mt-4 text-xl" />
 

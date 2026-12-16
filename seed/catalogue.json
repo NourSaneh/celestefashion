@@ -4,16 +4,30 @@
   "currency": "AED",
   "announcements": [
    "Free delivery across the UAE",
-   "New season: Lemon Grove",
+   "New season: Majolica for the whole family",
    "Handmade lace from Italy",
    "Summer 2027 collection"
   ],
   "tagline": "A summer escape awaits.",
   "heroTitle": "The art of Italian summer",
-  "heroText": "Lace, lemons and bougainvillea. Resort dresses for long lunches by the sea and warm evenings on the terrace.",
+  "heroText": "Lace, lemons and bougainvillea. Resort wear for long lunches by the sea and warm evenings on the terrace.",
   "storyTitle": "Born by the Italian sea",
-  "storyText": "Every Celeste piece starts with a Mediterranean memory: majolica tiles in a Positano caf\u00e9, lemon groves above the sea, bougainvillea spilling over white walls.\n\nWe turn those colours into light dresses, kaftans and lace that feel like the first day of summer.",
-  "footerNote": "Italian resort wear \u00b7 Delivered across the UAE"
+  "storyText": "Every Celeste piece starts with a Mediterranean memory: majolica tiles in a Positano café, lemon groves above the sea, bougainvillea spilling over white walls.\n\nWe turn those colours into light dresses, kaftans, shirts and swimwear that feel like the first day of summer.",
+  "footerNote": "Italian resort wear · Delivered across the UAE",
+  "windows": {
+   "women": {
+    "text": "Kaftans, lace and printed dresses",
+    "image": "dc034.jpg"
+   },
+   "men": {
+    "text": "Linen shirts and swim shorts",
+    "image": "ec558-turchese-1.jpg"
+   },
+   "kids": {
+    "text": "Little sets, dresses and swim",
+    "image": "ec562-turchese-1.jpg"
+   }
+  }
  },
  "collections": [
   {
@@ -21,40 +35,114 @@
    "title": "Carretto",
    "subtitle": "Sicilian cart prints",
    "description": "Painted-cart scenes, majolica checks and pompom trims. Loud, joyful dresses for long summer days.",
-   "window": "dc034.jpg",
-   "order": 1
+   "order": 1,
+   "swatch": "swatch-carretto.jpg"
   },
   {
    "slug": "pizzo-bianco",
    "title": "Pizzo Bianco",
    "subtitle": "White lace",
-   "description": "Rose lace, 3D flowers and tasselled hems, for sunset dinners and beach weddings.",
-   "window": "dv1512.jpg",
-   "order": 2
+   "description": "Rose lace, crochet and tasselled hems, for sunset dinners and beach weddings.",
+   "order": 2,
+   "swatch": "swatch-pizzo-bianco.jpg"
   },
   {
    "slug": "majolica",
    "title": "Majolica",
-   "subtitle": "Tile prints & Amalfi lemons",
-   "description": "Hand-painted tile prints in light cotton, for women, little ones and Positano caps.",
-   "window": "ec563-turchese.jpg",
-   "order": 3
+   "subtitle": "Tile prints for the whole family",
+   "description": "Hand-painted tile prints in light cotton: playsuits, shirts, shorts and little sets in yellow, turquoise and green.",
+   "order": 3,
+   "swatch": "swatch-majolica.jpg"
+  },
+  {
+   "slug": "riviera",
+   "title": "Riviera",
+   "subtitle": "Sun-washed cotton",
+   "description": "Breezy cotton kaftans, sundresses and paisley sets in orange, aqua and pink.",
+   "order": 4,
+   "swatch": "swatch-riviera.jpg"
+  },
+  {
+   "slug": "mare",
+   "title": "Mare",
+   "subtitle": "Swim & beach",
+   "description": "Bikinis, swim shorts, pareos, beach bags and Positano caps: everything for the day by the sea.",
+   "order": 5,
+   "swatch": "swatch-mare.jpg"
   }
  ],
  "products": [
   {
-   "slug": "carretto-pompom-mini-dress",
-   "name": "Carretto Pompom Mini Dress",
-   "code": "DC034",
+   "slug": "zig-zag-tassel-kaftan",
+   "name": "Zig-Zag Tassel Kaftan",
+   "code": "BV383A",
    "collection": "carretto",
-   "category": "Women",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 1,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Multicolour",
+     "hex": "#e2a21e",
+     "images": [
+      "bv383a.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "carretto-plunge-mini-dress",
+   "name": "Carretto Plunge Mini Dress",
+   "code": "DC027",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
    "price": null,
    "sizes": [
     "S",
     "M",
     "L"
    ],
-   "sortOrder": 1,
+   "sortOrder": 2,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Blu",
+     "hex": "#1f4fb8",
+     "images": [
+      "dc027.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "carretto-pompom-mini-dress",
+   "name": "Carretto Pompom Mini Dress",
+   "code": "DC034",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 3,
+   "featured": true,
    "colours": [
     {
      "name": "Rosso",
@@ -71,12 +159,16 @@
    "name": "Majolica Fringe Wrap Kaftan",
    "code": "DC126",
    "collection": "carretto",
-   "category": "Women",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
    "price": null,
    "sizes": [
     "One size"
    ],
-   "sortOrder": 2,
+   "sortOrder": 4,
+   "featured": false,
    "colours": [
     {
      "name": "Blu",
@@ -93,14 +185,18 @@
    "name": "Carretto Off-Shoulder Dress",
    "code": "DC161",
    "collection": "carretto",
-   "category": "Women",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
    "price": null,
    "sizes": [
     "S",
     "M",
     "L"
    ],
-   "sortOrder": 3,
+   "sortOrder": 5,
+   "featured": false,
    "colours": [
     {
      "name": "Rosso",
@@ -113,46 +209,932 @@
    "madeIn": "Italy"
   },
   {
-   "slug": "carretto-plunge-mini-dress",
-   "name": "Carretto Plunge Mini Dress",
-   "code": "DC027",
+   "slug": "carretto-bandeau-maxi-skirt-set",
+   "name": "Carretto Bandeau & Maxi Skirt Set",
+   "code": "DV1102B",
    "collection": "carretto",
-   "category": "Women",
+   "audience": [
+    "Women"
+   ],
+   "type": "Sets",
    "price": null,
    "sizes": [
     "S",
     "M",
     "L"
    ],
-   "sortOrder": 4,
+   "sortOrder": 6,
+   "featured": false,
    "colours": [
     {
-     "name": "Blu",
-     "hex": "#1f4fb8",
+     "name": "Verde",
+     "hex": "#2fae4a",
      "images": [
-      "dc027.jpg"
+      "dv1102b.jpg"
      ]
     }
    ],
    "madeIn": "Italy"
   },
   {
-   "slug": "zig-zag-tassel-kaftan",
-   "name": "Zig-Zag Tassel Kaftan",
-   "code": "BV383A",
+   "slug": "carretto-high-low-halter-maxi",
+   "name": "Carretto High-Low Halter Maxi",
+   "code": "DV146D",
    "collection": "carretto",
-   "category": "Women",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
    "price": null,
    "sizes": [
-    "One size"
+    "S",
+    "M",
+    "L"
    ],
-   "sortOrder": 5,
+   "sortOrder": 7,
+   "featured": true,
    "colours": [
     {
      "name": "Multicolour",
      "hex": "#e2a21e",
      "images": [
-      "bv383a.jpg"
+      "dv146d-3.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "carretto-bell-sleeve-mini",
+   "name": "Carretto Bell-Sleeve Mini",
+   "code": "DV203A",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 8,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Rosso",
+     "hex": "#d8342c",
+     "images": [
+      "dv203a.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lemon-carretto-mini-dress",
+   "name": "Lemon Carretto Mini Dress",
+   "code": "DV209C",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 9,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Giallo",
+     "hex": "#f2b416",
+     "images": [
+      "dv209c.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "peasant-tunic-dress",
+   "name": "Peasant Tunic Dress",
+   "code": "DV228A",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 10,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Blu",
+     "hex": "#1f4fb8",
+     "images": [
+      "dv228a.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "bell-sleeve-carretto-playsuit",
+   "name": "Bell-Sleeve Carretto Playsuit",
+   "code": "DV229",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 11,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Rosa",
+     "hex": "#f08bbb",
+     "images": [
+      "dv229b.jpg"
+     ]
+    },
+    {
+     "name": "Verde",
+     "hex": "#2fae4a",
+     "images": [
+      "dv229d.jpg"
+     ]
+    },
+    {
+     "name": "Rosso",
+     "hex": "#d8342c",
+     "images": [
+      "dv229i.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "blue-wave-bell-sleeve-mini",
+   "name": "Blue Wave Bell-Sleeve Mini",
+   "code": "DV231",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 12,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Blu",
+     "hex": "#1f4fb8",
+     "images": [
+      "dv231.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "off-shoulder-bell-sleeve-mini",
+   "name": "Off-Shoulder Bell-Sleeve Mini",
+   "code": "DV232",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 13,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#1fa3c9",
+     "images": [
+      "dv232.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "off-shoulder-top-palazzo-set",
+   "name": "Off-Shoulder Top & Palazzo Set",
+   "code": "DV249D",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Sets",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 14,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Multicolour",
+     "hex": "#e2a21e",
+     "images": [
+      "dv249d.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "bell-sleeve-carretto-midi",
+   "name": "Bell-Sleeve Carretto Midi",
+   "code": "DV252D",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 15,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Verde",
+     "hex": "#2fae4a",
+     "images": [
+      "dv252d.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "tiered-carretto-maxi-dress",
+   "name": "Tiered Carretto Maxi Dress",
+   "code": "DV323E",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 16,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Multicolour",
+     "hex": "#e2a21e",
+     "images": [
+      "dv323e.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "pompom-tiered-mini",
+   "name": "Pompom Tiered Mini",
+   "code": "DV381",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 17,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Rosso",
+     "hex": "#d8342c",
+     "images": [
+      "dv381f.jpg"
+     ]
+    },
+    {
+     "name": "Nero",
+     "hex": "#2a2a2a",
+     "images": [
+      "dv381b.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "carretto-tunic-dress",
+   "name": "Carretto Tunic Dress",
+   "code": "DV389",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 18,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Verde",
+     "hex": "#2fae4a",
+     "images": [
+      "dv389c.jpg"
+     ]
+    },
+    {
+     "name": "Multicolour",
+     "hex": "#e2a21e",
+     "images": [
+      "dv389d.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "striped-carretto-maxi-dress",
+   "name": "Striped Carretto Maxi Dress",
+   "code": "DV422L",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 19,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#1fa3c9",
+     "images": [
+      "dv422l.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "carretto-high-low-set",
+   "name": "Carretto High-Low Set",
+   "code": "DV441",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Sets",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 20,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Rosso",
+     "hex": "#d8342c",
+     "images": [
+      "dv441.jpg"
+     ]
+    },
+    {
+     "name": "Giallo",
+     "hex": "#f2b416",
+     "images": [
+      "dv441b.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "floral-bell-sleeve-dress",
+   "name": "Floral Bell-Sleeve Dress",
+   "code": "DV463",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 21,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Rosa",
+     "hex": "#f08bbb",
+     "images": [
+      "dv463.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lemon-kaftan-maxi",
+   "name": "Lemon Kaftan Maxi",
+   "code": "DV532B",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 22,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Giallo",
+     "hex": "#f2b416",
+     "images": [
+      "dv532b.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "off-shoulder-majolica-mini",
+   "name": "Off-Shoulder Majolica Mini",
+   "code": "DV559",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 23,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Viola",
+     "hex": "#7a5bb5",
+     "images": [
+      "dv559.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "bell-sleeve-carretto-mini",
+   "name": "Bell-Sleeve Carretto Mini",
+   "code": "DV663D",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 24,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Multicolour",
+     "hex": "#e2a21e",
+     "images": [
+      "dv663d.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "fringe-wrap-kaftan",
+   "name": "Fringe Wrap Kaftan",
+   "code": "DV666",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 25,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Giallo",
+     "hex": "#f2b416",
+     "images": [
+      "dv666.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "off-shoulder-top-tiered-skirt-set",
+   "name": "Off-Shoulder Top & Tiered Skirt Set",
+   "code": "DV690",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Sets",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 26,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Verde",
+     "hex": "#2fae4a",
+     "images": [
+      "dv690d.jpg"
+     ]
+    },
+    {
+     "name": "Turchese",
+     "hex": "#1fa3c9",
+     "images": [
+      "dv690f.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "bralette-high-low-skirt-set",
+   "name": "Bralette & High-Low Skirt Set",
+   "code": "DV745C",
+   "collection": "carretto",
+   "audience": [
+    "Women"
+   ],
+   "type": "Sets",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 27,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Rosso",
+     "hex": "#d8342c",
+     "images": [
+      "dv745c.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lace-kaftan-maxi",
+   "name": "Lace Kaftan Maxi",
+   "code": "DV1091",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 28,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dv1091.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "off-shoulder-lace-mini",
+   "name": "Off-Shoulder Lace Mini",
+   "code": "DV1094",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 29,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dv1094.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "halter-lace-maxi",
+   "name": "Halter Lace Maxi",
+   "code": "DV1095",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 30,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dv1095.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lace-slip-mini",
+   "name": "Lace Slip Mini",
+   "code": "DV1441",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 31,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dv1441.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "sheer-halter-lace-maxi",
+   "name": "Sheer Halter Lace Maxi",
+   "code": "DV1443",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 32,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dv1443.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "halter-lace-mini",
+   "name": "Halter Lace Mini",
+   "code": "DV1471",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 33,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dv1471.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "off-shoulder-lace-maxi",
+   "name": "Off-Shoulder Lace Maxi",
+   "code": "DV1496",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 34,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dv1496.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "high-low-lace-dress",
+   "name": "High-Low Lace Dress",
+   "code": "DV1501",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 35,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dv1501.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "strappy-lace-maxi",
+   "name": "Strappy Lace Maxi",
+   "code": "DV1506",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 36,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dv1506.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lace-skater-mini",
+   "name": "Lace Skater Mini",
+   "code": "DV1507",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 37,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dv1507.jpg"
      ]
     }
    ],
@@ -163,14 +1145,18 @@
    "name": "Rose Lace Halter Set",
    "code": "DV1508",
    "collection": "pizzo-bianco",
-   "category": "Women",
+   "audience": [
+    "Women"
+   ],
+   "type": "Sets",
    "price": null,
    "sizes": [
     "S",
     "M",
     "L"
    ],
-   "sortOrder": 6,
+   "sortOrder": 38,
+   "featured": false,
    "colours": [
     {
      "name": "Bianco",
@@ -183,18 +1169,22 @@
    "madeIn": "Italy"
   },
   {
-   "slug": "rose-lace-halter-maxi-dress",
-   "name": "Rose Lace Halter Maxi Dress",
+   "slug": "rose-lace-halter-maxi",
+   "name": "Rose Lace Halter Maxi",
    "code": "DV1512",
    "collection": "pizzo-bianco",
-   "category": "Women",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
    "price": null,
    "sizes": [
     "S",
     "M",
     "L"
    ],
-   "sortOrder": 7,
+   "sortOrder": 39,
+   "featured": true,
    "colours": [
     {
      "name": "Bianco",
@@ -207,18 +1197,22 @@
    "madeIn": "Italy"
   },
   {
-   "slug": "lace-bell-sleeve-maxi-dress",
-   "name": "Lace Bell-Sleeve Maxi Dress",
+   "slug": "lace-bell-sleeve-maxi",
+   "name": "Lace Bell-Sleeve Maxi",
    "code": "DV1530",
    "collection": "pizzo-bianco",
-   "category": "Women",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
    "price": null,
    "sizes": [
     "S",
     "M",
     "L"
    ],
-   "sortOrder": 8,
+   "sortOrder": 40,
+   "featured": false,
    "colours": [
     {
      "name": "Bianco",
@@ -235,14 +1229,18 @@
    "name": "Lace Off-Shoulder Skirt Set",
    "code": "DV1531",
    "collection": "pizzo-bianco",
-   "category": "Women",
+   "audience": [
+    "Women"
+   ],
+   "type": "Sets",
    "price": null,
    "sizes": [
     "S",
     "M",
     "L"
    ],
-   "sortOrder": 9,
+   "sortOrder": 41,
+   "featured": false,
    "colours": [
     {
      "name": "Bianco",
@@ -255,71 +1253,981 @@
    "madeIn": "Italy"
   },
   {
-   "slug": "majolica-off-shoulder-playsuit",
-   "name": "Majolica Off-Shoulder Playsuit",
-   "code": "EC563",
-   "collection": "majolica",
-   "category": "Women",
+   "slug": "tiered-cotton-maxi-skirt",
+   "name": "Tiered Cotton Maxi Skirt",
+   "code": "DV473A",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Shorts & skirts",
    "price": null,
    "sizes": [
     "S",
     "M",
-    "L",
-    "XL"
+    "L"
    ],
-   "sortOrder": 10,
+   "sortOrder": 42,
+   "featured": false,
    "colours": [
     {
-     "name": "Turchese",
-     "hex": "#1fa3c9",
+     "name": "Bianco",
+     "hex": "#f4f1ea",
      "images": [
-      "ec563-turchese.jpg"
-     ]
-    },
-    {
-     "name": "Verde",
-     "hex": "#2fae4a",
-     "images": [
-      "ec563-verde.jpg"
-     ]
-    },
-    {
-     "name": "Giallo",
-     "hex": "#f2b416",
-     "images": [
-      "ec563-giallo.jpg"
+      "dv473a.jpg"
      ]
     }
    ],
    "madeIn": "Italy"
   },
   {
-   "slug": "smocked-majolica-mini-dress",
-   "name": "Smocked Majolica Mini Dress",
-   "code": "EC564",
+   "slug": "lace-tunic-maxi",
+   "name": "Lace Tunic Maxi",
+   "code": "DV493L",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 43,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dv493l.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "crochet-halter-maxi",
+   "name": "Crochet Halter Maxi",
+   "code": "DW069",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 44,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dw069.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "plunge-crochet-maxi",
+   "name": "Plunge Crochet Maxi",
+   "code": "DW070",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 45,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dw070.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lace-bell-sleeve-kaftan",
+   "name": "Lace Bell-Sleeve Kaftan",
+   "code": "DW074",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 46,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dw074-2.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lace-tunic-mini",
+   "name": "Lace Tunic Mini",
+   "code": "DW077",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 47,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dw077.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lace-ruffle-mini",
+   "name": "Lace Ruffle Mini",
+   "code": "DW084",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 48,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dw084-3.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lace-slip-dress",
+   "name": "Lace Slip Dress",
+   "code": "DW088",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 49,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dw088.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "bell-sleeve-lace-mini",
+   "name": "Bell-Sleeve Lace Mini",
+   "code": "DW100",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 50,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dw100-2.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "strappy-lace-ball-maxi",
+   "name": "Strappy Lace Ball Maxi",
+   "code": "DW102",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 51,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dw102.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "fringe-lace-duster",
+   "name": "Fringe Lace Duster",
+   "code": "DW151",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 52,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dw151-2.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lace-duster-robe",
+   "name": "Lace Duster Robe",
+   "code": "DW152",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 53,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dw152-2.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "slit-lace-maxi",
+   "name": "Slit Lace Maxi",
+   "code": "DW154",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 54,
+   "featured": true,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dw154-2.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lace-wrap-maxi",
+   "name": "Lace Wrap Maxi",
+   "code": "DW155",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 55,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dw155-2.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "off-shoulder-ruffle-lace-maxi",
+   "name": "Off-Shoulder Ruffle Lace Maxi",
+   "code": "DW156",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 56,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dw156-2.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lace-kimono-duster",
+   "name": "Lace Kimono Duster",
+   "code": "DW162",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 57,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dw162-2.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lace-up-mini",
+   "name": "Lace-Up Mini",
+   "code": "DW165",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 58,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dw165.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lace-up-high-low-dress",
+   "name": "Lace-Up High-Low Dress",
+   "code": "DW166",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 59,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dw166.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "off-shoulder-lace-high-low",
+   "name": "Off-Shoulder Lace High-Low",
+   "code": "DW168",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 60,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dw168.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lace-fringe-kaftan",
+   "name": "Lace Fringe Kaftan",
+   "code": "DW169",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 61,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dw169.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "off-shoulder-bell-sleeve-lace-maxi",
+   "name": "Off-Shoulder Bell-Sleeve Lace Maxi",
+   "code": "DW172",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 62,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dw172.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "plunge-fringe-lace-maxi",
+   "name": "Plunge Fringe Lace Maxi",
+   "code": "DW174",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 63,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dw174.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "bandeau-top-lace-skirt",
+   "name": "Bandeau Top & Lace Skirt",
+   "code": "DW178 + DW176",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Sets",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 64,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dw178-top-dw176-gonna-new.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lace-kimono-maxi",
+   "name": "Lace Kimono Maxi",
+   "code": "DW283",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 65,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dw283.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "bandeau-lace-duster-set",
+   "name": "Bandeau & Lace Duster Set",
+   "code": "DW284",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Sets",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 66,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dw284-front.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "white-cotton-halter-mini",
+   "name": "White Cotton Halter Mini",
+   "code": "EC412",
+   "collection": "pizzo-bianco",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 67,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "ec412-bianco-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "blue-majolica-high-low-maxi",
+   "name": "Blue Majolica High-Low Maxi",
+   "code": "DV1101",
    "collection": "majolica",
-   "category": "Women",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 68,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Blu",
+     "hex": "#1f4fb8",
+     "images": [
+      "dv1101d-fr.jpg"
+     ]
+    },
+    {
+     "name": "Verde",
+     "hex": "#2fae4a",
+     "images": [
+      "dv1101f.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "majolica-halter-high-low-maxi",
+   "name": "Majolica Halter High-Low Maxi",
+   "code": "DV146",
+   "collection": "majolica",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 69,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Blu",
+     "hex": "#1f4fb8",
+     "images": [
+      "dv146.jpg"
+     ]
+    },
+    {
+     "name": "Verde",
+     "hex": "#2fae4a",
+     "images": [
+      "dv146i-2.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "off-shoulder-majolica-maxi",
+   "name": "Off-Shoulder Majolica Maxi",
+   "code": "DV187B",
+   "collection": "majolica",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 70,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Blu",
+     "hex": "#1f4fb8",
+     "images": [
+      "dv187b.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "kids-majolica-ruffle-dress",
+   "name": "Kids Majolica Ruffle Dress",
+   "code": "EC549",
+   "collection": "majolica",
+   "audience": [
+    "Kids"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "4Y",
+    "6Y",
+    "8Y",
+    "10Y",
+    "12Y"
+   ],
+   "sortOrder": 71,
+   "featured": true,
+   "colours": [
+    {
+     "name": "Giallo",
+     "hex": "#f2b416",
+     "images": [
+      "ec549-giallo-2.jpg"
+     ]
+    },
+    {
+     "name": "Verde",
+     "hex": "#2fae4a",
+     "images": [
+      "ec549-verde-2.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "mens-majolica-shirt",
+   "name": "Men’s Majolica Shirt",
+   "code": "EC558",
+   "collection": "majolica",
+   "audience": [
+    "Men"
+   ],
+   "type": "Tops & shirts",
    "price": null,
    "sizes": [
     "S",
     "M",
     "L",
-    "XL"
+    "XL",
+    "XXL"
    ],
-   "sortOrder": 11,
+   "sortOrder": 72,
+   "featured": true,
    "colours": [
     {
      "name": "Turchese",
      "hex": "#1fa3c9",
      "images": [
-      "ec564-turchese.jpg"
+      "ec558-turchese-1.jpg"
      ]
     },
     {
      "name": "Giallo",
      "hex": "#f2b416",
      "images": [
-      "ec564-giallo.jpg"
+      "ec558-giallo-1.jpg"
+     ]
+    },
+    {
+     "name": "Verde",
+     "hex": "#2fae4a",
+     "images": [
+      "ec558-verde-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "mens-majolica-shorts",
+   "name": "Men’s Majolica Shorts",
+   "code": "EC560",
+   "collection": "majolica",
+   "audience": [
+    "Men"
+   ],
+   "type": "Shorts & skirts",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "sortOrder": 73,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#1fa3c9",
+     "images": [
+      "ec560-turchese-1.jpg"
+     ]
+    },
+    {
+     "name": "Giallo",
+     "hex": "#f2b416",
+     "images": [
+      "ec560-giallo-3.jpg"
+     ]
+    },
+    {
+     "name": "Verde",
+     "hex": "#2fae4a",
+     "images": [
+      "ec560-verde-3.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "majolica-cotton-shorts",
+   "name": "Majolica Cotton Shorts",
+   "code": "EC561",
+   "collection": "majolica",
+   "audience": [
+    "Women"
+   ],
+   "type": "Shorts & skirts",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 74,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#1fa3c9",
+     "images": [
+      "ec561-turchese-1.jpg"
+     ]
+    },
+    {
+     "name": "Giallo",
+     "hex": "#f2b416",
+     "images": [
+      "ec561-giallo-1-2.jpg"
+     ]
+    },
+    {
+     "name": "Verde",
+     "hex": "#2fae4a",
+     "images": [
+      "ec561-verde-1.jpg"
      ]
     }
    ],
@@ -330,7 +2238,10 @@
    "name": "Kids Majolica Shirt & Shorts",
    "code": "EC562",
    "collection": "majolica",
-   "category": "Kids",
+   "audience": [
+    "Kids"
+   ],
+   "type": "Sets",
    "price": null,
    "sizes": [
     "4Y",
@@ -339,20 +2250,630 @@
     "10Y",
     "12Y"
    ],
-   "sortOrder": 12,
+   "sortOrder": 75,
+   "featured": false,
    "colours": [
     {
      "name": "Turchese",
      "hex": "#1fa3c9",
      "images": [
-      "ec562-turchese.jpg"
+      "ec562-turchese-1.jpg"
+     ]
+    },
+    {
+     "name": "Giallo",
+     "hex": "#f2b416",
+     "images": [
+      "ec562-giallo-1-def.jpg"
      ]
     },
     {
      "name": "Verde",
      "hex": "#2fae4a",
      "images": [
-      "ec562-verde.jpg"
+      "ec562-verde-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "majolica-off-shoulder-playsuit",
+   "name": "Majolica Off-Shoulder Playsuit",
+   "code": "EC563",
+   "collection": "majolica",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "sortOrder": 76,
+   "featured": true,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#1fa3c9",
+     "images": [
+      "ec563-turchese-1.jpg"
+     ]
+    },
+    {
+     "name": "Verde",
+     "hex": "#2fae4a",
+     "images": [
+      "ec563-verde-4.jpg"
+     ]
+    },
+    {
+     "name": "Giallo",
+     "hex": "#f2b416",
+     "images": [
+      "ec563-giallo-3.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "smocked-majolica-mini-dress",
+   "name": "Smocked Majolica Mini Dress",
+   "code": "EC564",
+   "collection": "majolica",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "sortOrder": 77,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#1fa3c9",
+     "images": [
+      "ec564-turchese-3.jpg"
+     ]
+    },
+    {
+     "name": "Giallo",
+     "hex": "#f2b416",
+     "images": [
+      "ec564-giallo-3.jpg"
+     ]
+    },
+    {
+     "name": "Verde",
+     "hex": "#2fae4a",
+     "images": [
+      "ec564-verde-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "halter-majolica-maxi",
+   "name": "Halter Majolica Maxi",
+   "code": "EC591",
+   "collection": "majolica",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 78,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Verde",
+     "hex": "#2fae4a",
+     "images": [
+      "ec591-verde-3.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "off-shoulder-majolica-playsuit",
+   "name": "Off-Shoulder Majolica Playsuit",
+   "code": "EC595",
+   "collection": "majolica",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 79,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Verde",
+     "hex": "#2fae4a",
+     "images": [
+      "ec595-verde-3.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "cotton-kaftan-maxi",
+   "name": "Cotton Kaftan Maxi",
+   "code": "EC424",
+   "collection": "riviera",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 80,
+   "featured": true,
+   "colours": [
+    {
+     "name": "Arancio",
+     "hex": "#f08a1d",
+     "images": [
+      "ec424-ara.jpg"
+     ]
+    },
+    {
+     "name": "Acqua",
+     "hex": "#5fd6c0",
+     "images": [
+      "ec424-acqua-3.jpg"
+     ]
+    },
+    {
+     "name": "Rosa",
+     "hex": "#f08bbb",
+     "images": [
+      "ec424-rosa-2.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "tie-front-cotton-mini",
+   "name": "Tie-Front Cotton Mini",
+   "code": "EC429",
+   "collection": "riviera",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 81,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Arancio",
+     "hex": "#f08a1d",
+     "images": [
+      "ec429-arancio-3.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "halter-cotton-mini",
+   "name": "Halter Cotton Mini",
+   "code": "EC430",
+   "collection": "riviera",
+   "audience": [
+    "Women"
+   ],
+   "type": "Dresses",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 82,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Acqua",
+     "hex": "#5fd6c0",
+     "images": [
+      "ec430-acqua-1.jpg"
+     ]
+    },
+    {
+     "name": "Arancio",
+     "hex": "#f08a1d",
+     "images": [
+      "ec430-arancio-2.jpg"
+     ]
+    },
+    {
+     "name": "Rosa",
+     "hex": "#f08bbb",
+     "images": [
+      "ec430-rosa-3.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "striped-ruffle-top-skirt",
+   "name": "Striped Ruffle Top & Skirt",
+   "code": "EC642 + EC643",
+   "collection": "riviera",
+   "audience": [
+    "Women"
+   ],
+   "type": "Sets",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 83,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Viola",
+     "hex": "#7a5bb5",
+     "images": [
+      "ec642-ec643.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "majolica-ruffle-top-skirt",
+   "name": "Majolica Ruffle Top & Skirt",
+   "code": "EC646 + EC647",
+   "collection": "riviera",
+   "audience": [
+    "Women"
+   ],
+   "type": "Sets",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 84,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Giallo",
+     "hex": "#f2b416",
+     "images": [
+      "ec646-gialloec647-giallo.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "riviera-ruffle-bandeau-skirt",
+   "name": "Riviera Ruffle Bandeau & Skirt",
+   "code": "EC648 + EC649",
+   "collection": "riviera",
+   "audience": [
+    "Women"
+   ],
+   "type": "Sets",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 85,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Rosso",
+     "hex": "#d8342c",
+     "images": [
+      "ec648-ec649.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "paisley-crop-top-trousers",
+   "name": "Paisley Crop Top & Trousers",
+   "code": "EC863",
+   "collection": "riviera",
+   "audience": [
+    "Women"
+   ],
+   "type": "Sets",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 86,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Rosa",
+     "hex": "#f08bbb",
+     "images": [
+      "ec863-rosa-2-def.jpg"
+     ]
+    },
+    {
+     "name": "Turchese",
+     "hex": "#1fa3c9",
+     "images": [
+      "ec863-turchese-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "paisley-cotton-shirt",
+   "name": "Paisley Cotton Shirt",
+   "code": "EC875",
+   "collection": "riviera",
+   "audience": [
+    "Women"
+   ],
+   "type": "Tops & shirts",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 87,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#1fa3c9",
+     "images": [
+      "ec875-turchese-3.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "paisley-print-shirt",
+   "name": "Paisley Print Shirt",
+   "code": "EC876",
+   "collection": "riviera",
+   "audience": [
+    "Women"
+   ],
+   "type": "Tops & shirts",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 88,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Rosa",
+     "hex": "#f08bbb",
+     "images": [
+      "ec876-rosa-3.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lemon-ruffle-skirt",
+   "name": "Lemon Ruffle Skirt",
+   "code": "EC904",
+   "collection": "riviera",
+   "audience": [
+    "Women"
+   ],
+   "type": "Shorts & skirts",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 89,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Rosa",
+     "hex": "#f08bbb",
+     "images": [
+      "ec904-rosa-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lemon-bell-sleeve-top-skirt",
+   "name": "Lemon Bell-Sleeve Top & Skirt",
+   "code": "EC906",
+   "collection": "riviera",
+   "audience": [
+    "Women"
+   ],
+   "type": "Sets",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 90,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Rosa",
+     "hex": "#f08bbb",
+     "images": [
+      "ec906-rosa-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "paisley-ruched-crop-top",
+   "name": "Paisley Ruched Crop Top",
+   "code": "EC914",
+   "collection": "riviera",
+   "audience": [
+    "Women"
+   ],
+   "type": "Tops & shirts",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 91,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Rosa",
+     "hex": "#f08bbb",
+     "images": [
+      "ec914-rosa-2.jpg"
+     ]
+    },
+    {
+     "name": "Turchese",
+     "hex": "#1fa3c9",
+     "images": [
+      "ec914-turchese-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lemon-triangle-bikini",
+   "name": "Lemon Triangle Bikini",
+   "code": "EW021",
+   "collection": "mare",
+   "audience": [
+    "Women"
+   ],
+   "type": "Swim",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 92,
+   "featured": true,
+   "colours": [
+    {
+     "name": "Giallo",
+     "hex": "#f2b416",
+     "images": [
+      "ew021e-giallo-1.jpg"
+     ]
+    },
+    {
+     "name": "Limone",
+     "hex": "#f5d547",
+     "images": [
+      "ew021g-giallo-3.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "majolica-triangle-bikini",
+   "name": "Majolica Triangle Bikini",
+   "code": "EW023",
+   "collection": "mare",
+   "audience": [
+    "Women"
+   ],
+   "type": "Swim",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "sortOrder": 93,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#1fa3c9",
+     "images": [
+      "ew023a-turchese-3.jpg"
+     ]
+    },
+    {
+     "name": "Verde",
+     "hex": "#2fae4a",
+     "images": [
+      "ew023f-verde-3.jpg"
+     ]
+    },
+    {
+     "name": "Rosa",
+     "hex": "#f08bbb",
+     "images": [
+      "ew023h-rosa-2.jpg"
+     ]
+    },
+    {
+     "name": "Blu",
+     "hex": "#1f4fb8",
+     "images": [
+      "ew023-blu-2.jpg"
      ]
     }
    ],
@@ -362,8 +2883,11 @@
    "slug": "kids-ruffle-bikini",
    "name": "Kids Ruffle Bikini",
    "code": "EW024",
-   "collection": "majolica",
-   "category": "Kids",
+   "collection": "mare",
+   "audience": [
+    "Kids"
+   ],
+   "type": "Swim",
    "price": null,
    "sizes": [
     "4Y",
@@ -372,20 +2896,539 @@
     "10Y",
     "12Y"
    ],
-   "sortOrder": 13,
+   "sortOrder": 94,
+   "featured": false,
    "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#1fa3c9",
+     "images": [
+      "ew024a-turchese-1.jpg"
+     ]
+    },
     {
      "name": "Fuxia",
      "hex": "#e0408a",
      "images": [
-      "ew024-fuxia.jpg"
+      "ew024d-fuxia-1.jpg"
      ]
     },
     {
      "name": "Giallo",
      "hex": "#f2b416",
      "images": [
-      "ew024-giallo.jpg"
+      "ew024f-giallo-1.jpg"
+     ]
+    },
+    {
+     "name": "Righe",
+     "hex": "#3d8fd6",
+     "images": [
+      "ew024-turchese-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lemon-majolica-swim-shorts",
+   "name": "Lemon Majolica Swim Shorts",
+   "code": "EF003",
+   "collection": "mare",
+   "audience": [
+    "Men"
+   ],
+   "type": "Swim",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "sortOrder": 95,
+   "featured": true,
+   "colours": [
+    {
+     "name": "Blu",
+     "hex": "#1f4fb8",
+     "images": [
+      "ef003-blu-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "majolica-swim-shorts",
+   "name": "Majolica Swim Shorts",
+   "code": "EF007",
+   "collection": "mare",
+   "audience": [
+    "Men"
+   ],
+   "type": "Swim",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "sortOrder": 96,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Verde",
+     "hex": "#2fae4a",
+     "images": [
+      "ef007-verde-1-def.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "sailboat-stripe-swim-shorts",
+   "name": "Sailboat Stripe Swim Shorts",
+   "code": "EF012",
+   "collection": "mare",
+   "audience": [
+    "Men"
+   ],
+   "type": "Swim",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "sortOrder": 97,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#1fa3c9",
+     "images": [
+      "ef012-turchese-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "lemon-zig-zag-swim-shorts",
+   "name": "Lemon Zig-Zag Swim Shorts",
+   "code": "DF001",
+   "collection": "mare",
+   "audience": [
+    "Men"
+   ],
+   "type": "Swim",
+   "price": null,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "sortOrder": 98,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#1fa3c9",
+     "images": [
+      "df001.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "boys-lemon-swim-shorts",
+   "name": "Boys’ Lemon Swim Shorts",
+   "code": "EF014",
+   "collection": "mare",
+   "audience": [
+    "Kids"
+   ],
+   "type": "Swim",
+   "price": null,
+   "sizes": [
+    "4Y",
+    "6Y",
+    "8Y",
+    "10Y",
+    "12Y"
+   ],
+   "sortOrder": 99,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Giallo",
+     "hex": "#f2b416",
+     "images": [
+      "ef014-giallo-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "boys-majolica-swim-shorts",
+   "name": "Boys’ Majolica Swim Shorts",
+   "code": "EF017",
+   "collection": "mare",
+   "audience": [
+    "Kids"
+   ],
+   "type": "Swim",
+   "price": null,
+   "sizes": [
+    "4Y",
+    "6Y",
+    "8Y",
+    "10Y",
+    "12Y"
+   ],
+   "sortOrder": 100,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Verde",
+     "hex": "#2fae4a",
+     "images": [
+      "ef017-verde-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "majolica-lemon-pareo",
+   "name": "Majolica Lemon Pareo",
+   "code": "DC188",
+   "collection": "mare",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Pareos",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 101,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Multicolour",
+     "hex": "#e2a21e",
+     "images": [
+      "dc188.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "coral-fish-pareo",
+   "name": "Coral Fish Pareo",
+   "code": "DC191",
+   "collection": "mare",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Pareos",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 102,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dc191.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "carretto-pareo",
+   "name": "Carretto Pareo",
+   "code": "DC206",
+   "collection": "mare",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Pareos",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 103,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Blu",
+     "hex": "#1f4fb8",
+     "images": [
+      "dc206.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "turquoise-lemon-pareo",
+   "name": "Turquoise Lemon Pareo",
+   "code": "DC215",
+   "collection": "mare",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Pareos",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 104,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#1fa3c9",
+     "images": [
+      "dc215.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "majolica-pareo",
+   "name": "Majolica Pareo",
+   "code": "DC216",
+   "collection": "mare",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Pareos",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 105,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Rosso",
+     "hex": "#d8342c",
+     "images": [
+      "dc216.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "seashell-pareo",
+   "name": "Seashell Pareo",
+   "code": "DC220",
+   "collection": "mare",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Pareos",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 106,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dc220.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "coral-branch-pareo",
+   "name": "Coral Branch Pareo",
+   "code": "DC224",
+   "collection": "mare",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Pareos",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 107,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Bianco",
+     "hex": "#f4f1ea",
+     "images": [
+      "dc224.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "positano-patchwork-tote",
+   "name": "Positano Patchwork Tote",
+   "code": "EC501",
+   "collection": "mare",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Bags",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 108,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#1fa3c9",
+     "images": [
+      "ec501-turchese-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "striped-lemon-tote",
+   "name": "Striped Lemon Tote",
+   "code": "EC519",
+   "collection": "mare",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Bags",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 109,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Blu",
+     "hex": "#1f4fb8",
+     "images": [
+      "ec519-blu.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "striped-beach-duffel",
+   "name": "Striped Beach Duffel",
+   "code": "EC544",
+   "collection": "mare",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Bags",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 110,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#1fa3c9",
+     "images": [
+      "ec544-turchese.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "gita-a-positano-tote",
+   "name": "Gita a Positano Tote",
+   "code": "EC602",
+   "collection": "mare",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Bags",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 111,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Blu",
+     "hex": "#1f4fb8",
+     "images": [
+      "ec602-blu-1.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "positano-anchor-tote",
+   "name": "Positano Anchor Tote",
+   "code": "EC838",
+   "collection": "mare",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Bags",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 112,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Blu",
+     "hex": "#1f4fb8",
+     "images": [
+      "ec838-blu.jpg"
      ]
     }
    ],
@@ -395,19 +3438,24 @@
    "slug": "lemon-market-cap",
    "name": "Lemon Market Cap",
    "code": "EW100",
-   "collection": "majolica",
-   "category": "Caps",
+   "collection": "mare",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Caps",
    "price": null,
    "sizes": [
     "One size"
    ],
-   "sortOrder": 14,
+   "sortOrder": 113,
+   "featured": false,
    "colours": [
     {
      "name": "Turchese",
      "hex": "#1fa3c9",
      "images": [
-      "ew100-turchese.jpg"
+      "ew100-tuchese-1.jpg"
      ]
     }
    ],
@@ -417,19 +3465,24 @@
    "slug": "beach-club-cap",
    "name": "Beach Club Cap",
    "code": "EW101",
-   "collection": "majolica",
-   "category": "Caps",
+   "collection": "mare",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Caps",
    "price": null,
    "sizes": [
     "One size"
    ],
-   "sortOrder": 15,
+   "sortOrder": 114,
+   "featured": false,
    "colours": [
     {
      "name": "Blu",
      "hex": "#1f4fb8",
      "images": [
-      "ew101-turchese.jpg"
+      "ew101-turchese-2.jpg"
      ]
     }
    ],
@@ -439,19 +3492,24 @@
    "slug": "limoni-cap",
    "name": "Limoni Cap",
    "code": "EW102",
-   "collection": "majolica",
-   "category": "Caps",
+   "collection": "mare",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Caps",
    "price": null,
    "sizes": [
     "One size"
    ],
-   "sortOrder": 16,
+   "sortOrder": 115,
+   "featured": false,
    "colours": [
     {
      "name": "Giallo",
      "hex": "#f2b416",
      "images": [
-      "ew102-giallo.jpg"
+      "ew102-1.jpg"
      ]
     }
    ],
@@ -461,19 +3519,24 @@
    "slug": "majolica-lemon-cap",
    "name": "Majolica Lemon Cap",
    "code": "EW103",
-   "collection": "majolica",
-   "category": "Caps",
+   "collection": "mare",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Caps",
    "price": null,
    "sizes": [
     "One size"
    ],
-   "sortOrder": 17,
+   "sortOrder": 116,
+   "featured": false,
    "colours": [
     {
      "name": "Blu",
      "hex": "#1f4fb8",
      "images": [
-      "ew103-blu.jpg"
+      "ew103-1.jpg"
      ]
     }
    ],
@@ -483,19 +3546,113 @@
    "slug": "corallo-cap",
    "name": "Corallo Cap",
    "code": "EW104",
-   "collection": "majolica",
-   "category": "Caps",
+   "collection": "mare",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Caps",
    "price": null,
    "sizes": [
     "One size"
    ],
-   "sortOrder": 18,
+   "sortOrder": 117,
+   "featured": false,
    "colours": [
     {
      "name": "Corallo",
      "hex": "#e0553f",
      "images": [
-      "ew104-corallo.jpg"
+      "ew104-corallo-2.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "coral-stripe-cap",
+   "name": "Coral Stripe Cap",
+   "code": "EW105",
+   "collection": "mare",
+   "audience": [
+    "Women",
+    "Men"
+   ],
+   "type": "Caps",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 118,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#1fa3c9",
+     "images": [
+      "ew105-turchese-2.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "positano-apron",
+   "name": "Positano Apron",
+   "code": "EW111",
+   "collection": "mare",
+   "audience": [],
+   "type": "Home",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 119,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#1fa3c9",
+     "images": [
+      "ew111-turchese.jpg"
+     ]
+    },
+    {
+     "name": "Corallo",
+     "hex": "#e0553f",
+     "images": [
+      "ew115-corallo.jpg"
+     ]
+    }
+   ],
+   "madeIn": "Italy"
+  },
+  {
+   "slug": "positano-oven-mitt",
+   "name": "Positano Oven Mitt",
+   "code": "EW121",
+   "collection": "mare",
+   "audience": [],
+   "type": "Home",
+   "price": null,
+   "sizes": [
+    "One size"
+   ],
+   "sortOrder": 120,
+   "featured": false,
+   "colours": [
+    {
+     "name": "Turchese",
+     "hex": "#1fa3c9",
+     "images": [
+      "ew121-turchese.jpg"
+     ]
+    },
+    {
+     "name": "Corallo",
+     "hex": "#e0553f",
+     "images": [
+      "ew125-corallo.jpg"
      ]
     }
    ],

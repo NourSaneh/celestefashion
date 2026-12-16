@@ -1,9 +1,9 @@
 import Link from 'next/link'
 import Nav from '@/components/Nav'
-import {getCollections, getSettings} from '@/lib/data'
+import {getSettings} from '@/lib/data'
 
 export default async function SiteLayout({children}: {children: React.ReactNode}) {
-  const [settings, collections] = await Promise.all([getSettings(), getCollections()])
+  const settings = await getSettings()
   const msgs = settings.announcements
   return (
     <>
@@ -23,7 +23,7 @@ export default async function SiteLayout({children}: {children: React.ReactNode}
           <Link href="/" className="font-serif text-[26px] font-semibold tracking-[.14em] text-blue">
             CELESTE
           </Link>
-          <Nav items={[...collections.map((c) => ({href: `/${c.slug}`, label: c.title})), {href: '/#story', label: 'Our story'}]} />
+          <Nav items={[{href: '/women', label: 'Women'}, {href: '/men', label: 'Men'}, {href: '/kids', label: 'Kids'}, {href: '/#collections', label: 'Collections'}, {href: '/#story', label: 'Our story'}]} />
         </div>
       </header>
       <main>{children}</main>

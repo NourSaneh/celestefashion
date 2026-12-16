@@ -1,5 +1,5 @@
 /**
- * One-time import of the starter catalogue (3 collections, 18 products, 23 photos)
+ * One-time import of the starter catalogue (5 collections, 120 products, 161 photos)
  * into your Sanity project. Safe to run again: it overwrites the same documents.
  *
  *   1. Fill in .env.local (project id, dataset, SANITY_API_WRITE_TOKEN)
@@ -31,7 +31,9 @@ const key = () => Math.random().toString(36).slice(2, 10)
 
 console.log('Uploading photos')
 const tx = client.transaction()
-tx.createOrReplace({_id: 'siteSettings', _type: 'settings', ...data.settings})
+const {windows, ...settings} = data.settings
+const win = async (k) => ({_type: 'object', text: windows[k].text, image: await image(windows[k].image)})
+tx.createOrReplace({_id: 'siteSettings', _type: 'settings', ...settings, windows: {women: await win('women'), men: await win('men'), kids: await win('kids')}})
 
 for (const c of data.collections) {
   tx.createOrReplace({
@@ -41,25 +43,26 @@ for (const c of data.collections) {
     slug: {_type: 'slug', current: c.slug},
     subtitle: c.subtitle,
     description: c.description,
-    windowImage: await image(c.window),
+    swatch: await image(c.swatch),
     order: c.order,
   })
 }
 for (const p of data.products) {
   tx.createOrReplace({
-    _id: `product-${p.code.toLowerCase()}`,
+    _id: `product-${p.code.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
     _type: 'product',
     name: p.name,
     slug: {_type: 'slug', current: p.slug},
     code: p.code,
     collection: {_type: 'reference', _ref: `collection-${p.collection}`},
-    category: p.category,
+    audience: p.audience,
+    type: p.type,
     ...(p.price != null ? {price: p.price} : {}),
     sizes: p.sizes,
     sortOrder: p.sortOrder,
     madeIn: p.madeIn,
     soldOut: false,
-    featured: false,
+    featured: Boolean(p.featured),
     colours: await Promise.all(
       p.colours.map(async (col) => ({
         _key: key(),

@@ -46,7 +46,7 @@ Open http://localhost:3000. You'll see the site with the sample products.
    ```bash
    npm run seed
    ```
-   This uploads the 3 collections, 18 products and 23 photos. You can delete the token afterwards.
+   This uploads the 5 collections, 120 products and their photos (it takes a few minutes). You can delete the token afterwards.
 
 Restart `npm run dev`, then open http://localhost:3000/studio and log in. Everything is now editable.
 
@@ -55,12 +55,13 @@ Restart `npm run dev`, then open http://localhost:3000/studio and log in. Everyt
 | To… | Go to |
 |---|---|
 | Set the WhatsApp number, announcement bar, homepage text, social links | **Site settings** |
-| Add or edit a collection (name, Italian subtitle, window photo, order) | **Collections** |
+| Add or edit a collection (name, Italian subtitle, fabric swatch, order) | **Collections** |
+| Change the Women / Men / Kids window photos | **Site settings → Homepage windows** |
 | Add a product | **All products → +** |
 
 A product has three tabs:
 
-- **Basics**: name, *Generate* the web address, code, collection, category (drives the Women/Kids/Caps filters), price, sale price, sizes (type a size and press Enter), sold out, "New" label, position.
+- **Basics**: name, *Generate* the web address, code, collection, **For** (Women / Men / Kids, tick several for unisex pieces) and **Type** (Dresses, Sets, Swim, Bags …), which drive the filters and the /women, /men, /kids pages, price, sale price, sizes (type a size and press Enter), sold out, "New" label (ticked pieces appear in *New this week* on the homepage), position.
 - **Colours & photos**: one entry per colour, with a name, a swatch hex code (e.g. `#1fa3c9`) and its photos. Drag to reorder; the first photo is the main one, and the second shows on hover.
 - **Details**: description, highlights, fabric, fit note, care, made in.
 

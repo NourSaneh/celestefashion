@@ -1,10 +1,17 @@
 export type Img = {src: string; large: string; pos: string}
 export type Colour = {name: string; hex: string; images: Img[]}
+export type Audience = 'women' | 'men' | 'kids'
+export const AUDIENCES: {slug: Audience; label: 'Women' | 'Men' | 'Kids'}[] = [
+  {slug: 'women', label: 'Women'},
+  {slug: 'men', label: 'Men'},
+  {slug: 'kids', label: 'Kids'},
+]
 export type Product = {
   slug: string
   name: string
   code?: string
-  category?: string
+  audience: string[]
+  type?: string
   price?: number | null
   salePrice?: number | null
   sizes: string[]
@@ -19,7 +26,8 @@ export type Product = {
   madeIn?: string
   collection: {slug: string; title: string}
 }
-export type Collection = {slug: string; title: string; subtitle?: string; description?: string; window: Img; products?: Product[]}
+export type Collection = {slug: string; title: string; subtitle?: string; description?: string; swatch: Img; count?: number; products?: Product[]}
+export type Window = {image: Img; text?: string}
 export type Settings = {
   whatsapp?: string
   currency: string
@@ -32,4 +40,5 @@ export type Settings = {
   instagram?: string
   tiktok?: string
   footerNote?: string
+  windows: Record<Audience, Window>
 }

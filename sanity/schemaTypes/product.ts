@@ -1,5 +1,8 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
+export const AUDIENCES = ['Women', 'Men', 'Kids']
+export const TYPES = ['Dresses', 'Sets', 'Tops & shirts', 'Shorts & skirts', 'Swim', 'Pareos', 'Bags', 'Caps', 'Home']
+
 const SIZE_PRESETS = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'S/M', 'L/XL', 'One size', '2Y', '4Y', '6Y', '8Y', '10Y', '12Y', '14Y']
 
 export const product = defineType({
@@ -32,13 +35,24 @@ export const product = defineType({
       validation: (r) => r.required(),
     }),
     defineField({
-      name: 'category',
-      title: 'Category',
-      description: 'Used for the filter buttons on the collection page.',
+      name: 'audience',
+      title: 'For',
+      description: 'Who it is for. Tick more than one for unisex pieces (bags, caps, pareos). Leave empty for home items.',
+      type: 'array',
+      group: 'main',
+      of: [defineArrayMember({type: 'string'})],
+      options: {list: AUDIENCES, layout: 'grid'},
+      initialValue: ['Women'],
+    }),
+    defineField({
+      name: 'type',
+      title: 'Type',
+      description: 'Used for the filter buttons.',
       type: 'string',
       group: 'main',
-      options: {list: ['Women', 'Men', 'Kids', 'Caps', 'Accessories'], layout: 'radio', direction: 'horizontal'},
-      initialValue: 'Women',
+      options: {list: TYPES, layout: 'dropdown'},
+      initialValue: 'Dresses',
+      validation: (r) => r.required(),
     }),
     defineField({
       name: 'price',
