@@ -1,6 +1,7 @@
 'use client'
 import {useEffect, useRef, useState} from 'react'
-import {INTRO_SEEN_KEY, read, write} from './storage'
+import {createIntroSound} from './sound'
+import {INTRO_SEEN_KEY, SOUND_KEY, read, write} from './storage'
 
 /** Respect the visitor's "reduce motion" setting: no parallax or long animations. */
 const reduceMotion = () => typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -17,11 +18,20 @@ export default function IntroScene({tagline}: {tagline: string}) {
   const opening = useRef<HTMLDivElement>(null)
   const [state, setState] = useState<'idle' | 'gone'>('idle')
   const done = useRef(false)
+  // sound: a latch click, then a soft wash of sea and wind as the shutters open (synthesised, no audio files).
+  // Browsers only allow sound after a click, which is exactly when it plays. The visitor's choice is remembered.
+  const [sound, setSound] = useState(true)
+  const soundOn = useRef(true)
+  const sfx = useRef(createIntroSound(() => soundOn.current))
 
   // ---------- once per session ----------
   useEffect(() => {
     const seen = read('session', INTRO_SEEN_KEY) === '1' && !location.search.includes('intro')
     if (seen) return finish(true)
+    if (read('local', SOUND_KEY) === 'off') {
+      setSound(false)
+      soundOn.current = false
+    }
     document.body.classList.add('locked')
     document.getElementById('openBtn')?.focus({preventScroll: true})
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -45,6 +55,8 @@ export default function IntroScene({tagline}: {tagline: string}) {
     el.style.setProperty('--px', '0')
     el.style.setProperty('--py', '0')
     el.classList.add('unlatch')
+    sfx.current.latch()
+    setTimeout(sfx.current.sea, reduce ? 0 : 380)
     setTimeout(
       () => {
         // zoom so the window opening fills the screen
@@ -63,6 +75,13 @@ export default function IntroScene({tagline}: {tagline: string}) {
       reduce ? 0 : 420,
     )
     setTimeout(() => finish(), reduce ? 50 : 4400)
+  }
+
+  const toggleSound = () => {
+    const v = !sound
+    setSound(v)
+    soundOn.current = v
+    write('local', SOUND_KEY, v ? 'on' : 'off')
   }
 
   function skip() {
@@ -150,6 +169,14 @@ export default function IntroScene({tagline}: {tagline: string}) {
           </button>
         </div>
       </div>
+      <button id="snd" type="button" aria-pressed={sound} onClick={toggleSound}>
+        <b aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </b>
+        <span>{sound ? 'Sound on' : 'Sound off'}</span>
+      </button>
       <button id="skip" type="button" onClick={skip}>
         Skip intro →
       </button>
