@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "seed": "node --env-file=.env.local scripts/import-seed.mjs"
+    "seed": "node --env-file=.env.local scripts/import-seed.mjs",
+    "studio:register": "sanity deploy --external --url https://celestefashion.vercel.app/studio",
+    "studio:cors": "sanity cors add https://celestefashion.vercel.app --credentials"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.1",

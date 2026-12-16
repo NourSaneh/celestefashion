@@ -78,6 +78,18 @@ Any Next.js host works. Free options that allow a business site: **Netlify** or 
 4. In sanity.io/manage → **API → CORS origins**, add your live address with credentials allowed.
 5. Connect your domain in the host's domain settings.
 
+### Register the dashboard with Sanity (live site: celestefashion.vercel.app)
+
+The dashboard lives inside the site at **https://celestefashion.vercel.app/studio**. Tell Sanity about it once, from this folder on your computer:
+
+```bash
+npx sanity login            # once, opens the browser
+npm run studio:register     # = npx sanity@latest deploy --external --url https://celestefashion.vercel.app/studio
+npm run studio:cors         # allows the live address to log in to the dashboard
+```
+
+`studio:register` lists the Studio in sanity.io/manage and uploads the schema; `studio:cors` adds `https://celestefashion.vercel.app` to the allowed origins with credentials. If you later move to your own domain, change both addresses in `package.json` and run them again.
+
 ## 6. Instant updates (optional)
 
 In sanity.io/manage → **API → Webhooks** → *Create*:
