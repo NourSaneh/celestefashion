@@ -12,7 +12,8 @@
     "check": "npm run typecheck && npm run format:check",
     "seed": "node --env-file=.env.local scripts/import-seed.mjs",
     "studio:register": "sanity deploy --external --url https://celestefashion.vercel.app/studio",
-    "studio:cors": "sanity cors add https://celestefashion.vercel.app --credentials"
+    "studio:cors": "sanity cors add https://celestefashion.vercel.app --credentials",
+    "photos:replace": "node --env-file=.env.local scripts/replace-photos.mjs"
   },
   "dependencies": {
     "@fontsource/cinzel": "^5.3.1",

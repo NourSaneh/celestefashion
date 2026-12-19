@@ -1,0 +1,20 @@
+# Photos to swap into the dashboard (file names in public/seed/). Updated 2026-12-19: cream backgrounds.
+bv383a.jpg
+dc027.jpg
+dc034.jpg
+dc126.jpg
+dc161.jpg
+dc215.jpg
+dc216.jpg
+dc220.jpg
+dc224.jpg
+df001.jpg
+dv146.jpg
+dv146d-3.jpg
+dv146i-2.jpg
+dv228a.jpg
+dv229b.jpg
+dv229d.jpg
+dv187b.jpg
+dv203a.jpg
+dv209c.jpg

@@ -64,6 +64,19 @@ Press **Publish**. With the webhook from step 6 the site updates straight away; 
 
 Tips: photos can be any size; Sanity resizes and compresses them for each screen. Use the **hotspot** (crop icon) on a photo to choose which part stays in view.
 
+### Replacing many photos at once
+
+1. Save each new photo in `public/seed/` under the **same file name** as the photo it replaces (for example `dc126.jpg`).
+2. List those file names in `scripts/replace-photos.txt`.
+3. Preview, then apply (needs `SANITY_API_WRITE_TOKEN` in `.env.local`):
+
+```bash
+npm run photos:replace -- --dry   # shows what would change
+npm run photos:replace            # swaps the photos in the dashboard
+```
+
+Every product, hero look or section photo that used the old picture gets the new one. Photos you already changed by hand in the dashboard are skipped.
+
 ## 5. Put it online
 
 Any Next.js host works. Free options that allow a business site: **Netlify** or **Cloudflare Pages** (Vercel's free plan is for non-commercial use, so use Vercel Pro if you prefer Vercel).
