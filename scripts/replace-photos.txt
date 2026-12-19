@@ -50,3 +50,6 @@ ew004-fucsia.jpg
 ew005-giallo.jpg
 ec545-turchese-1.jpg
 ec584-verde-1.jpg
+ec501-turchese-1.jpg
+ec519-blu.jpg
+ec544-turchese.jpg
