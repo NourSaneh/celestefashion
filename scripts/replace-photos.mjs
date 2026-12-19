@@ -4,11 +4,14 @@
  *   npm run photos:replace -- --dry     # preview: lists what would change, changes nothing
  *   npm run photos:replace              # replaces every photo listed in scripts/replace-photos.txt
  *   npm run photos:replace -- dc126.jpg # or just the photos you name
+ *   npm run photos:replace -- --force   # also replace photos it can't find by name (see below)
  *
  * How it works: each photo the seed uploaded keeps its original file name in Sanity (e.g. "dc126.jpg").
  * For every name, the script finds that photo, uploads the new file from public/seed/ under the same name,
  * and points every product, setting or hero look that used the old photo at the new one.
  * Photos you already replaced by hand in the dashboard are no longer in use, so they are skipped.
+ * With --force, a skipped photo is placed by product code and colour instead: the catalogue says which product,
+ * colour and photo position each file belongs to, and that photo slot in the dashboard gets the new picture.
  * Old photos are not deleted (Sanity keeps them in Media; delete them there if you want).
  */
 import {createClient} from '@sanity/client'
@@ -27,9 +30,53 @@ if (!projectId || !token) {
 }
 const client = createClient({projectId, dataset, token, apiVersion: '2025-10-01', useCdn: false, maxRetries: 5, timeout: 120000})
 const imgDir = fileURLToPath(new URL('../public/seed/', import.meta.url))
+// which product code, colour and photo position each seed file belongs to (for --force)
+const catalogue = JSON.parse(readFileSync(new URL('../seed/catalogue.json', import.meta.url)))
+const slotOf = new Map()
+for (const p of catalogue.products)
+  for (const c of p.colours) c.images.forEach((file, index) => slotOf.set(file, {code: p.code, colour: c.name, index}))
+
+// --force: put the photo into its product/colour/position slot, found by product code and colour name
+async function forceReplace(name, file) {
+  const slot = slotOf.get(name)
+  if (!slot) return (console.log(`✗ ${name}: not in the catalogue, can't tell which product it belongs to`), false)
+  const docs = await client.fetch(
+    `*[_type == "product" && upper(code) == upper($code)]{_id, name, colours[]{_key, name, images[]{_key}}}`,
+    {code: slot.code},
+  )
+  if (!docs.length) return (console.log(`✗ ${name}: no product with code ${slot.code} in the dashboard`), false)
+  const plans = []
+  for (const d of docs) {
+    const colours = d.colours || []
+    const col = colours.find((c) => c.name?.toLowerCase() === slot.colour.toLowerCase()) || (colours.length === 1 ? colours[0] : null)
+    if (!col) {
+      console.log(`✗ ${name}: ${d.name} has no colour called "${slot.colour}"`)
+      continue
+    }
+    const img = (col.images || [])[slot.index] || (col.images || [])[0]
+    plans.push({d, col, img})
+  }
+  if (!plans.length) return false
+  const where = plans.map(({d, col}) => `${d.name} (${col.name})`).join(', ')
+  if (dry) return (console.log(`○ ${name}: --force would put it in ${where}`), true)
+  const asset = await retry(() => client.assets.upload('image', createReadStream(file), {filename: name}), `uploading ${name}`)
+  const ref = {_type: 'reference', _ref: asset._id}
+  const tx = client.transaction()
+  for (const {d, col, img} of plans) {
+    if (img) tx.patch(d._id, (p) => p.set({[`colours[_key=="${col._key}"].images[_key=="${img._key}"].asset`]: ref}))
+    else
+      tx.patch(d._id, (p) =>
+        p.set({[`colours[_key=="${col._key}"].images`]: [{_type: 'image', _key: Math.random().toString(36).slice(2, 10), asset: ref}]}),
+      )
+  }
+  await retry(() => tx.commit(), `saving ${name}`)
+  console.log(`✓ ${name}: forced into ${where}`)
+  return true
+}
 
 const args = process.argv.slice(2)
 const dry = args.includes('--dry')
+const force = args.includes('--force')
 const named = args.filter((a) => !a.startsWith('--'))
 const names = named.length
   ? named
@@ -95,7 +142,12 @@ for (const name of names) {
   const oldIds = await client.fetch(`*[_type == "sanity.imageAsset" && originalFilename == $name]._id`, {name})
   const docs = oldIds.length ? await client.fetch(`*[references($ids)]`, {ids: oldIds}) : []
   if (!docs.length) {
-    console.log(`– ${name}: not used in the dashboard (already replaced by hand?) – skipped`)
+    if (force) {
+      if (await forceReplace(name, file)) replaced++
+      else skipped++
+      continue
+    }
+    console.log(`– ${name}: not used in the dashboard (already replaced by hand?) – skipped. Add --force to place it by product code.`)
     skipped++
     continue
   }

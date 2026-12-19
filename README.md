@@ -75,7 +75,7 @@ npm run photos:replace -- --dry   # shows what would change
 npm run photos:replace            # swaps the photos in the dashboard
 ```
 
-Every product, hero look or section photo that used the old picture gets the new one. Photos you already changed by hand in the dashboard are skipped.
+Every product, hero look or section photo that used the old picture gets the new one. Photos you already changed by hand in the dashboard are skipped; add `--force` to place them by product code and colour instead (`npm run photos:replace -- --force --dry` to preview).
 
 ## 5. Put it online
 
