@@ -23,7 +23,7 @@ export const HERO_LOOKS: HeroLook[] = [
     alt: 'Model in the Carretto high-low halter maxi dress',
     bg: '#fcecd7',
   },
-  {section: 'men', slug: 'mens-majolica-shirt', file: 'men-majolica', alt: 'Man in the turquoise majolica shirt', bg: '#f8f8f8'},
+  {section: 'men', slug: 'mens-majolica-shirt', file: 'men-majolica', alt: 'Man in the turquoise majolica shirt', bg: '#f2dec6'},
   {
     section: 'kids',
     slug: 'kids-majolica-ruffle-dress',
