@@ -11,3 +11,6 @@ ew024-turchese-1.jpg
 ew024a-turchese-1.jpg
 ew024d-fuxia-1.jpg
 ew024f-giallo-1.jpg
+ef003-blu-1.jpg
+ef007-verde-1-def.jpg
+ef012-turchese-1.jpg
