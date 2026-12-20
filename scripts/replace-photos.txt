@@ -1,7 +1,6 @@
 # Photos to swap into the dashboard (file names in public/seed/)
-ew007-giallo.jpg
-ew009.jpg
-ew010-blu.jpg
-ew011-rosa-def.jpg
-ew013-turchese.jpg
-ew014-verde.jpg
+ec558-giallo-1.jpg
+ec558-turchese-1.jpg
+ec558-verde-1.jpg
+ec560-giallo-3.jpg
+ec560-turchese-1.jpg
