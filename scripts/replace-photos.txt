@@ -14,3 +14,8 @@ ew024f-giallo-1.jpg
 ef003-blu-1.jpg
 ef007-verde-1-def.jpg
 ef012-turchese-1.jpg
+ec549-giallo-2.jpg
+ec562-giallo-1-def.jpg
+ec562-verde-1.jpg
+ef014-giallo-1.jpg
+ef017-verde-1.jpg
