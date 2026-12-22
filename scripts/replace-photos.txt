@@ -32,3 +32,4 @@ ec561-verde-1.jpg
 dc206.jpg
 ec641-blu-1.jpg
 ec545-giallo-1.jpg
+dc188.jpg
