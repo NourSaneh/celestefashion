@@ -40,3 +40,4 @@ dv734-celeste.jpg
 dv734-nero.jpg
 dv736-red.jpg
 dv739-white.jpg
+cc712.jpg
