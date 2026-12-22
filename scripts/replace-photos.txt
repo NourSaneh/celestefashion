@@ -43,3 +43,6 @@ dv739-white.jpg
 cc712.jpg
 cc712-rosa.jpg
 cc712-rosso.jpg
+ec563-giallo-3.jpg
+ec563-turchese-1.jpg
+ec563-verde-4.jpg
