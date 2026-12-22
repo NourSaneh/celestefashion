@@ -49,3 +49,6 @@ ec563-verde-4.jpg
 ec564-giallo-3.jpg
 ec564-turchese-3.jpg
 ec564-verde-1.jpg
+ec646-gialloec647-giallo.jpg
+ec875-turchese-3.jpg
+ec906-rosa-1.jpg
