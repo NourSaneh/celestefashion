@@ -46,3 +46,6 @@ cc712-rosso.jpg
 ec563-giallo-3.jpg
 ec563-turchese-1.jpg
 ec563-verde-4.jpg
+ec564-giallo-3.jpg
+ec564-turchese-3.jpg
+ec564-verde-1.jpg
