@@ -62,3 +62,7 @@ ec591-verde-3.jpg
 ec595-verde-3.jpg
 dv1101d-fr.jpg
 dv1101f.jpg
+ew021e-giallo-1.jpg
+ew021g-giallo-3.jpg
+ew023-blu-2.jpg
+ew023a-turchese-3.jpg
