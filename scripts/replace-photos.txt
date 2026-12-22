@@ -29,3 +29,5 @@ ec863-rosa-2-def.jpg
 ec561-giallo-1-2.jpg
 ec561-turchese-1.jpg
 ec561-verde-1.jpg
+dc206.jpg
+ec641-blu-1.jpg
