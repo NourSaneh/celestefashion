@@ -35,3 +35,8 @@ ec545-giallo-1.jpg
 dc188.jpg
 dv3004.jpg
 dv3009.jpg
+dv1218-verde.jpg
+dv734-celeste.jpg
+dv734-nero.jpg
+dv736-red.jpg
+dv739-white.jpg
