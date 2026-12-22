@@ -42,3 +42,4 @@ dv736-red.jpg
 dv739-white.jpg
 cc712.jpg
 cc712-rosa.jpg
+cc712-rosso.jpg
