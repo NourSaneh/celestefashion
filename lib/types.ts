@@ -6,9 +6,10 @@ export type {Section}
  * A photo, kept compact so pages stay light: sizes are worked out from it by lib/img.ts.
  *  - Sanity photos: `base` is the CDN address without a width.
  *  - Sample-catalogue photos: `small` (480px WebP) and `file` (1000px JPG).
- * While it loads, <Pic> shows `lqip` (a tiny blurred copy, product pages) or `bg` (its main colour, lists).
+ * While it loads, <Pic> shows a plain cream skeleton box (`noSkeleton` turns it off for hover photos).
+ * `bg` is the photo's main colour, used behind hero slides.
  */
-export type Img = {base?: string; small?: string; file?: string; pos: string; lqip?: string; bg?: string}
+export type Img = {base?: string; small?: string; file?: string; pos: string; lqip?: string; bg?: string; noSkeleton?: boolean}
 
 export type Colour = {name: string; hex: string; images: Img[]}
 

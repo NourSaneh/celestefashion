@@ -49,4 +49,4 @@ export function useLoadedImage(wanted: Img, sizes: string): Img {
 }
 
 /** The same photo without a loading placeholder: for photos layered over another one (hover images). */
-export const noPlaceholder = (img: Img): Img => ({...img, bg: undefined, lqip: undefined})
+export const noPlaceholder = (img: Img): Img => ({...img, noSkeleton: true})
