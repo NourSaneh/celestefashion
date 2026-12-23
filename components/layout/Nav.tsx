@@ -18,7 +18,7 @@ export default function Nav({items}: {items: {href: string; label: string}[]}) {
             key={i.href}
             href={i.href}
             aria-current={isActive(i.href) ? 'page' : undefined}
-            className={`border-b-2 py-1.5 transition-colors hover:border-rose ${isActive(i.href) ? 'border-rose' : 'border-transparent'}`}
+            className={`border-b-2 py-1.5 transition-colors hover:border-rose hover:text-rose-ink ${isActive(i.href) ? 'border-rose text-rose-ink' : 'border-transparent'}`}
           >
             {i.label}
           </Link>
@@ -55,7 +55,7 @@ export default function Nav({items}: {items: {href: string; label: string}[]}) {
               href={i.href}
               onClick={() => setOpen(false)}
               aria-current={isActive(i.href) ? 'page' : undefined}
-              className={`flex min-h-13 items-center justify-between border-b border-line/70 font-serif text-[21px] font-medium ${isActive(i.href) ? 'text-rose-ink' : 'text-blue'}`}
+              className={`flex min-h-13 items-center justify-between border-b border-line/70 font-serif text-[21px] font-medium transition-colors hover:text-rose-ink ${isActive(i.href) ? 'text-rose-ink' : 'text-blue'}`}
             >
               {i.label}
               <span className="font-sans text-base text-muted" aria-hidden="true">
