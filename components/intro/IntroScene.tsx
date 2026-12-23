@@ -3,12 +3,20 @@ import {useEffect, useRef, useState} from 'react'
 import {createIntroSound} from './sound'
 import {INTRO_SEEN_KEY, SOUND_KEY, read, write} from './storage'
 
+/** A full-screen clip shape with a rectangular hole (x1,y1)–(x2,y2), in px. Same number of points every time, so it animates. */
+const hole = (x1: number, y1: number, x2: number, y2: number) => {
+  const W = innerWidth * 3
+  const H = innerHeight * 3
+  const p = (x: number, y: number) => `${x.toFixed(1)}px ${y.toFixed(1)}px`
+  return `polygon(evenodd, ${p(-W, -H)}, ${p(W, -H)}, ${p(W, H)}, ${p(-W, H)}, ${p(-W, -H)}, ${p(x1, y1)}, ${p(x2, y1)}, ${p(x2, y2)}, ${p(x1, y2)}, ${p(x1, y1)})`
+}
+
 /** Respect the visitor's "reduce motion" setting: no parallax or long animations. */
 const reduceMotion = () => typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
- * A Ligurian window over the harbour. Clicking unlatches and swings the shutters, then the camera
- * pushes through the window into the homepage. Plays once per browser session; Esc or "Skip" jumps ahead.
+ * A Ligurian window over the harbour. Clicking unlatches and swings the shutters to reveal the real homepage
+ * through the window, then the camera pushes through the window into it. Plays once per browser session; Esc or "Skip" jumps ahead.
  * The look and the opening sequence live in styles/intro.css (driven by the .unlatch / .open classes);
  * this component only handles timing and the mouse parallax.
  */
@@ -16,6 +24,7 @@ export default function IntroScene({tagline}: {tagline: string}) {
   const root = useRef<HTMLDivElement>(null)
   const scene = useRef<HTMLDivElement>(null)
   const opening = useRef<HTMLDivElement>(null)
+  const back = useRef<HTMLDivElement>(null)
   const [state, setState] = useState<'idle' | 'gone'>('idle')
   const done = useRef(false)
   // sound: a latch click, then a soft wash of sea and wind as the shutters open (synthesised, no audio files).
@@ -70,7 +79,18 @@ export default function IntroScene({tagline}: {tagline: string}) {
         sc.setProperty('--s', s.toFixed(3))
         sc.setProperty('--dx', innerWidth / 2 - cx + 'px')
         sc.setProperty('--dy', innerHeight / 2 - cy + 'px')
+        // cut the window-shaped hole through the backdrop (a little larger than the opening: the frame hides the edge),
+        // then let it grow to the opening's size after the zoom, in step with it
+        const m = 10
+        const b = back.current!
+        b.style.setProperty('--hole', hole(r.left - m, r.top - m, r.right + m, r.bottom + m))
+        void b.offsetWidth // apply the starting hole before the transition begins
+        const w = (r.width / 2 + m) * s
+        const h = (r.height / 2 + m) * s
+        b.style.setProperty('--hole', hole(innerWidth / 2 - w, innerHeight / 2 - h, innerWidth / 2 + w, innerHeight / 2 + h))
         el.classList.add('open')
+        // the homepage headline starts appearing while you look through the window
+        document.body.classList.add('ready')
       },
       reduce ? 0 : 420,
     )
@@ -119,12 +139,18 @@ export default function IntroScene({tagline}: {tagline: string}) {
 
   return (
     <div id="intro" ref={root} role="dialog" aria-label="Welcome to Celeste" className={state === 'gone' ? 'unlatch open gone' : ''}>
-      <div className="town" aria-hidden="true" />
-      <div className="rays" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <i />
+      {/* everything behind the window. Once the shutters open, a hole is cut through it where the window is,
+          so the real homepage underneath shows through, and the hole grows with the zoom until it fills the screen */}
+      <div className="back" ref={back} aria-hidden="true">
+        <div className="town" />
+        <div className="vignette" />
+        <div className="rays">
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
+        <div className="glow" />
       </div>
       <div className="scene" ref={scene}>
         <p className="mark">
@@ -137,10 +163,6 @@ export default function IntroScene({tagline}: {tagline: string}) {
             <div className="surround">
               <i className="key" aria-hidden="true" />
               <div className="opening" ref={opening}>
-                <div className="vw">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/intro/view.webp" alt="View of Positano and the sea through an open window" fetchPriority="high" />
-                </div>
                 <div className="leaf l" aria-hidden="true" onClick={open}>
                   <i className="hinge a" />
                   <i className="hinge b" />
