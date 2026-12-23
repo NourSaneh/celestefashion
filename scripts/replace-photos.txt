@@ -79,3 +79,12 @@ ec863-turchese-1.jpg
 ew023f-verde-3.jpg
 ew023h-rosa-2.jpg
 ec424-rosa-2.jpg
+ec807-bianco-1.jpg
+ec807-turchese-1.jpg
+ec810-blu-1.jpg
+ec810-rosso.jpg
+ec816-giallo-1.jpg
+ec817-rosa-1.jpg
+ec820-fucsia-1.jpg
+ec877-rosso-2.jpg
+ec877-turchese-1.jpg
