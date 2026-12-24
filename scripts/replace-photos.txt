@@ -132,3 +132,5 @@ dv690f.jpg
 dc027.jpg
 dc126.jpg
 dc161.jpg
+dv231.jpg
+dv232.jpg
