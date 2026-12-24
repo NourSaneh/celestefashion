@@ -127,3 +127,5 @@ dw100-2.jpg
 dw102.jpg
 dw155-2.jpg
 dw156-2.jpg
+dv690d.jpg
+dv690f.jpg
