@@ -31,14 +31,14 @@ export default function SectionBrowser({
   const activeCount = Object.values(selection).filter(Boolean).length
   const hasFilters = Object.keys(options).length > 0
   return (
-    <div className="mx-auto max-w-[1240px] lg:grid lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-12 lg:px-5 lg:pt-8">
-      <section className="px-5 pb-3 pt-4 sm:pb-6 sm:pt-6 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto lg:px-0 lg:pb-8 lg:pt-0 lg:[scrollbar-width:thin]">
+    <div className="mx-auto max-w-[1240px] lg:grid lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-16 lg:px-5 lg:pt-8">
+      <section className="px-5 pb-3 pt-4 sm:pb-6 sm:pt-6 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto lg:px-0 lg:pb-8 lg:pr-5 lg:pt-0 lg:[scrollbar-width:thin]">
         <div className="min-w-0">
           <div className="hidden sm:block">
             <Breadcrumbs title={label} />
           </div>
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-0.5 sm:gap-x-5 sm:gap-y-1">
-            <h1 className="text-[clamp(30px,5.5vw,64px)] leading-none lg:text-[42px]">{label}</h1>
+            <h1 className="text-[clamp(30px,5.5vw,64px)] leading-none lg:text-[36px]">{label}</h1>
           </div>
 
           <div className="mt-4 rounded-2xl border border-line bg-card/70 p-2.5 shadow-[0_18px_40px_-30px_rgba(7,85,138,.35)] sm:mt-6 sm:p-5 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">

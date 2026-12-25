@@ -44,8 +44,8 @@ export default function ProductGrid({
     )
   }
   return (
-    <div className="mx-auto max-w-[1240px] lg:grid lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-12 lg:px-5 lg:pt-8">
-      <aside className="sm:px-5 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto lg:px-0 lg:pb-8 lg:[scrollbar-width:thin]">
+    <div className="mx-auto max-w-[1240px] lg:grid lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-16 lg:px-5 lg:pt-8">
+      <aside className="sm:px-5 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto lg:px-0 lg:pb-8 lg:pr-5 lg:[scrollbar-width:thin]">
         <div className="hidden lg:block">{aside}</div>
         <FilterRows options={options} selection={selection} onSelect={select} side />
         {asideEnd && <div className="hidden lg:block">{asideEnd}</div>}
